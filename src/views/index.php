@@ -18,12 +18,12 @@
 
     <section class="caracteristiques">
         <div class="caracteristica">
-            <img src="../../public/Images/bicicleta.png" alt="">
+            <img src="../../public/Images/icon/clock.png" alt="imatge rellotge de bicicletes disponibles">
             <p>Bicicletes disponibles</p>
         </div>
 
         <div class="caracteristica">
-            <img src="img/reserva-icon.png" alt="">
+            <img src="../../public/Images/icon/reservation.png" alt="imatge reserva">
             <p>Reserva fàcil i ràpida</p>
         </div>
 
