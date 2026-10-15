@@ -3,7 +3,7 @@
 
         <div class="footer-brand">
             <a href="/" class="footer-logo">
-                <img src="/Images/logo/Logotipo%20ciclista%20blanco%20Volteta.png" alt="Volteta">
+                <img src="../../../public/Images/logo/Logotipo ciclista blanco Volteta.png" alt="Volteta">
             </a>
             <p class="footer-slogan">Mou-te millor, cuida el planeta</p>
         </div>
