@@ -10,7 +10,7 @@
 
 <body>
   <div class="container">
-    <h1></h1>
+    
     <p>El "Framework" per estudiants de 2n de DAW.</p>
     
     <?php if (isset($name)) { ?>
