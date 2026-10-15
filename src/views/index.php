@@ -12,7 +12,7 @@
 <body>
   <main>
     <section class="portada">
-        <img src="../../public//Images/bicicleta.png" alt="Bicicletes Volteta">
+        <img src="../../public/Images/bicicleta.png" alt="Bicicletes Volteta">
     </section>
 
     <section class="caracteristiques">
