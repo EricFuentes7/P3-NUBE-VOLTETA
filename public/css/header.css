@@ -1,47 +1,210 @@
-#imgHeader{
+* {
+    box-sizing: border-box;
+}
+
+/* Hide mobile-only elements on desktop */
+.menu-toggle,
+.authMobile {
+    display: none;
+}
+
+/* Desktop layout */
+.containerHeader {
+    display: flex;
+    align-items: center;
+}
+
+#imgHeader {
     width: 300px;
     height: 100px;
     margin-left: 25px;
     margin-right: 110px;
-    
 }
 
-.containerHeader{
-    display: flex;
-    align-items: center;
-    
-}
-
-.optionsHeader{
+.optionsHeader {
     display: flex;
     gap: 70px;
     align-items: center;
-    
-
 }
 
-.optionsAuth {
-    display: flex;
-    gap: 60px;
-    align-items: center;
-    margin-left: 70px;
+.optionsHeader a {
+    color: black;
+    text-decoration: none;
+    font-size: 21px;
 }
 
-.optionsHeader a{
-color: black;
-text-decoration: none;
-font-size: 21px;
-
-}
-
-.optionsHeader a:hover{
+.optionsHeader a:hover {
     color: #0E7142;
     text-decoration: underline;
+}
+.authDesktop{
+    margin-left: 100px;
+    gap:10px;
+}
+
+.authDesktop a{
+    margin-right: 5px;
 }
 
 #btnSignUp{
     color: white;
-    background-color: #839E88;
-    padding: 10px;
-    border-radius: 20px;
+    background-color: #30b175;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+        padding: 10px 10px;
+        border-radius: 18px;
+        white-space: nowrap;
+}
+
+/* Tablet (≤1024px) */
+@media (max-width: 1024px) {
+
+    #imgHeader {
+        width: 220px;
+        height: 80px;
+        margin-left: 15px;
+        margin-right: 40px;
+    }
+
+    .optionsHeader {
+        gap: 30px;
+    }
+
+    .optionsHeader a {
+        font-size: 17px;
+    }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+
+    .containerHeader {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        padding: 10px 15px;
+        position: relative;
+    }
+
+    /* Hamburger button */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 48px;
+        height: 48px;
+        padding: 12px;
+        background-color: #839E88;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        justify-self: start;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: white;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+
+    /* Animate hamburger into an X when menu is open */
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Logo */
+    #imgHeader {
+        width: 160px;
+        height: 55px;
+        margin: 0;
+        justify-self: center;
+    }
+
+    /* Auth buttons (always visible) */
+    .authMobile {
+        display: flex;
+        gap: 8px;
+        justify-self: end;
+        align-items: center;
+    }
+
+    .btnAuthMobile {
+        color: #0E7142;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        padding: 8px 10px;
+        border-radius: 18px;
+        white-space: nowrap;
+    }
+
+    .authDesktop {
+    display: none;
+    }
+
+    .btnSignUpMobile {
+        color: white;
+        background-color: #839E88;
+    }
+
+    /* Dropdown menu (hidden by default) */
+    .optionsHeader {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        background-color: white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        padding: 10px 0;
+        z-index: 100;
+    }
+
+    /* Show menu when "open" class is added via JS */
+    .optionsHeader.open {
+        display: flex;
+    }
+
+    .optionsHeader a {
+        width: 100%;
+        text-align: center;
+        padding: 14px 0;
+        font-size: 16px;
+        border-bottom: 1px solid #eee;
+    }
+}
+
+/* Small mobile (≤480px) */
+@media (max-width: 480px) {
+
+    .authDesktop {
+    display: none;
+    }
+    .menu-toggle {
+        width: 42px;
+        height: 42px;
+        padding: 10px;
+    }
+
+    #imgHeader {
+        width: 130px;
+        height: 45px;
+    }
+
+    .btnAuthMobile {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
 }
