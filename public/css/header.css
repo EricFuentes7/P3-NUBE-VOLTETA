@@ -1,0 +1,47 @@
+#imgHeader{
+    width: 300px;
+    height: 100px;
+    margin-left: 25px;
+    margin-right: 110px;
+    
+}
+
+.containerHeader{
+    display: flex;
+    align-items: center;
+    
+}
+
+.optionsHeader{
+    display: flex;
+    gap: 70px;
+    align-items: center;
+    
+
+}
+
+.optionsAuth {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    margin-left: 70px;
+}
+
+.optionsHeader a{
+color: black;
+text-decoration: none;
+font-size: 21px;
+
+}
+
+.optionsHeader a:hover{
+    color: #0E7142;
+    text-decoration: underline;
+}
+
+#btnSignUp{
+    color: white;
+    background-color: #839E88;
+    padding: 10px;
+    border-radius: 20px;
+}
