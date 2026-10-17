@@ -14,7 +14,7 @@
                 <li><a href="/?r=bicicletes">Bicicleta</a></li>
                 <li><a href="/?r=tarifes">Tarifes</a></li>
                 <li><a href="/?r=galeria">Galeria</a></li>
-                <li><a href="/?r=sobre-nosaltres">Sobre nosaltres</a></li>
+                <li><a href="/public/?r=about">Sobre nosaltres</a></li>
             </ul>
         </nav>
 
