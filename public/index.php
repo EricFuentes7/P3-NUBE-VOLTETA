@@ -7,6 +7,7 @@
  include "../src/config.php";
  include "../src/controllers/ctrlIndex.php";
  include "../src/controllers/ctrlJson.php";
+// include "../src/controllers/ctrlAbout.php";
 
 /**
   * Carreguem les classes del Framework Emeset
@@ -29,13 +30,13 @@
  $r = $request->get("INPUT_REQUEST", "r") ?? '';
  
  /* Front Controller, aquí es decideix quina acció s'executa */
- if($r == "") {
-     $response = ctrlIndex($request, $response, $container);
- } elseif($r == "json") {
-  $response = ctrlJson($request, $response, $container);
-} else {
-     echo "No existeix la ruta";
- }
+if($r == "") $response = ctrlIndex($request, $response, $container);
+
+elseif($r == "json") $response = ctrlJson($request, $response, $container);
+
+//elseif ($r == "about") $response = ctrlAbout($request, $response, $container);
+
+else echo "No existeix la ruta";
 
  /* Enviem la resposta al client. */
  $response->execute();
