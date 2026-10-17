@@ -19,11 +19,11 @@
 
         <!-- Menu (with desktop auth buttons inside) -->
         <div class="optionsHeader" id="optionsHeader">
-            <a href="../index.php">Inici</a>
+            <a href="/public/">Inici</a>
             <a href="bycicles.php">Bicicleta</a>
             <a href="rates.php">Tarifes</a>
             <a href="imageGallery.php">Galería</a>
-            <a href="aboutUs.php">Sobre nosaltres</a>
+            <a href="/public/?r=about">Sobre nosaltres</a>
 
             <!-- Auth buttons visible only on desktop -->
             <div class="authDesktop">
