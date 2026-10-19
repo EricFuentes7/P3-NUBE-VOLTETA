@@ -5,8 +5,8 @@ function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset
     $images = [
         ["icon" => "clock.png", "text" => "Bicicletes disponibles", "alt" => "Rellotge de bicicletes disponibles"],
         ["icon" => "reservation.png", "text" => "Reserva fàcil i ràpida", "alt" => "Icona de reserva"],
-        ["icon" => "ecologia.png", "text" => "Mobilitat sostenible", "alt" => "Icona de sostenibilitat"],
-        ["icon" => "preu.png", "text" => "Preus econòmics", "alt" => "Icona de preus"]
+        ["icon" => "ecoBike.png", "text" => "Mobilitat sostenible", "alt" => "Icona de sostenibilitat"],
+        ["icon" => "money.png", "text" => "Preus econòmics", "alt" => "Icona de preus"]
     ];
 
     $response->set("images", $images);
@@ -14,5 +14,4 @@ function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset
     $response->setTemplate("index.php");
 
     return $response;
-    
 }
