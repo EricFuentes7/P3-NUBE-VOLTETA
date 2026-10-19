@@ -8,8 +8,8 @@
  include "../src/controllers/ctrlIndex.php";
  include "../src/controllers/ctrlJson.php";
  include "../src/controllers/ctrlAbout.php";
- include "../src/controllers/ctrlGallery.php";
-
+ include "../src/controllers/ctrlSignUp.php";
+ include "../src/controllers/ctrlGallery.php"; // Afegit del company
 
 /**
   * Carreguem les classes del Framework Emeset
@@ -37,6 +37,8 @@ if($r == "") $response = ctrlIndex($request, $response, $container);
 elseif($r == "json") $response = ctrlJson($request, $response, $container);
 
 elseif ($r == "about") $response = ctrlAbout($request, $response, $container);
+
+elseif ($r == "signUp") $response = ctrlSignUp($request, $response, $container);
 
 elseif ($r == "gallery") $response = ctrlGallery($request, $response, $container);
 
