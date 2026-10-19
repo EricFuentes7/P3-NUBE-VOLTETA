@@ -2,7 +2,7 @@
     <div class="footer-container">
 
         <div class="footer-brand">
-            <a href="/" class="footer-logo">
+            <a href="/public/" class="footer-logo">
                 <img src="../../../public/Images/logo/Logotipo ciclista blanco Volteta.png" alt="Volteta">
             </a>
             <p class="footer-slogan">Mou-te millor, cuida el planeta</p>
@@ -12,7 +12,7 @@
             <h3 class="footer-title">Enllaços</h3>
             <ul>
                 <li><a href="/?r=bicicletes">Bicicleta</a></li>
-                <li><a href="/?r=tarifes">Tarifes</a></li>
+                <li><a href="/?r=rates">Tarifes</a></li>
                 <li><a href="/?r=galeria">Galeria</a></li>
                 <li><a href="/public/?r=about">Sobre nosaltres</a></li>
             </ul>

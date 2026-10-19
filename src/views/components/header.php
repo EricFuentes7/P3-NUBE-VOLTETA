@@ -15,12 +15,12 @@
             <a href="login.php" class="btnAuthMobile">Iniciar sessió</a>
             <a href="signUp.php" class="btnAuthMobile btnSignUpMobile">Registra't</a>
         </div>
-
+ 
         <!-- Menu (with desktop auth buttons inside) -->
         <div class="optionsHeader" id="optionsHeader">
             <a href="/public/">Inici</a>
             <a href="bycicles.php">Bicicleta</a>
-            <a href="rates.php">Tarifes</a>
+            <a href="/public/?r=rates">Tarifes</a>
             <a href="imageGallery.php">Galería</a>
             <a href="/public/?r=about">Sobre nosaltres</a>
 
