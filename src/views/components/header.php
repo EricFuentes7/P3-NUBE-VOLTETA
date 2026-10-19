@@ -21,7 +21,7 @@
             <a href="/public/">Inici</a>
             <a href="bycicles.php">Bicicleta</a>
             <a href="rates.php">Tarifes</a>
-            <a href="imageGallery.php">Galería</a>
+            <a href="/public/?r=gallery">Galería</a>
             <a href="/public/?r=about">Sobre nosaltres</a>
 
             <!-- Auth buttons visible only on desktop -->
