@@ -1,6 +1,5 @@
 <header>
     <div class="containerHeader">
-
         <!-- Hamburger button -->
         <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
             <span></span>
