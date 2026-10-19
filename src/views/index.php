@@ -13,12 +13,26 @@
 
 <body>
   <?php include __DIR__ . '/components/header.php'; ?>
-
   <main>
     <section class="portada">
-      <img src="/public/Images/bicicleta.png" alt="Bicicletes Volteta">
-    </section>
+        <div id="sliderVolteta"
+            class="carousel slide carousel-fade"
+            data-bs-ride="carousel"
+            data-bs-interval="4000"
+            data-bs-pause="false">
 
+            <div class="carousel-inner">
+                <?php foreach ($slider as $index => $slide) { ?>
+                    <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
+                        <img
+                            src="/public/Images/<?= htmlspecialchars($slide['imatge']) ?>"
+                            alt="<?= htmlspecialchars($slide['alt']) ?>"
+                        >
+                    </div>
+                <?php } ?>
+            </div>
+        </div>
+    </section>
     <section class="caracteristiques">
       <?php foreach ($images as $image) { ?>
         <div class="caracteristica">
@@ -32,6 +46,6 @@
 
   <?php include __DIR__ . '/components/footer.php'; ?>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

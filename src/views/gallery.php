@@ -8,8 +8,7 @@
     <link rel="stylesheet" href="/public/css/header.css">
     <link rel="stylesheet" href="/public/css/gallery.css">
     <link rel="stylesheet" href="/public/css/footer.css">
-    
-
+    <script src="/public/js/gallery.js"></script>
 </head>
 <body>
 

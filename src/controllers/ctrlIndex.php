@@ -11,6 +11,27 @@ function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset
 
     $response->set("images", $images);
 
+    $slider = [
+         [
+            "imatge" => "bicicleta.png",
+            "alt" => "Mobilitat sostenible"
+        ],
+        [
+            "imatge" => "frontPage/portada2.png",
+            "alt" => "Bicicletes Volteta"
+        ],
+        [
+            "imatge" => "frontPage/portada3.jpg",
+            "alt" => "Bicicleta a la natura"
+        ],
+         [
+            "imatge" => "frontPage/portada4.png",
+            "alt" => "Bicicleta a la natura"
+        ]
+    ];
+
+$response->set("slider", $slider);
+
     $response->setTemplate("index.php");
 
     return $response;

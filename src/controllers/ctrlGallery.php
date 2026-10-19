@@ -9,7 +9,6 @@ function ctrlGallery(\Emeset\Request $request, \Emeset\Response $response, \Emes
         ["ambient" => "ambient4.jpg","alt" => "Icona de preus"],
         ["ambient" => "ambient3.jpg", "alt" => "Icona de preus"],
         ["ambient" => "ambient6.jpg","alt" => "Icona de preus"],
-
     ];
 
     $response->set("images", $images);
