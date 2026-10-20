@@ -5,5 +5,9 @@
  * */ 
 
 $config = [
-    
+    "db" => [
+        "dsn" => "mysql:host=localhost;dbname=volteta",
+        "user" => "root",
+        "password" => "volteta123"
+    ]
 ];
