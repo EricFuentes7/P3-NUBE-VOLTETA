@@ -9,6 +9,7 @@
  include "../src/controllers/ctrlJson.php";
  include "../src/controllers/ctrlAbout.php";
  include "../src/controllers/ctrlGallery.php";
+ include "../src/controllers/ctrlPolicy.php";
 
 
 /**
@@ -39,6 +40,9 @@ elseif($r == "json") $response = ctrlJson($request, $response, $container);
 elseif ($r == "about") $response = ctrlAbout($request, $response, $container);
 
 elseif ($r == "gallery") $response = ctrlGallery($request, $response, $container);
+
+elseif ($r == "policy") $response = ctrlPolicy($request, $response, $container);
+
 
 else echo "No existeix la ruta";
 
