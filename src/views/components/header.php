@@ -21,12 +21,6 @@
             <a href="/public/">Inici</a>
             <a href="/public/?r=bycicles">Bicicleta</a>
             <a href="/public/?r=rates">Tarifes</a>
-<<<<<<< HEAD
-            <a href="/public/?r=imageGallery">Galería</a>
-            <a href="bycicles.php">Bicicleta</a>
-            <a href="rates.php">Tarifes</a>
-=======
->>>>>>> 15e51006def70ade97a5a5aa5938f35b08e4d687
             <a href="/public/?r=gallery">Galería</a>
             <a href="/public/?r=about">Sobre nosaltres</a>
 
