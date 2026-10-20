@@ -26,7 +26,7 @@
 
             <!-- Auth buttons visible only on desktop -->
             <div class="authDesktop">
-                <a href="/public/?r=login">Iniciar sessió</a>
+                <a href="/public/?r=signIn">Iniciar sessió</a>
                 <a href="/public/?r=signUp" id="btnSignUp">Registra't</a>
             </div>
         </div>
