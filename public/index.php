@@ -50,7 +50,6 @@ elseif ($r == "policy") $response = ctrlPolicy($request, $response, $container);
 
 elseif ($r == "rates") $response = ctrlRates($request, $response, $container);
 
-
 else echo "No existeix la ruta";
 
  /* Enviem la resposta al client. */
