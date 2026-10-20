@@ -1,3 +1,7 @@
+CREATE DATABASE IF NOT EXISTS volteta CHARACTER SET utf8mb4;
+USE volteta;
+SET NAMES utf8mb4;
+
 -- 1. USUARI
 CREATE TABLE IF NOT EXISTS usuari (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -33,11 +37,6 @@ CREATE TABLE IF NOT EXISTS tarifa (
     CONSTRAINT chk_preu CHECK (preu >= 0),
     CONSTRAINT chk_temps CHECK (tempsUtilitat > 0)
 );
-
-SHOW TABLES;
-
-
-USE volteta;
 
 -- 4. RESERVA
 CREATE TABLE IF NOT EXISTS reserva (
@@ -82,9 +81,6 @@ CREATE TABLE IF NOT EXISTS reparacio (
         )
 );
 
-
-USE volteta;
-
 -- 6. VALORACIO
 CREATE TABLE IF NOT EXISTS valoracio (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -114,18 +110,8 @@ CREATE TABLE IF NOT EXISTS solicitud_cancelacio (
         REFERENCES reserva(id)
 );
 
-SHOW TABLES;
-
-INSERT INTO bicicleta (
-    marca,
-    tipo,
-    descripcio,
-    disponibilitat
-)
-VALUES (
-    'Orbea',
-    'Muntanya',
-    'Bicicleta de prova',
-    'disponible'
-);
-SELECT * FROM bicicleta;
+-- Tarifes
+INSERT IGNORE INTO tarifa (id, nom, descripcio, preu, tempsUtilitat) VALUES
+(1, '1 hora', 'Ideal per a un recorregut curt', 5, 1),
+(2, '1 dia', 'La millor opció per gaudir del dia', 15, 24),
+(3, '1 setmana', 'Perfecte per a llargues aventures', 75, 168);
