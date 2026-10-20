@@ -48,13 +48,14 @@
 
 #btnSignUp{
     color: white;
-    background-color: #30b175;
+    background-color: green;
         text-decoration: none;
         font-size: 20px;
         font-weight: bold;
         padding: 10px 10px;
         border-radius: 18px;
         white-space: nowrap;
+        margin-left:30px;
 }
 
 /* Tablet (≤1024px) */
@@ -95,7 +96,7 @@
         width: 48px;
         height: 48px;
         padding: 12px;
-        background-color: #839E88;
+        background-color: green;
         border: none;
         border-radius: 10px;
         cursor: pointer;
@@ -139,9 +140,19 @@
     }
 
     .btnAuthMobile {
-        color: #0E7142;
+        color: green;
         text-decoration: none;
         font-size: 13px;
+        font-weight: bold;
+        padding: 8px 10px;
+        border-radius: 18px;
+        white-space: nowrap;
+    }
+
+    .btnAuthMobile:hover{
+        color:black;
+        text-decoration: none;
+        font-size: 15px;
         font-weight: bold;
         padding: 8px 10px;
         border-radius: 18px;
@@ -154,7 +165,7 @@
 
     .btnSignUpMobile {
         color: white;
-        background-color: #839E88;
+        background-color:green;
     }
 
     /* Dropdown menu (hidden by default) */
