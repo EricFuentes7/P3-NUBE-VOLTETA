@@ -15,9 +15,21 @@ main.signUp{
     width: 100%;
     max-width: 600px; /* Max width */
     margin-bottom: 30px;
-    
 }
 
+.title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #0E7142;
+    font-size: 30px;
+    text-align: center;
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+        font-weight: bold;
+
+}
 main.signUp h1, main.signUp h5 {
     margin-bottom: 20px;
 }

@@ -19,7 +19,6 @@
     background-color: white;
     border-radius: 25px;
     padding: 45px;
-
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
 }
 
@@ -100,18 +99,19 @@
 .login-btn {
     width: 100%;
     padding: 12px;
-    color: #0E7142;
+    background-color: #0E7142;
     border: none;
     border-radius: 14px;
     font-size: 22px;
     font-weight: bold;
     cursor: pointer;
-
+    color:white;
     transition: background-color 0.2s ease;
 }
 
 .login-btn:hover {
-        color: #0E7142;
+    color:white;
+    background-color: #21867a;
 }
 
 /* REGISTRE */
