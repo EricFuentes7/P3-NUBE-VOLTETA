@@ -12,6 +12,7 @@
  include "../src/controllers/ctrlGallery.php";
  include "../src/controllers/ctrlPolicy.php";
  include "../src/controllers/ctrlRates.php";
+ include "../src/controllers/ctrlSignIn.php";
 
 
 
@@ -49,6 +50,8 @@ elseif ($r == "gallery") $response = ctrlGallery($request, $response, $container
 elseif ($r == "policy") $response = ctrlPolicy($request, $response, $container);
 
 elseif ($r == "rates") $response = ctrlRates($request, $response, $container);
+
+elseif ($r == "signIn") $response = ctrlSignIn($request, $response, $container);
 
 else echo "No existeix la ruta";
 
