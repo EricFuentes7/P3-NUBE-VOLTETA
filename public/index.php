@@ -9,7 +9,11 @@
  include "../src/controllers/ctrlJson.php";
  include "../src/controllers/ctrlAbout.php";
  include "../src/controllers/ctrlSignUp.php";
- include "../src/controllers/ctrlGallery.php"; // Afegit del company
+ include "../src/controllers/ctrlGallery.php";
+ include "../src/controllers/ctrlPolicy.php";
+ include "../src/controllers/ctrlRates.php";
+
+
 
 /**
   * Carreguem les classes del Framework Emeset
@@ -41,6 +45,10 @@ elseif ($r == "about") $response = ctrlAbout($request, $response, $container);
 elseif ($r == "signUp") $response = ctrlSignUp($request, $response, $container);
 
 elseif ($r == "gallery") $response = ctrlGallery($request, $response, $container);
+
+elseif ($r == "policy") $response = ctrlPolicy($request, $response, $container);
+
+elseif ($r == "rates") $response = ctrlRates($request, $response, $container);
 
 else echo "No existeix la ruta";
 
