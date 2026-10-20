@@ -2,9 +2,11 @@
 
 function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response {
 
+    global $config;
+
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
-        // Recollir dades i les guardarem en variables
+        // 1. Recollir dades
         $nom = $_POST['nom'] ?? '';
         $cognoms = $_POST['cognoms'] ?? '';
         $username = $_POST['username'] ?? '';
@@ -12,26 +14,61 @@ function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emese
         $password = $_POST['password_signUp'] ?? '';
         $password_confirm = $_POST['password_signUp_confirm'] ?? '';
 
-        // Comprovar les contrasenyes que han de coincidir
+        // 2. Comprovar contrasenyes
         if($password !== $password_confirm){
             echo"<h1>Error: Les contrasenyes no coincideixen!</h1>";
             exit;
         }
 
-        // Codi per guardar a base de dades
-        
-        // Encriptar contrasenya
-        $passwordSafe = password_hash($password, PASSWORD_DEFAULT);
+        // 3. Encriptar la contrasenya
+        $passwordSegura = password_hash($password, PASSWORD_DEFAULT);
 
-        // Redirigir al inici
-        echo "<h1>Dades rebudes correctament!</h1>";
-        echo "<p><strong>Nom:</strong> " . htmlspecialchars($nom) . "</p>";
-        echo "<p><strong>Cognoms:</strong> " . htmlspecialchars($cognoms) . "</p>";
-        echo "<p><strong>Usuari:</strong> " . htmlspecialchars($username) . "</p>";
-        echo "<p><strong>Email:</strong> " . htmlspecialchars($email) . "</p>";
+        // 4. Gestionar la imatge (si l'usuari n'ha pujat una)
+        $nomFitxerImatge = null; 
+
+        if (isset($_FILES['img_profile_signUp']) && $_FILES['img_profile_signUp']['error'] === UPLOAD_ERR_OK) {
+            
+            $fitxerTemporal = $_FILES['img_profile_signUp']['tmp_name'];
+            $nomOriginal = $_FILES['img_profile_signUp']['name'];
+            
+            // Creem un nom únic (ex: 65b2f1a4.jpg)
+            $extensio = pathinfo($nomOriginal, PATHINFO_EXTENSION);
+            $nomFitxerImatge = uniqid() . '.' . $extensio;
+            
+            // Ruta on es guardarà la foto dins del projecte
+            $rutaDesti = "../public/Images/profiles/" . $nomFitxerImatge;
+
+            // Movem la foto de la carpeta temporal a la nostra carpeta
+            move_uploaded_file($fitxerTemporal, $rutaDesti);
+        }
+
+        // 5. Connectar a la base de dades
+        $db = new PDO(
+            $config["db"]["dsn"], 
+            $config["db"]["user"], 
+            $config["db"]["password"]
+        ); 
+
+        // 6. Guardar a la base de dades
+        $sql = "INSERT INTO usuari (nom, cognoms, nomUsuari, correu, contrasenya, avatar) 
+                VALUES (:nom, :cognoms, :nomUsuari, :correu, :contrasenya, :avatar)";
+        
+        $stmt = $db->prepare($sql);
+        
+        $stmt->execute([
+            ':nom'        => $nom,
+            ':cognoms'    => $cognoms,
+            ':nomUsuari'  => $username,
+            ':correu'     => $email,
+            ':contrasenya'=> $passwordSegura,
+            ':avatar'     => $nomFitxerImatge // AQUÍ ES GUARDA EL NOM A LA BD
+        ]);
+
+        // 7. Redirigir a l'inici
+        header("Location: /public/?r=");
         exit;
     }
-    $response->setTemplate("signUp.php");
 
+    $response->setTemplate("signUp.php");
     return $response;
 }
