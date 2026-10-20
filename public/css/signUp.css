@@ -26,7 +26,6 @@ main.signUp{
     font-size: 30px;
     text-align: center;
     margin: 0;
-    font-family: 'Times New Roman', Times, serif;
         font-weight: bold;
 
 }
@@ -79,8 +78,3 @@ main.signUp h1, main.signUp h5 {
 input[type="file"]::file-selector-button {
     margin-right: 20px;
 }
-
-
-
-
-
