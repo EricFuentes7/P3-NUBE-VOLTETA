@@ -9,7 +9,7 @@
     <title>Política de privacitat - Volteta</title>
 
     <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/privacy.css">
+    <link rel="stylesheet" href="/public/css/policy.css">
     <link rel="stylesheet" href="/public/css/footer.css">
 </head>
 
