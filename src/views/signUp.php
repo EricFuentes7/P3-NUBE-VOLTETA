@@ -15,12 +15,12 @@
   <?php include __DIR__ . '/components/header.php'; ?>
 
     <main class="signUp">
-        <h1>Crea el teu compte</h1>
-        <p class="textSignUpJoin">Uneix-te a la comunitat Volteta</p>
-
-    
+        
         <form action="/public/?r=signUp" method="POST" class="signup-form" enctype="multipart/form-data">
-
+            <div class="title">
+                <h1>Crea el teu compte</h1>
+                <p class="textSignUpJoin">Uneix-te a la comunitat Volteta</p>
+            </div>
             <div class="form-group">
                 <label for="nom">Nom:</label>
                 <input type="text" id="nom" name="nom" required placeholder="El teu nom">
@@ -61,7 +61,7 @@
             <button type="submit" class="btn-submit">Registrar-se</button>
         </form>
 
-        <p>Ja tens compte? <a href="/public/?r=login">Inicia sessió aquí</a></p>
+        <p>Ja tens compte? <a href="/public/?r=signIn">Inicia sessió aquí</a></p>
     </main>
 
     <?php include __DIR__ . '/components/footer.php'; ?>
