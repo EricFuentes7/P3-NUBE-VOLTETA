@@ -12,8 +12,8 @@
 
         <!-- Auth buttons visible only on mobile -->
         <div class="authMobile">
-            <a href="login.php" class="btnAuthMobile">Iniciar sessió</a>
-            <a href="signUp.php" class="btnAuthMobile btnSignUpMobile">Registra't</a>
+            <a href="/public/?r=signIn" class="btnAuthMobile">Iniciar sessió</a>
+            <a href="/public/?r=signUp" class="btnAuthMobile btnSignUpMobile">Registra't</a>
         </div>
  
         <!-- Menu (with desktop auth buttons inside) -->
