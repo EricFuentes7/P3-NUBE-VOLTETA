@@ -14,12 +14,7 @@
 
                 <li><a href="/?r=bycicles">Bicicleta</a></li>
                 <li><a href="/?r=rates">Tarifes</a></li>
-                <li><a href="/?r=imageGallery">Galeria</a></li>
-
-                <li><a href="/?r=bicicletes">Bicicleta</a></li>
-                <li><a href="/?r=tarifes">Tarifes</a></li>
                 <li><a href="/public/?r=gallery">Galeria</a></li>
-
                 <li><a href="/public/?r=about">Sobre nosaltres</a></li>
             </ul>
         </nav>
