@@ -10,7 +10,6 @@
  include "../src/controllers/ctrlAbout.php";
  include "../src/controllers/ctrlSignUp.php";
  include "../src/controllers/ctrlGallery.php";
- include "../src/controllers/ctrlRates.php";
 
 
 /**
@@ -43,8 +42,6 @@ elseif ($r == "about") $response = ctrlAbout($request, $response, $container);
 elseif ($r == "signUp") $response = ctrlSignUp($request, $response, $container);
 
 elseif ($r == "gallery") $response = ctrlGallery($request, $response, $container);
-
-elseif ($r == "rates") $response = ctrlRates($request, $response, $container);
 
 else echo "No existeix la ruta";
 

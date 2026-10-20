@@ -23,7 +23,7 @@
             <ul>
                 <li><a href="#">Avís legal</a></li>
                 <li><a href="#">Cookies</a></li>
-                <li><a href="#">Política de privacitat</a></li>
+                <li><a href="/public/?r=policy">Política de privacitat</a></li>
             </ul>
         </nav>
     </div>
