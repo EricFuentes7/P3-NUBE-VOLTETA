@@ -1,6 +1,9 @@
 <?php
 
+
 function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response {
+
+global $config;
 
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
@@ -23,13 +26,27 @@ function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emese
         // Encriptar contrasenya
         $passwordSafe = password_hash($password, PASSWORD_DEFAULT);
 
-        // Redirigir al inici
-        echo "<h1>Dades rebudes correctament!</h1>";
-        echo "<p><strong>Nom:</strong> " . htmlspecialchars($nom) . "</p>";
-        echo "<p><strong>Cognoms:</strong> " . htmlspecialchars($cognoms) . "</p>";
-        echo "<p><strong>Usuari:</strong> " . htmlspecialchars($username) . "</p>";
-        echo "<p><strong>Email:</strong> " . htmlspecialchars($email) . "</p>";
-        exit;
+        // connexió a base de dades
+        $db = new PDO(
+            $config["db"]["dsn"], 
+            $config["db"]["user"], 
+            $config["db"]["password"]
+        );
+
+        // preparar consulta
+        $sql = "INSERT INTO usuari (nom, cognoms, nomUsuari, correu, contrasenya)
+                VALUES (:nom, :cognoms, :nomUsuari, :correu, :contrasenya)";
+
+        $stmt = $db->prepare($sql);
+
+        // executar
+        $stmt->execute([
+            ':nom' => $nom,
+            ':cognoms' => $cognoms,
+            ':nomUsuari' => $username,
+            ':correu' => $email,
+            ':contrasenya' => $passwordSafe
+        ]);
     }
     $response->setTemplate("signUp.php");
 
