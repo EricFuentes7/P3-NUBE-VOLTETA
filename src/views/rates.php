@@ -22,13 +22,13 @@
 
     <section class="rates-list" aria-label="Llista de tarifes">
       <?php foreach ($rates as $rate) { ?>
-        <article class="rate-card"<?php echo $rate['featured']; ?>>
-          <h2><?php echo ($rate['duration']); ?></h2>
-          <p class="rate-price"><?php echo ($rate['price']); ?> €</p>
-          <img src="/public/Images/icon/<?php echo ($rate['icon']); ?>"
-               alt="<?php echo ($rate['alt']); ?>">
-          <p class="rate-description"><?php echo ($rate['description']); ?></p>
-          <a href="" class="rate-button">Reserva</a>
+        <article class="rate-card">
+          <h2><?php echo ($rate['nom']); ?></h2>
+          <p class="rate-price"><?php echo (float) $rate['preu']; ?> €</p>
+          <img src="/public/Images/icon/ecoBike.png"
+               alt="Icona de bicicleta per al lloguer de <?php echo ($rate['nom']); ?>">
+          <p class="rate-description"><?php echo ($rate['descripcio']); ?></p>
+          <a href="#" class="rate-button">Reserva</a>
         </article>
       <?php } ?>
     </section>

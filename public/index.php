@@ -15,6 +15,10 @@
  include "../src/controllers/ctrlSignIn.php";
 
 
+ 
+ include "../src/Models/Rates.php";
+
+
 
 /**
   * Carreguem les classes del Framework Emeset
