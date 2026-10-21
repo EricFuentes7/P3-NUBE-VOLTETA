@@ -1,0 +1,127 @@
+
+/* AVÍS LEGAL */
+
+.legal-main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto 70px;
+}
+
+/* CAPÇALERA */
+
+.legal-hero {
+    background-color: #0E7142;
+    color: white;
+    text-align: center;
+    padding: 45px 25px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+}
+
+.legal-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.legal-hero h1 {
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.legal-hero p {
+    font-size: 18px;
+    margin: 0;
+}
+
+/* TARGETES */
+
+.legal-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.legal-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #e0eae2;
+    box-shadow: 0 5px 20px rgba(0, 60, 30, 0.07);
+    transition: transform 0.2s ease;
+}
+
+.legal-card:hover {
+    transform: translateY(-4px);
+}
+
+.legal-number {
+    display: inline-block;
+    background-color: #e5f2e9;
+    color: #0E7142;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 7px 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.legal-card h2 {
+    color: #0E7142;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.legal-card p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.legal-link {
+    color: #0E7142;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.legal-link:hover {
+    text-decoration: underline;
+}
+
+/* MÒBIL */
+
+@media (max-width: 768px) {
+    .legal-main {
+        width: 92%;
+        margin: 25px auto 40px;
+    }
+
+    .legal-hero {
+        padding: 35px 20px;
+    }
+
+    .legal-hero h1 {
+        font-size: 29px;
+    }
+
+    .legal-hero p {
+        font-size: 16px;
+    }
+
+    .legal-content {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-card {
+        padding: 22px;
+    }
+
+    .legal-card h2 {
+        font-size: 20px;
+    }
+
+    .legal-card p {
+        font-size: 15px;
+    }
+}
