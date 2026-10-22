@@ -1,0 +1,140 @@
+
+.bicicletes-main {
+    width: 95%;
+    max-width: 1400px;
+    margin: 35px auto;
+}
+
+.bicicletes-main h1 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.bicicletes-main > p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+/* DISTRIBUCIÓ */
+
+.bicicletes-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 40px;
+}
+
+/* FILTRES */
+
+.filtres h2 {
+    font-size: 23px;
+    margin: 20px 0 10px;
+}
+
+.filtres label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.filtres input {
+    width: 22px;
+    height: 22px;
+    accent-color: #0E7142;
+}
+
+.filtres button {
+    width: 100%;
+    background: #86a18b;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+/* BICICLETES */
+
+.bicicletes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.bici-card {
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    padding: 20px 30px;
+    box-shadow: 0 6px 10px #0003;
+    background-color: white;
+}
+
+.bici-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+}
+
+.bici-card h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0 5px;
+}
+
+.bici-estat {
+    color: #006747;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.bici-preu {
+    color: #006747;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.btn-reservar,
+.btn-no-disponible {
+    display: block;
+    text-align: center;
+    width: 90%;
+    margin: 15px auto 0;
+    padding: 8px;
+    background: #86a18b;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+.btn-reservar:hover {
+    background: #0E7142;
+    color: white;
+}
+
+.btn-no-disponible {
+    background: #aaa;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .bicicletes-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .bicicletes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bici-card {
+        padding: 20px;
+    }
+
+    .filtres label {
+        font-size: 17px;
+    }
+}
