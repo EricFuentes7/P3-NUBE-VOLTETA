@@ -1,4 +1,3 @@
-
 <?php
 
 function ctrlBicycle(\Emeset\Request $request,\Emeset\Response $response,\Emeset\Container $container): \Emeset\Response {
