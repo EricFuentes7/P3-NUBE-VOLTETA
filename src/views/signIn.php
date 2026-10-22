@@ -23,8 +23,13 @@
                 <h1>Iniciar sessió</h1>
                 <p class="login-subtitle">Accedeix al teu compte</p>
 
-                <form action="/login" method="POST">
-
+                <form action="/public/?r=signIn" method="POST">
+                <!-- Mostrar error si n'hi ha -->
+                 <?php if(isset($error)):?>
+                    <div style="color:red;margin-bottom:15px;text-align:center;">
+                        <?php echo $error; ?>
+                    </div>
+                    <?php endif; ?>
                     <div class="form-group">
                         <label for="usuari">
                             Nom usuari o correu
