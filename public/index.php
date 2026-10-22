@@ -14,6 +14,7 @@
  include "../src/controllers/ctrlRates.php";
  include "../src/controllers/ctrlSignIn.php";
  include "../src/controllers/ctrlLegal.php";
+ include "../src/controllers/ctrlBicycle.php";
 
 
  
@@ -59,6 +60,8 @@ elseif ($r == "rates") $response = ctrlRates($request, $response, $container);
 elseif ($r == "signIn") $response = ctrlSignIn($request, $response, $container);
 
 elseif ($r == "legal") $response = ctrlLegal($request, $response, $container);
+
+elseif ($r == "bicycle") $response = ctrlBicycle($request, $response, $container);
 
 else echo "No existeix la ruta";
 

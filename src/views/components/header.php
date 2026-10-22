@@ -19,7 +19,7 @@
         <!-- Menu (with desktop auth buttons inside) -->
         <div class="optionsHeader" id="optionsHeader">
             <a href="/public/">Inici</a>
-            <a href="/public/?r=bycicles">Bicicleta</a>
+            <a href="/public/?r=bicycle">Bicicleta</a>
             <a href="/public/?r=rates">Tarifes</a>
             <a href="/public/?r=gallery">Galería</a>
             <a href="/public/?r=about">Sobre nosaltres</a>
