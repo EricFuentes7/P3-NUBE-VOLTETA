@@ -1,5 +1,8 @@
 <?php
 
+// Carregar Model pel fet de que PGP sàpiga què és la classe SignUp
+require_once __DIR__ . '/../Models/SignUp.php';
+
 function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response {
 
     global $config;
@@ -42,27 +45,10 @@ function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emese
             move_uploaded_file($fitxerTemporal, $rutaDesti);
         }
 
-        // 5. Connectar a la base de dades
-        $db = new PDO(
-            $config["db"]["dsn"], 
-            $config["db"]["user"], 
-            $config["db"]["password"]
-        ); 
+        // cridem model per guardar l'usuari
 
-        // 6. Guardar a la base de dades
-        $sql = "INSERT INTO usuari (nom, cognoms, nomUsuari, correu, contrasenya, avatar) 
-                VALUES (:nom, :cognoms, :nomUsuari, :correu, :contrasenya, :avatar)";
-        
-        $stmt = $db->prepare($sql);
-        
-        $stmt->execute([
-            ':nom'        => $nom,
-            ':cognoms'    => $cognoms,
-            ':nomUsuari'  => $username,
-            ':correu'     => $email,
-            ':contrasenya'=> $passwordSegura,
-            ':avatar'     => $nomFitxerImatge // AQUÍ ES GUARDA EL NOM A LA BD
-        ]);
+        $signUpModel = new SignUp($config);
+        $signUpModel->createUser($nom, $cognoms, $username, $email, $passwordSegura, $nomFitxerImatge);
 
         // 7. Redirigir a l'inici
         header("Location: /public/?r=");
