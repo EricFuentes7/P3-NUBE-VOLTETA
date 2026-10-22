@@ -1,0 +1,57 @@
+services:
+  # Contenidor de l'aplicació (Apache + PHP)
+  web:
+    image: ${APP_IMAGE:-volteta:1.0}
+    ports:
+      - 8080:80                         # port 8080 del teu PC -> port 80 del contenidor
+    environment:                        # variables que llegeix config.php amb getenv()
+      DB_HOST: db                       # IMPORTANT: és "db", no "localhost"
+      DB_PORT: "3306"
+      DB_NAME: ${MYSQL_DATABASE:-volteta}
+      DB_USER: ${MYSQL_USER:-volteta_app}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Defineix MYSQL_PASSWORD al fitxer .env}
+    volumes:
+      # Conserva els avatars pujats encara que s'esborri el contenidor
+      - volteta_profiles:/var/www/html/public/Images/profiles
+    depends_on:
+      db:
+        condition: service_healthy      # la web espera que MySQL estigui llest
+    networks:
+      - interna
+      - web_access
+
+  # Contenidor de la base de dades
+  db:
+    image: mysql:8.4
+    environment:                        # amb això MySQL crea la BD i l'usuari
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-volteta}
+      MYSQL_USER: ${MYSQL_USER:-volteta_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Defineix MYSQL_PASSWORD al fitxer .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Defineix MYSQL_ROOT_PASSWORD al fitxer .env}
+    volumes:
+      # Conserva les dades de la BD encara que s'esborri el contenidor
+      - volteta_db_data:/var/lib/mysql
+      # El nostre dataBase.sql s'executa sol només la primera vegada (amb la BD buida).
+      # La ruta és relativa a aquest compose.yaml (deploy/docker/), per això pugem dos nivells
+      - ../../src/sql/dataBase.sql:/docker-entrypoint-initdb.d/01-dataBase.sql:ro
+    healthcheck:                        # comprova si MySQL ja respon
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - interna
+
+networks:
+  # Xarxa privada entre web i db: "internal" vol dir que no té accés des de fora,
+  # així ningú pot connectar-se directament a MySQL des d'internet
+  interna:
+    internal: true
+  # Xarxa per on la web és accessible des del teu PC
+  web_access:
+    driver: bridge
+
+# Emmagatzematge que sobreviu als contenidors
+volumes:
+  volteta_db_data:
+  volteta_profiles:
