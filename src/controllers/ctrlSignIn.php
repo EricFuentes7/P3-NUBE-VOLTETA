@@ -8,15 +8,15 @@ function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emese
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-        $userInput = $_POST['usuari'] ?? '';
-        $password = $_POST['contrasenya'] ?? '';
+        $userInput = $request->get(INPUT_POST, "usuari") ?? '';
+        $password = $request->getRaw(INPUT_POST, "contrasenya") ?? '';
 
         $signInModel = new SignIn($config);
         $user = $signInModel->validationUser($userInput, $password);
 
         if ($user) {
-            $_SESSION['user_id'] = $user['id'];
-            $_SESSION['user_nom'] = $user['nom'];
+            $response->setSession("user_id", $user['id']);
+            $response->setSession("user_nom",$user['nom']);
 
             header("Location: /public/?r=");
             exit;
