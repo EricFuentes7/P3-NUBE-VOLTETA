@@ -1,6 +1,7 @@
 <?php
 
-function ctrlPolicy(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response{
+function ctrlPolicy(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
+{
 
     $response->setTemplate("policy.php");
 

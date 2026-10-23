@@ -1,6 +1,7 @@
 <?php
 
-function ctrlRates(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response {
+function ctrlRates(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
+{
 
     $db = $container->config["db"];
 
