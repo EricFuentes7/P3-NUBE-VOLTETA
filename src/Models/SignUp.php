@@ -1,31 +1,34 @@
 <?php
-class SignUp{
-    private $db;
 
-    // El constructor fa la connexió a la base de dades
+namespace Models;
 
-    public function __construct($config){
-        $this->db = new PDO(
-            $config["db"]["dsn"],
-            $config["db"]["user"],
-            $config["db"]["password"]
-        );
+class SignUp
+{
+    public \PDO $sql;
+
+    public function __construct(Db $db)
+    {
+        $this->sql = $db->getDb();
     }
 
-    // Mètode per fer insert a la taula
-    public function createUser($nom, $cognoms, $username, $email, $passwordSegura, $avatar){
-        $sql = "INSERT INTO usuari (nom, cognoms, nomUsuari, correu, contrasenya, avatar)
-        VALUES (:nom, :cognoms, :nomUsuari, :correu, :contrasenya, :avatar)";
-
-        $stmt = $this->db->prepare($sql);
-
-        return $stmt->execute([
-            ':nom' => $nom,
-            ':cognoms' => $cognoms,
-            ':nomUsuari' => $username,
-            ':correu' => $email,
-            ':contrasenya' => $passwordSegura,
-            ':avatar' => $avatar
-        ]);
+    // Insert a la taula
+    public function createUser($nom, $cognoms, $username, $email, $passwordSegura, $avatar): bool
+    {
+        $stm = $this->sql->prepare('INSERT INTO usuari (nom, cognoms, nomUsuari, correu, contrasenya, avatar)
+        VALUES (:nom, :cognoms, :nomUsuari, :correu, :contrasenya, :avatar)');
+        $result = false;
+        try {
+            $result = $stm->execute([
+                ':nom' => $nom,
+                ':cognoms' => $cognoms,
+                ':nomUsuari' => $username,
+                ':correu' => $email,
+                ':contrasenya' => $passwordSegura,
+                ':avatar' => $avatar
+            ]);
+        } catch (\PDOException $e) {
+            echo "Error";
+        }
+        return $result;
     }
 }

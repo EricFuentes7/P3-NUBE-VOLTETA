@@ -1,25 +1,26 @@
 <?php
 
-class SignIn {
-    private $db;
+namespace Models;
 
-    public function __construct($config) {
-        $this->db = new PDO(
-            $config["db"]["dsn"], 
-            $config["db"]["user"], 
-            $config["db"]["password"]
-        );
+class SignIn
+{
+    public \PDO $sql;
+
+    public function __construct(Db $db)
+    {
+        $this->sql = $db->getDb();
     }
 
-    public function validationUser($userInput, $password) {
-        $sql = "SELECT * FROM usuari WHERE correu = :input OR nomUsuari = :input";
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute([':input' => $userInput]);
-        
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    public function validationUser($userInput, $password)
+    {
+        $query = "SELECT * FROM usuari WHERE correu = :input OR nomUsuari = :input";
+        $stm = $this->sql->prepare($query);
+        $stm->execute([':input' => $userInput]);
+
+        $user = $stm->fetch(\PDO::FETCH_ASSOC);
 
         if ($user) {
-            
+
             if (password_verify($password, $user['contrasenya'])) {
                 return $user;
             }
