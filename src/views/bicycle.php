@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -22,7 +21,6 @@
 
     <div class="bicicletes-layout">
 
-        <!-- FILTRES -->
         <aside class="filtres">
             <form method="GET" action="/public/">
                 <input type="hidden" name="r" value="bicycle">
@@ -30,41 +28,35 @@
                 <h2>Tipus</h2>
 
                 <label>
-                    <input type="checkbox" name="tipus[]"
-                           value="Ciutat">
+                    <input type="checkbox" name="tipus[]" value="Ciutat"
+                        <?= in_array('Ciutat', $_GET['tipus'] ?? []) ? 'checked' : '' ?>>
                     Ciutat
                 </label>
 
                 <label>
-                    <input type="checkbox" name="tipus[]"
-                           value="Muntanya">
+                    <input type="checkbox" name="tipus[]" value="Muntanya"
+                        <?= in_array('Muntanya', $_GET['tipus'] ?? []) ? 'checked' : '' ?>>
                     Muntanya
                 </label>
 
                 <label>
-                    <input type="checkbox" name="tipus[]"
-                           value="Elèctrica">
+                    <input type="checkbox" name="tipus[]" value="Elèctrica"
+                        <?= in_array('Elèctrica', $_GET['tipus'] ?? []) ? 'checked' : '' ?>>
                     Elèctrica
                 </label>
 
                 <h2>Estat</h2>
 
                 <label>
-                    <input type="checkbox" name="estat[]"
-                           value="disponible">
+                    <input type="checkbox" name="estat[]" value="disponible"
+                        <?= in_array('disponible', $_GET['estat'] ?? []) ? 'checked' : '' ?>>
                     Disponibles
                 </label>
 
                 <label>
-                    <input type="checkbox" name="estat[]"
-                           value="llogada">
+                    <input type="checkbox" name="estat[]" value="llogada"
+                        <?= in_array('llogada', $_GET['estat'] ?? []) ? 'checked' : '' ?>>
                     Llogades
-                </label>
-
-                <label>
-                    <input type="checkbox" name="estat[]"
-                           value="avariada">
-                    Avariades
                 </label>
 
                 <button type="submit">Filtrar</button>
@@ -73,6 +65,9 @@
 
         <!-- TARGETES DE BICICLETES -->
         <section class="bicicletes-grid">
+        <?php if (empty($bicicletes)) { ?>
+            <p>No s'han trobat bicicletes amb aquests filtres.</p>
+        <?php } ?>
 
             <?php foreach ($bicicletes as $bici) { ?>
 

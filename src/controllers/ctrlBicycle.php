@@ -1,27 +1,40 @@
 <?php
 
-function ctrlBicycle(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
-{
+function ctrlBicycle(\Emeset\Request $request, \Emeset\Response $response, Container $container): \Emeset\Response {
 
-    // Obtenim la configuració de la base de dades
-    global $config;
+    // Obtenim totes les bicicletes de la base de dades
+    $bicicletes = $container->Bicycles()->getAll();
 
-    // Connectem amb MySQL
-    $db = new PDO(
-        $config["db"]["dsn"],
-        $config["db"]["user"],
-        $config["db"]["password"]
-    );
+    // Recollim els checkbox seleccionats
+    $tipus = $_GET['tipus'] ?? [];
+    $estats = $_GET['estat'] ?? [];
 
-    // Consultem totes les bicicletes
-    $sql = "SELECT * FROM bicicleta";
-    $stmt = $db->query($sql);
+    // Guardem només les bicicletes que compleixen els filtres
+    $bicicletesFiltrades = [];
 
-    // Guardem els resultats en un array
-    $bicicletes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($bicicletes as $bici) {
 
-    // Enviem les dades a la vista
-    $response->set("bicicletes", $bicicletes);
+        // Les bicicletes avariades no es mostren mai
+        if ($bici['disponibilitat'] === 'avariada') {
+            continue;
+        }
+
+        // Comprovem el tipus
+        if (!empty($tipus) && !in_array($bici['tipo'], $tipus)) {
+            continue;
+        }
+
+        // Comprovem l'estat
+        if (!empty($estats) && !in_array($bici['disponibilitat'], $estats)) {
+            continue;
+        }
+
+        // Si compleix les condicions, la guardem
+        $bicicletesFiltrades[] = $bici;
+    }
+
+    // Enviem les bicicletes filtrades a la vista
+    $response->set("bicicletes", $bicicletesFiltrades);
 
     // Carreguem la vista
     $response->setTemplate("bicycle.php");

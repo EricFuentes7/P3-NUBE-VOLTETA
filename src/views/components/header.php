@@ -15,7 +15,7 @@
             <a href="/public/?r=signIn" class="btnAuthMobile">Iniciar sessió</a>
             <a href="/public/?r=signUp" class="btnAuthMobile btnSignUpMobile">Registra't</a>
         </div>
- 
+
         <!-- Menu (with desktop auth buttons inside) -->
         <div class="optionsHeader" id="optionsHeader">
             <a href="/public/">Inici</a>

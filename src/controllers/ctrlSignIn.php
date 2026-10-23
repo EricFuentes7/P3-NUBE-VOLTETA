@@ -16,7 +16,7 @@ function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emese
 
         if ($user) {
             $response->setSession("user_id", $user['id']);
-            $response->setSession("user_nom",$user['nom']);
+            $response->setSession("user_nom", $user['nom']);
 
             header("Location: /public/?r=");
             exit;
