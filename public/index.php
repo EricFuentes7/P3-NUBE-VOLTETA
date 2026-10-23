@@ -12,7 +12,6 @@
  include "../src/controllers/ctrlLegal.php";
  include "../src/controllers/ctrlBicycle.php";
 
-
  
  // Models
  include "../src/Models/Db.php";
@@ -21,6 +20,8 @@
  include "../src/Models/SignIn.php";
  include "../src/Models/SignUp.php";
 
+ //Middleware
+ include "../src/middleware/auth.php";
 
 
  include "../src/Emeset/Container.php";
@@ -54,7 +55,10 @@ elseif ($r == "legal") $response = ctrlLegal($request, $response, $container);
 
 elseif ($r == "bicycle") $response = ctrlBicycle($request, $response, $container);
 
+
 else echo "No existeix la ruta";
 
  // Enviem la resposta al client
  $response->execute();
+
+ 
