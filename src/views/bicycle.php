@@ -93,7 +93,7 @@
                     </p>
 
                     <?php if ($bici['disponibilitat'] === 'disponible') { ?>
-                        <a href="/public/?r=signIn" class="btn-reservar">
+                        <a href="/public/?r=reservation" class="btn-reservar">
                             Reservar
                         </a>
                     <?php } else { ?>
