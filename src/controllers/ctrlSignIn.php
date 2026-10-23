@@ -1,16 +1,12 @@
 <?php
 
-require_once __DIR__ . '/../Models/SignIn.php';
-
-function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response{
-    global $config;
-
+function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, Container $container): \Emeset\Response{
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
         
         $userInput = $_POST['usuari'] ?? '';
         $password = $_POST['contrasenya'] ?? '';
         
-        $signInModel = new SignIn($config);
+        $signInModel = $container->SignIn();
         $user = $signInModel->validationUser($userInput, $password);
 
         if($user){

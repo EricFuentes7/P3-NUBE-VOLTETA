@@ -1,15 +1,10 @@
 <?php
 
-// Carregar Model pel fet de que PGP sàpiga què és la classe SignUp
-require_once __DIR__ . '/../Models/SignUp.php';
-
-function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response {
-
-    global $config;
+function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, Container $container): \Emeset\Response {
 
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
-        // 1. Recollir dades
+        // Recollir dades
         $nom = $_POST['nom'] ?? '';
         $cognoms = $_POST['cognoms'] ?? '';
         $username = $_POST['username'] ?? '';
@@ -17,16 +12,16 @@ function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emese
         $password = $_POST['password_signUp'] ?? '';
         $password_confirm = $_POST['password_signUp_confirm'] ?? '';
 
-        // 2. Comprovar contrasenyes
+        // Comprovar contrasenyes
         if($password !== $password_confirm){
             echo"<h1>Error: Les contrasenyes no coincideixen!</h1>";
             exit;
         }
 
-        // 3. Encriptar la contrasenya
+        // Encriptar la contrasenya
         $passwordSegura = password_hash($password, PASSWORD_DEFAULT);
 
-        // 4. Gestionar la imatge (si l'usuari n'ha pujat una)
+        // Gestionar la imatge (si l'usuari n'ha pujat una)
         $nomFitxerImatge = null; 
 
         if (isset($_FILES['img_profile_signUp']) && $_FILES['img_profile_signUp']['error'] === UPLOAD_ERR_OK) {
@@ -34,7 +29,7 @@ function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emese
             $fitxerTemporal = $_FILES['img_profile_signUp']['tmp_name'];
             $nomOriginal = $_FILES['img_profile_signUp']['name'];
             
-            // Creem un nom únic (ex: 65b2f1a4.jpg)
+            // Creem un nom únic
             $extensio = pathinfo($nomOriginal, PATHINFO_EXTENSION);
             $nomFitxerImatge = uniqid() . '.' . $extensio;
             
@@ -45,12 +40,17 @@ function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, \Emese
             move_uploaded_file($fitxerTemporal, $rutaDesti);
         }
 
-        // cridem model per guardar l'usuari
+        // Cridem model per guardar l'usuari
 
-        $signUpModel = new SignUp($config);
-        $signUpModel->createUser($nom, $cognoms, $username, $email, $passwordSegura, $nomFitxerImatge);
+        $signUpModel = $container->SignUp();
+        $creat = $signUpModel->createUser($nom, $cognoms, $username, $email, $passwordSegura, $nomFitxerImatge);
 
-        // 7. Redirigir a l'inici
+        if(!$creat){
+            echo"<h1>Error: No s'ha pogut crear l'usuari (potser el nom d'usuari o el correu ja existeixen).</h1>";
+            exit;
+        }
+
+        // Redirigir a l'inici
         header("Location: /public/?r=");
         exit;
     }

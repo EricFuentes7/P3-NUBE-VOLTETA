@@ -17,8 +17,12 @@
  include "../src/controllers/ctrlBicycle.php";
 
 
- 
+// Models
+ include "../src/Models/Db.php";
  include "../src/Models/Rates.php";
+ include "../src/Models/Bicycles.php";
+ include "../src/Models/SignIn.php";
+ include "../src/Models/SignUp.php";
 
 
 
@@ -29,11 +33,11 @@
  include "../src/Emeset/Container.php";
  include "../src/Emeset/Request.php";
  include "../src/Emeset/Response.php";
+ include "../src/Container.php";
 
  $request = new \Emeset\Request();
  $response = new \Emeset\Response();
- $container = new \Emeset\Container($config);
-
+ $container = new \Container($config); 
  /* 
   * Aquesta és la part que fa que funcioni el Front Controller.
   * Si no hi ha cap paràmetre, carreguem la pàgina d'inici.
