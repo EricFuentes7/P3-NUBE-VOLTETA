@@ -1,7 +1,7 @@
-
 <?php
 
-function ctrlBicycle(\Emeset\Request $request,\Emeset\Response $response,\Emeset\Container $container): \Emeset\Response {
+function ctrlBicycle(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
+{
 
     // Obtenim la configuració de la base de dades
     global $config;

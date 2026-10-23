@@ -1,6 +1,7 @@
 <?php
 
-function ctrlAbout(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response {
+function ctrlAbout(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
+{
 
     $values = [
         [
