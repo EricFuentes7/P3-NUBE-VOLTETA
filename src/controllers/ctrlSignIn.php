@@ -1,6 +1,5 @@
 <?php
 
-require_once __DIR__ . '/../Models/SignIn.php';
 
 function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
 {

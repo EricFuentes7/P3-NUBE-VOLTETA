@@ -11,6 +11,7 @@
  include "../src/controllers/ctrlSignIn.php";
  include "../src/controllers/ctrlLegal.php";
  include "../src/controllers/ctrlBicycle.php";
+ include "../src/controllers/ctrlReservation.php";
 
  
  // Models
@@ -55,6 +56,7 @@ elseif ($r == "legal") $response = ctrlLegal($request, $response, $container);
 
 elseif ($r == "bicycle") $response = ctrlBicycle($request, $response, $container);
 
+elseif ($r == "reservation") $response = ctrlReservation($request, $response, $container);
 
 else echo "No existeix la ruta";
 
