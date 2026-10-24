@@ -58,6 +58,8 @@ elseif ($r == "bicycle") $response = ctrlBicycle($request, $response, $container
 
 elseif ($r == "reservation") $response = ctrlReservation($request, $response, $container);
 
+//elseif ($r == "reservation") {$response = auth($request, $response,$container,'ctrlReservation');}
+
 else echo "No existeix la ruta";
 
  // Enviem la resposta al client
