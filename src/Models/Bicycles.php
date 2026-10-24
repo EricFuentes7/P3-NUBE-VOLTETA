@@ -24,4 +24,14 @@ class Bicycles
         }
         return $result;
     }
+
+    public function getById($id)
+    {
+        $sql = "SELECT * FROM bicicleta WHERE id = ?";
+
+        $stmt = $this->sql->prepare($sql); // Preparem la consulta sql abans de executar-l
+        $stmt->execute([$id]); // Executa la consulta utilitzant l'id que hem rebut
+
+        return $stmt->fetch(\PDO::FETCH_ASSOC); //Recuperem una sola fila de la base de dades (només volem d'una bicicleta)
+    }
 }

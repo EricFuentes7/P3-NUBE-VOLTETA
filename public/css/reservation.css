@@ -1,0 +1,125 @@
+/* PÀGINA DE RESERVES */
+
+.reserva-main {
+    width: 95%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* INFORMACIÓ DE LA BICICLETA */
+
+.detall-bicicleta {
+    display: grid;
+    grid-template-columns: 310px 1fr 180px;
+    gap: 60px;
+    align-items: center;
+}
+
+.foto-bicicleta img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    border-radius: 20px;
+    background: #f7f7f7;
+    box-shadow: 0 5px 8px #ccc;
+}
+
+.info-bicicleta h1 {
+    color: #86a18b;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.disponible {
+    display: inline-block;
+    background: #d0f8e5;
+    color: #006747;
+    padding: 5px 25px;
+    border-radius: 25px;
+}
+
+.info-bicicleta h2 {
+    color: #86a18b;
+    font-weight: bold;
+    margin: 15px 0 25px;
+}
+
+.dades-bicicleta {
+    color: #86a18b;
+    font-size: 18px;
+}
+
+/* FORMULARI */
+
+.reserva-formulari {
+    max-width: 730px;
+    background: #e2e9e3;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.reserva-formulari h2 {
+    color: #86a18b;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.reserva-camps {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    text-align: center;
+}
+
+.reserva-camps div {
+    width: 235px;
+}
+
+.reserva-camps label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.reserva-camps input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    background: white;
+}
+
+.reserva-formulari button {
+    display: block;
+    width: 50%;
+    margin: 20px auto 0;
+    padding: 8px;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    background: #86a18b;
+    cursor: pointer;
+}
+
+.reserva-formulari button:hover {
+    background: #0E7142;
+}
+
+/* MÒBIL */
+
+@media (max-width: 768px) {
+
+    .detall-bicicleta {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .reserva-camps {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .reserva-formulari button {
+        width: 80%;
+    }
+}
