@@ -12,6 +12,7 @@
  include "../src/controllers/ctrlLegal.php";
  include "../src/controllers/ctrlBicycle.php";
  include "../src/controllers/ctrlReservation.php";
+ include "../src/controllers/ctrlSaveReservation.php";
 
  
  // Models
@@ -59,6 +60,8 @@ elseif ($r == "bicycle") $response = ctrlBicycle($request, $response, $container
 elseif ($r == "reservation") $response = ctrlReservation($request, $response, $container);
 
 //elseif ($r == "reservation") {$response = auth($request, $response,$container,'ctrlReservation');}
+
+elseif ($r == "saveReservation") $response = ctrlSaveReservation($request, $response, $container);
 
 else echo "No existeix la ruta";
 
