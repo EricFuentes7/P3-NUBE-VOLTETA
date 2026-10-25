@@ -11,7 +11,8 @@
  include "../src/controllers/ctrlSignIn.php";
  include "../src/controllers/ctrlLegal.php";
  include "../src/controllers/ctrlBicycle.php";
-
+ include "../src/controllers/ctrlReservation.php";
+ include "../src/controllers/ctrlSaveReservation.php";
 
  
  // Models
@@ -21,6 +22,8 @@
  include "../src/Models/SignIn.php";
  include "../src/Models/SignUp.php";
 
+ //Middleware
+ include "../src/middleware/auth.php";
 
 
  include "../src/Emeset/Container.php";
@@ -54,7 +57,15 @@ elseif ($r == "legal") $response = ctrlLegal($request, $response, $container);
 
 elseif ($r == "bicycle") $response = ctrlBicycle($request, $response, $container);
 
+elseif ($r == "reservation") $response = ctrlReservation($request, $response, $container);
+
+//elseif ($r == "reservation") {$response = auth($request, $response,$container,'ctrlReservation');}
+
+elseif ($r == "saveReservation") $response = ctrlSaveReservation($request, $response, $container);
+
 else echo "No existeix la ruta";
 
  // Enviem la resposta al client
  $response->execute();
+
+ 

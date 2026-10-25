@@ -1,6 +1,9 @@
 <?php
 
+<<<<<<< HEAD
 require_once __DIR__ . '/../Models/SignIn.php';
+=======
+>>>>>>> c7008fae6631ac0ff05c62c47023e9d8ced970eb
 
 function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
 {
@@ -8,15 +11,15 @@ function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emese
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-        $userInput = $request->get(INPUT_POST, "usuari") ?? '';
-        $password = $request->getRaw(INPUT_POST, "contrasenya") ?? '';
+        $userInput = $_POST['usuari'] ?? '';
+        $password = $_POST['contrasenya'] ?? '';
 
         $signInModel = new SignIn($config);
         $user = $signInModel->validationUser($userInput, $password);
 
         if ($user) {
             $response->setSession("user_id", $user['id']);
-            $response->setSession("user_nom", $user['nom']);
+            $response->setSession("user_nom",$user['nom']);
 
             header("Location: /public/?r=");
             exit;
