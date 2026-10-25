@@ -1,10 +1,5 @@
 <?php
 
-<<<<<<< HEAD
-require_once __DIR__ . '/../Models/SignIn.php';
-=======
->>>>>>> c7008fae6631ac0ff05c62c47023e9d8ced970eb
-
 function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
 {
     global $config;
@@ -14,12 +9,13 @@ function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emese
         $userInput = $_POST['usuari'] ?? '';
         $password = $_POST['contrasenya'] ?? '';
 
-        $signInModel = new SignIn($config);
+        $signInModel = $container->SignIn(); // fem que el contenidor passi la bd directament
         $user = $signInModel->validationUser($userInput, $password);
 
         if ($user) {
             $response->setSession("user_id", $user['id']);
             $response->setSession("user_nom",$user['nom']);
+            $response->setSession("user_avatar",$user['avatar']);
 
             header("Location: /public/?r=");
             exit;
