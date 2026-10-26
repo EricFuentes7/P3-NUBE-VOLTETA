@@ -14,6 +14,7 @@
  include "../src/controllers/ctrlReservation.php";
  include "../src/controllers/ctrlSaveReservation.php";
  include "../src/controllers/ctrlLogout.php";
+ include "../src/controllers/ctrlRentalHistory.php";
 
  
  // Models
@@ -22,6 +23,8 @@
  include "../src/Models/Bicycles.php";
  include "../src/Models/SignIn.php";
  include "../src/Models/SignUp.php";
+  include "../src/Models/RentalHistory.php";
+
 
  //Middleware
  include "../src/middleware/auth.php";
@@ -65,6 +68,10 @@ elseif ($r == "reservation") {$response = auth($request, $response,$container,'c
 elseif ($r == "saveReservation") $response = ctrlSaveReservation($request, $response, $container);
 
 elseif($r == "logout") $response = ctrlLogout($request, $response, $container);
+
+elseif ($r == "rentalHistory") {$response = auth($request, $response,$container,'ctrlRentalHistory');}
+
+
 
 else echo "No existeix la ruta";
 
