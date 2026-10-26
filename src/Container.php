@@ -21,6 +21,11 @@ class Container extends \Emeset\Container {
         return new \Models\Bicycles($this->db);
     }
 
+    public function RentalHistory() : \Models\RentalHistory
+    {
+        return new \Models\RentalHistory($this->db);
+    }
+
     public function SignIn() : \Models\SignIn
     {
         return new \Models\SignIn($this->db);
