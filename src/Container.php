@@ -46,5 +46,8 @@ class Container extends \Emeset\Container {
             $this->config["db"]["port"]
         );
     }
-    
+    public function Cancellation() : \Models\Cancellation 
+    {
+    return new \Models\Cancellation($this->db);
+    }
 }

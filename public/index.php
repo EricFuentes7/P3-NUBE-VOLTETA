@@ -15,6 +15,7 @@
  include "../src/controllers/ctrlSaveReservation.php";
  include "../src/controllers/ctrlLogout.php";
  include "../src/controllers/ctrlRentalHistory.php";
+ include "../src/controllers/ctrlCancellation.php";
 
  
  // Models
@@ -71,7 +72,7 @@ elseif($r == "logout") $response = ctrlLogout($request, $response, $container);
 
 elseif ($r == "rentalHistory") {$response = auth($request, $response,$container,'ctrlRentalHistory');}
 
-
+elseif ($r == "cancellation") {$response = auth($request, $response,$container,'ctrlCancellation');}
 
 else echo "No existeix la ruta";
 
