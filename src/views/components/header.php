@@ -50,7 +50,7 @@
                             <p style="font-size:13px; color:#666;"><?php echo $_SESSION['user_email'] ?? 'correu@exemple.com'; ?></p>
                             <hr>
                             <a href="/public/?r=profile">Canviar imatge</a>
-                            <a href="/public/?r=history">Historial</a>
+                            <a href="/public/?r=rentalHistory">Historial</a>
                             <a href="/public/?r=logout" class="text-danger">Tancar sessió</a>
                         </div>
                     </div>
