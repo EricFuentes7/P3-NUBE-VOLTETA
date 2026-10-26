@@ -34,11 +34,11 @@
                         <label for="usuari">
                             Nom usuari o correu
                         </label>
-
                         <input
                             type="text"
                             id="usuari"
                             name="usuari"
+                            value="<?= htmlspecialchars($_COOKIE['recordar_usuari'] ?? '') ?>" 
                             autocomplete="username"
                             required
                         >
@@ -64,6 +64,7 @@
                             id="recordar"
                             name="recordar"
                             value="1"
+                            <?= isset($_COOKIE['recordar_usuari']) ? 'checked' : '' ?>
                         >
 
                         <label for="recordar">Recorda'm</label>
