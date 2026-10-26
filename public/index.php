@@ -75,6 +75,8 @@ elseif($r == "logout") $response = ctrlLogout($request, $response, $container);
 
 elseif ($r == "rentalHistory") {$response = auth($request, $response,$container,'ctrlRentalHistory');}
 
+elseif($r == "profile") {$response = auth($request, $response, $container,'ctrlProfile');}
+
 
 
 else echo "No existeix la ruta";
