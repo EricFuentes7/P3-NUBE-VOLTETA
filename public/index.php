@@ -58,9 +58,9 @@ elseif ($r == "legal") $response = ctrlLegal($request, $response, $container);
 
 elseif ($r == "bicycle") $response = ctrlBicycle($request, $response, $container);
 
-elseif ($r == "reservation") $response = ctrlReservation($request, $response, $container);
+//elseif ($r == "reservation") $response = ctrlReservation($request, $response, $container);
 
-//elseif ($r == "reservation") {$response = auth($request, $response,$container,'ctrlReservation');}
+elseif ($r == "reservation") {$response = auth($request, $response,$container,'ctrlReservation');}
 
 elseif ($r == "saveReservation") $response = ctrlSaveReservation($request, $response, $container);
 
