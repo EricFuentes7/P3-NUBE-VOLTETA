@@ -18,4 +18,24 @@ document.addEventListener('DOMContentLoaded', function () {
             menuToggle.classList.remove('active');
         });
     });
+
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const myDropdown = document.getElementById('myDropdown');
+
+    if (userMenuBtn && myDropdown) {
+        userMenuBtn.addEventListener('click', function () {
+            myDropdown.classList.toggle('show');
+        });
+    }
+
+    const userMenuBtnMobile = document.getElementById('userMenuBtnMobile');
+    const myDropdownMobile = document.getElementById('myDropdownMobile');
+
+    if (userMenuBtnMobile && myDropdownMobile) {
+        userMenuBtnMobile.addEventListener('click', function () {
+            myDropdownMobile.classList.toggle('show');
+        });
+    }
 });
+
+
