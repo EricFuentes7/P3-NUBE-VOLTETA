@@ -31,6 +31,11 @@ class Container extends \Emeset\Container {
         return new \Models\SignUp($this->db);
     }
 
+    public function Profile() : \Models\Profile
+    {
+        return new \Models\Profile($this->db);
+    }
+
     public function Db() : \Models\Db
     {
         return new \Models\Db(
