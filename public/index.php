@@ -16,6 +16,7 @@
  include "../src/controllers/ctrlLogout.php";
  include "../src/controllers/ctrlRentalHistory.php";
  include "../src/controllers/ctrlProfile.php";
+ include "../src/controllers/ctrlCancellation.php";
 
  
  // Models
@@ -73,7 +74,6 @@ elseif($r == "logout") $response = ctrlLogout($request, $response, $container);
 elseif ($r == "rentalHistory") {$response = auth($request, $response,$container,'ctrlRentalHistory');}
 
 
-elseif ($r == "profile") $response = auth($request, $response, $container, 'ctrlProfile');
 
 else echo "No existeix la ruta";
 
