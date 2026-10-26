@@ -16,6 +16,7 @@ function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emese
             $response->setSession("user_id", $user['id']);
             $response->setSession("user_nom",$user['nom']);
             $response->setSession("user_avatar",$user['avatar']);
+            $response->setSession("user_email",$user['correu']);
 
             // Comprovo si ha marcat Recorda'm
             if (isset($_POST['recordar'])) {
