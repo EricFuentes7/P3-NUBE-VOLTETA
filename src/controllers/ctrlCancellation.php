@@ -2,70 +2,36 @@
 
 function ctrlCancellation(\Emeset\Request $request, \Emeset\Response $response, Container $container): \Emeset\Response {
 
-    // Usuari que ha iniciat sessió
-    $idUsuari = $request->get("SESSION", "user_id");
+    // Agafem ID de la resserva de la URL
+    $reservaId = $request->get(INPUT_GET, "id");
 
-    // Agafem l'ID de la reserva
-    $idReserva = $_POST['id_reserva'] ?? $_GET['id'] ?? null;
-
-    if (!$idUsuari || !$idReserva || !ctype_digit((string)$idReserva)) {
-        $response->redirect("Location: /public/?r=rentalHistory");
-        return $response;
+    // Si no tenim ID tornem a l'historial
+    if (!$reservaId) {
+    header("Location: /public/?r=history");
+    exit;
     }
 
-    // Busquem la reserva
-    $reserva = $container->Cancellation()->getById($idReserva, $idUsuari);
+    // Demanem el Model al contenidor
+    $cancellationModel = $container->Cancellation();
 
-    if (!$reserva) {
-        $response->redirect("Location: /public/?r=rentalHistory");
-        return $response;
+    // Si l'usuari confirma que vol cancelar la reserva
+    if($_SERVER['REQUEST_METHOD'] === 'POST'){
+        $cancellationModel->requestCancel($reservaId);
+        header("Location: /public/?r=rentalHistory");
+        exit;
     }
 
-    $error = "";
+    // Busquem reserva a la bd
+    $reserva = $cancellationModel->getReservationById($reservaId);
 
-    // Comprovem que encara es pugui cancel·lar
-    if (strtotime($reserva['data_inici']) <= time()
-        || $reserva['estat'] != 'confirmada') {
-        $error = "Aquesta reserva no es pot cancel·lar.";
+    // Si no existeix reserva error
+    if(!$reserva){
+        echo "Error: la reserva no existex.";
+        exit;
     }
 
-    // Si l'usuari confirma la cancel·lació
-    if ($_SERVER['REQUEST_METHOD'] == 'POST' && $error == "") {
-
-        $motiu = trim($_POST['motiu'] ?? '');
-        $token = $_POST['token'] ?? '';
-
-        if ($token == '' || !hash_equals($_SESSION['cancel_token'] ?? '', $token)) {
-            $error = "Formulari no vàlid.";
-        } elseif ($motiu == '' || strlen($motiu) > 300) {
-            $error = "Escriu un motiu de màxim 300 caràcters.";
-        } else {
-
-            try {
-                $container->Cancellation()->guardar($idReserva, $motiu);
-
-                // Tornem a l'historial
-                unset($_SESSION['cancel_token']);
-
-                $response->redirect("Location: /public/?r=rentalHistory");
-                return $response;
-
-            } catch (\PDOException $e) {
-                $error = "No s'ha pogut guardar. Potser ja has fet aquesta sol·licitud.";
-            }
-        }
-    }
-
-    // Protegim el formulari
-    if (empty($_SESSION['cancel_token'])) {
-        $_SESSION['cancel_token'] = bin2hex(random_bytes(32));
-    }
-
-    // Enviem les dades a la vista
+    // Dades a la vista
     $response->set("reserva", $reserva);
-    $response->set("error", $error);
-    $response->set("token", $_SESSION['cancel_token']);
-
     $response->setTemplate("cancellation.php");
 
     return $response;

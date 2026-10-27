@@ -45,6 +45,12 @@ class Container extends \Emeset\Container {
         return new \Models\Profile($this->db);
     }
 
+    public function Cancellation() : \Models\Cancellation 
+    {
+    return new \Models\Cancellation($this->db);
+    }
+
+
     public function Db() : \Models\Db
     {
         return new \Models\Db(
@@ -55,8 +61,5 @@ class Container extends \Emeset\Container {
             $this->config["db"]["port"]
         );
     }
-    public function Cancellation() : \Models\Cancellation 
-    {
-    return new \Models\Cancellation($this->db);
-    }
+    
 }

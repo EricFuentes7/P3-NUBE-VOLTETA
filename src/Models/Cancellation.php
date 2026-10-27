@@ -11,28 +11,24 @@ class Cancellation {
     }
 
     // Busquem la reserva de l'usuari
-    public function getById($idReserva, $idUsuari) {
-
-        $sql = "SELECT reserva.*, bicicleta.nom, bicicleta.imatge
-                FROM reserva
-                INNER JOIN bicicleta ON reserva.id_bici = bicicleta.id
-                WHERE reserva.id = ? AND reserva.id_usuari = ?";
-
-        $stmt = $this->sql->prepare($sql);
-        $stmt->execute([$idReserva, $idUsuari]);
-
-        return $stmt->fetch(\PDO::FETCH_ASSOC);
+    public function getReservationById($id)
+    {
+        // Fem un JOIN amb la taula bicicleta per agafar el nom
+        $query = "SELECT r.*, b.nom AS nom_bicicleta 
+                  FROM reserva r 
+                  JOIN bicicleta b ON r.id_bici = b.id 
+                  WHERE r.id = :id";
+                  
+        $stm = $this->sql->prepare($query);
+        $stm->execute([':id' => $id]);
+        return $stm->fetch(\PDO::FETCH_ASSOC);
     }
-
-    // Guardem la sol·licitud de cancel·lació
-    public function guardar($idReserva, $motiu) {
-
-        $sql = "INSERT INTO solicitud_cancelacio
-                (id_reserva, motiu, estat)
-                VALUES (?, ?, 'pendent')";
-
-        $stmt = $this->sql->prepare($sql);
-
-        return $stmt->execute([$idReserva, $motiu]);
+    // Actualitzar l'estat de la reserva
+    public function requestCancel($id)
+    {
+        // Canviem l'estat a 'pendent_cancelacio'
+        $query = "UPDATE reserva SET estat = 'pendent_cancelacio' WHERE id = :id";
+        $stm = $this->sql->prepare($query);
+        return $stm->execute([':id' => $id]);
     }
 }
