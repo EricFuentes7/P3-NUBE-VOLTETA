@@ -28,7 +28,7 @@
           <img src="/public/Images/icon/ecoBike.png"
                alt="Icona de bicicleta per al lloguer de <?php echo ($rate['nom']); ?>">
           <p class="rate-description"><?php echo ($rate['descripcio']); ?></p>
-          <a href="#" class="rate-button">Reserva</a>
+          <a href="/public/?r=bicycle" class="rate-button">Reserva</a>
         </article>
       <?php } ?>
     </section>
