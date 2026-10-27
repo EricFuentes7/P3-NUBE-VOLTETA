@@ -1,0 +1,197 @@
+/* PÀGINA HISTORIAL */
+
+.historial-main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 40px auto;
+    min-height: 450px;
+}
+
+.historial-main h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 0;
+}
+
+.historial-main > p {
+    font-size: 22px;
+    color: #555;
+}
+
+/* FILTRES */
+
+.filtres-historial {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filtres-historial a {
+    padding: 14px 35px;
+    min-width: 200px;
+    text-align: center;
+    background: #86a18b;
+    color: #ffffff;
+    border: 1px solid #86a18b;
+    border-radius: 7px;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 6px 10px 10px #0003;
+
+}
+
+.filtres-historial a.actiu {
+    border-bottom: 7px solid #2a5b44;
+    padding-bottom: 8px;
+}
+
+/* LLISTA DE RESERVES */
+
+.llista-reserves {
+    border-radius: 25px;
+    box-shadow: 0 6px 10px 10px #0003;
+    background-color: white;
+}
+
+.reserva-card {
+    display: grid;
+    grid-template-columns: 110px 1fr 130px 170px;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    
+}
+
+.reserva-card + .reserva-card {
+    border-top: 2px solid #aa9696;
+}
+
+.reserva-card > img {
+    width: 100px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.reserva-info h2 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #222;
+}
+
+.reserva-info p {
+    font-size: 19px;
+    color: #555;
+    margin: 0;
+}
+
+/* ESTATS */
+
+.estat-reserva {
+    text-align: center;
+    color: #0E7142;
+    border: 1px solid #aa9696;
+    border-radius: 8px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+.estat-reserva.futura {
+    background: #c9f2b7;
+}
+
+.estat-reserva.passada {
+    background: #fff2f2;
+}
+
+.estat-reserva.en-curs {
+    background: #fff0b3;
+}
+
+/* DETALLS */
+
+.detalls-reserva summary {
+    color: #0E7142;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    text-align: right;
+}
+
+.detalls-reserva summary::-webkit-details-marker {
+    display: none;
+}
+
+.contingut-detalls {
+    position: absolute;
+    right: 15px;
+    top: 85px;
+    background: white;
+    border: 1px solid #aa9696;
+    border-radius: 10px;
+    padding: 15px;
+    z-index: 2;
+    box-shadow: 0 3px 8px #ddd;
+}
+
+.contingut-detalls p {
+    margin-bottom: 8px;
+}
+
+.sense-reserves {
+    text-align: center;
+    padding: 30px;
+}
+
+/* MÒBIL */
+
+@media (max-width: 768px) {
+
+    .historial-main h1 {
+        font-size: 28px;
+    }
+
+    .historial-main > p {
+        font-size: 16px;
+    }
+
+    .filtres-historial a {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 5px;
+        font-size: 16px;
+    }
+
+    .reserva-card {
+        grid-template-columns: 80px 1fr;
+        gap: 10px;
+    }
+
+    .reserva-card > img {
+        width: 75px;
+    }
+
+    .reserva-info h2 {
+        font-size: 17px;
+    }
+
+    .reserva-info p {
+        font-size: 14px;
+    }
+
+    .estat-reserva,
+    .detalls-reserva {
+        grid-column: 2;
+    }
+
+    .detalls-reserva summary {
+        text-align: left;
+    }
+
+    .contingut-detalls {
+        top: auto;
+        right: 10px;
+    }
+}

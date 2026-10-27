@@ -21,6 +21,11 @@ class Container extends \Emeset\Container {
         return new \Models\Bicycles($this->db);
     }
 
+    public function RentalHistory() : \Models\RentalHistory
+    {
+        return new \Models\RentalHistory($this->db);
+    }
+
     public function SignIn() : \Models\SignIn
     {
         return new \Models\SignIn($this->db);
@@ -35,6 +40,10 @@ class Container extends \Emeset\Container {
     {
         return new \Models\Reservations($this->db);
     }
+    public function Profile() : \Models\Profile
+    {
+        return new \Models\Profile($this->db);
+    }
 
     public function Db() : \Models\Db
     {
@@ -46,5 +55,8 @@ class Container extends \Emeset\Container {
             $this->config["db"]["port"]
         );
     }
-    
+    public function Cancellation() : \Models\Cancellation 
+    {
+    return new \Models\Cancellation($this->db);
+    }
 }
