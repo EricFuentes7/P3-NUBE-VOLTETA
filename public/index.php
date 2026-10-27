@@ -18,6 +18,7 @@
  include "../src/controllers/ctrlProfile.php";
  include "../src/controllers/ctrlCancellation.php";
 
+
  
 
  
@@ -30,6 +31,7 @@
  include "../src/Models/Reservations.php";
  include "../src/Models/RentalHistory.php";
  include "../src/Models/Profile.php";
+ include "../src/Models/Cancellation.php";
 
  //Middleware
  include "../src/middleware/auth.php";
@@ -77,6 +79,8 @@ elseif($r == "logout") $response = ctrlLogout($request, $response, $container);
 elseif ($r == "rentalHistory") {$response = auth($request, $response,$container,'ctrlRentalHistory');}
 
 elseif($r == "profile") {$response = auth($request, $response, $container,'ctrlProfile');}
+
+elseif($r == "cancellation") {$response = auth($request, $response, $container,'ctrlCancellation');}
 
 
 
