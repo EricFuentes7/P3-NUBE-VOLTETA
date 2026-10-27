@@ -20,14 +20,7 @@
 
 <main class="done-main">
 
-    <section class="done-card" id="reserva"
-             data-id="<?= (int) $reservation['id'] ?>"
-             data-usuari="<?= htmlspecialchars($reservation['usuari_nom'] . ' ' . $reservation['usuari_cognoms']) ?>"
-             data-bici="<?= htmlspecialchars($reservation['bici_nom']) ?>"
-             data-inici="<?= htmlspecialchars($reservation['data_inici']) ?>"
-             data-final="<?= htmlspecialchars($reservation['data_final']) ?>"
-             data-tarifa="<?= htmlspecialchars($reservation['tarifa_nom']) ?>"
-             data-preu="<?= htmlspecialchars($reservation['preu_total']) ?>">
+    <section class="done-card">
 
         <p class="done-icon" aria-hidden="true">&#10003;</p>
 
@@ -51,11 +44,6 @@
             <dd><?= number_format($reservation['preu_total'], 2, ',', '.') ?> €</dd>
         </dl>
 
-        <div class="done-actions">
-            <button type="button" id="btnPdf" class="done-btn">Descarregar PDF</button>
-            <button type="button" id="btnIcs" class="done-btn done-btn-outline">Afegir al calendari (ICS)</button>
-        </div>
-
         <a href="/public/?r=bicycle" class="done-link">Tornar a les bicicletes</a>
 
     </section>
@@ -63,9 +51,6 @@
 </main>
 
 <?php include __DIR__ . '/components/footer.php'; ?>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="/public/js/saveReservation.js"></script>
 
 </body>
 </html>

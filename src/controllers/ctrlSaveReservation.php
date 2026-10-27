@@ -1,6 +1,6 @@
 <?php
 
-function ctrlSaveReservation(\Emeset\Request $request, \Emeset\Response $response, Container $container): \Emeset\Response
+function ctrlSaveReservation(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
 {
     $userId = (int) $request->get("SESSION", "user_id");
 
@@ -9,13 +9,11 @@ function ctrlSaveReservation(\Emeset\Request $request, \Emeset\Response $respons
     if ($request->has(INPUT_POST, "id_bici")) 
     {
 
-        // Dades del formulari
         $bikeId = (int) $request->get(INPUT_POST, "id_bici", FILTER_VALIDATE_INT);
         $rateId = (int) $request->get(INPUT_POST, "id_tarifa", FILTER_VALIDATE_INT);
         $date = $request->getRaw(INPUT_POST, "data") ?? "";
         $time = $request->getRaw(INPUT_POST, "hora") ?? "";
 
-        // Models que necessitem
         $bike = $container->Bicycles()->getById($bikeId);
         $rate = $container->Rates()->getById($rateId);
 

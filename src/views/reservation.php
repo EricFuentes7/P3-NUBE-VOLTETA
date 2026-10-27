@@ -20,13 +20,13 @@
 
 <main class="reserva-main">
 
-    <!-- INFORMACIÓ DE LA BICICLETA -->
+
     <div class="detall-bicicleta">
 
         <div class="foto-bicicleta">
             <img
                 src="/public/Images/bicycle/<?= htmlspecialchars($bici['imatge']) ?>"
-                alt="<?= htmlspecialchars($bici['nom']) ?>"> <!-- ho utilitzem per seguretat, i aixi ens assegurem que el contingut q es motra es tracti com a text i no html-->
+                alt="<?= htmlspecialchars($bici['nom']) ?>">
         </div>
 
         <div class="info-bicicleta">
@@ -55,7 +55,7 @@
 
     </div>
 
-    <!-- FORMULARI DE RESERVA -->
+
     <div class="reserva-formulari">
 
         <h2>Reservar bicicleta</h2>
@@ -67,7 +67,7 @@
         <form method="POST" action="/public/?r=saveReservation">
 
             <input type="hidden" name="id_bici"
-                   value="<?= (int)$bici['id'] ?>"> <!--formulari ocult per quan enviem la id de la bici -->
+                   value="<?= (int)$bici['id'] ?>">
 
             <div class="reserva-camps">
 
