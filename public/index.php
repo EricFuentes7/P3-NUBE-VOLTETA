@@ -17,6 +17,7 @@
  include "../src/controllers/ctrlRentalHistory.php";
  include "../src/controllers/ctrlProfile.php";
  include "../src/controllers/ctrlCancellation.php";
+ include "../src/controllers/ctrlRating.php";
 
 
  
@@ -32,6 +33,7 @@
  include "../src/Models/RentalHistory.php";
  include "../src/Models/Profile.php";
  include "../src/Models/Cancellation.php";
+ include "../src/Models/Rating.php";
 
  //Middleware
  include "../src/middleware/auth.php";
@@ -81,6 +83,8 @@ elseif ($r == "rentalHistory") {$response = auth($request, $response,$container,
 elseif($r == "profile") {$response = auth($request, $response, $container,'ctrlProfile');}
 
 elseif($r == "cancellation") {$response = auth($request, $response, $container,'ctrlCancellation');}
+
+elseif($r == "rating") {$response= auth($request, $response, $container, 'ctrlRating');}
 
 
 
