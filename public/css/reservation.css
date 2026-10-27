@@ -67,8 +67,9 @@
 
 .reserva-camps {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 60px;
+    gap: 20px 40px;
     text-align: center;
 }
 
@@ -81,11 +82,19 @@
     margin-bottom: 5px;
 }
 
-.reserva-camps input {
+.reserva-camps input, .reserva-camps select {
     width: 100%;
     padding: 10px;
     border: 1px solid #ddd;
     background: white;
+}
+
+.reserva-error {
+    background: #fadbd8;
+    color: #8c1d18;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
 }
 
 .reserva-formulari button {

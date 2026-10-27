@@ -27,7 +27,8 @@
  include "../src/Models/Bicycles.php";
  include "../src/Models/SignIn.php";
  include "../src/Models/SignUp.php";
-include "../src/Models/RentalHistory.php";
+ include "../src/Models/Reservations.php";
+ include "../src/Models/RentalHistory.php";
  include "../src/Models/Profile.php";
 
  //Middleware

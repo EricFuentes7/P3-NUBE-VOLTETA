@@ -60,6 +60,10 @@
 
         <h2>Reservar bicicleta</h2>
 
+        <?php if (!empty($error)) { ?>
+            <p class="reserva-error"><?= htmlspecialchars($error) ?></p>
+        <?php } ?>
+
         <form method="POST" action="/public/?r=saveReservation">
 
             <input type="hidden" name="id_bici"
@@ -69,12 +73,23 @@
 
                 <div>
                     <label for="data">Data</label>
-                    <input type="date" id="data" name="data" required>
+                    <input type="date" id="data" name="data" min="<?= date('Y-m-d') ?>" required>
                 </div>
 
                 <div>
                     <label for="hora">Hora</label>
                     <input type="time" id="hora" name="hora" required>
+                </div>
+
+                <div>
+                    <label for="id_tarifa">Tarifa</label>
+                    <select id="id_tarifa" name="id_tarifa" required>
+                        <?php foreach ($rates as $rate) { ?>
+                            <option value="<?= (int) $rate['id'] ?>">
+                                <?= htmlspecialchars($rate['nom']) ?> - <?= number_format($rate['preu'], 2, ',', '.') ?> €
+                            </option>
+                        <?php } ?>
+                    </select>
                 </div>
 
             </div>

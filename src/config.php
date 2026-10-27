@@ -4,6 +4,9 @@
  * Fitxer de configuració de l'aplicació.
  * */
 
+// Hora de Catalunya, les reserves es guarden i es comparen amb aquesta hora
+date_default_timezone_set('Europe/Madrid');
+
 $config = [];
 
 $config["db"] = array();
