@@ -50,6 +50,11 @@ class Container extends \Emeset\Container {
     return new \Models\Cancellation($this->db);
     }
 
+    public function Rating() : \Models\Rating
+    {
+        return new \Models\Rating($this->db);
+    }
+
 
     public function Db() : \Models\Db
     {
