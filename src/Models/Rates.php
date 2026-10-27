@@ -20,4 +20,11 @@ class Rates
         }
         return $result;
     }
+
+    public function getById($id)
+    {
+        $stmt = $this->sql->prepare('select id, nom, descripcio, preu, tempsUtilitat from tarifa where id = :id');
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch(\PDO::FETCH_ASSOC);
+    }
 }

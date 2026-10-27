@@ -22,6 +22,7 @@
  include "../src/Models/Bicycles.php";
  include "../src/Models/SignIn.php";
  include "../src/Models/SignUp.php";
+ include "../src/Models/Reservations.php";
 
  //Middleware
  include "../src/middleware/auth.php";
