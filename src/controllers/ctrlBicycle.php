@@ -9,34 +9,32 @@ function ctrlBicycle(\Emeset\Request $request, \Emeset\Response $response, Conta
     $tipus = $_GET['tipus'] ?? [];
     $estats = $_GET['estat'] ?? [];
 
-    // Guardem només les bicicletes que compleixen els filtres
+    // Guardem les bicicletes que compleixen els filtres
     $bicicletesFiltrades = [];
 
     foreach ($bicicletes as $bici) {
 
-        // Les bicicletes avariades no es mostren mai
+        // No mostrem bicicletes avariades
         if ($bici['disponibilitat'] === 'avariada') {
             continue;
         }
 
-        // Comprovem el tipus
+        // Filtre per tipus
         if (!empty($tipus) && !in_array($bici['tipo'], $tipus)) {
             continue;
         }
 
-        // Comprovem l'estat
+        // Filtre per estat
         if (!empty($estats) && !in_array($bici['disponibilitat'], $estats)) {
             continue;
         }
 
-        // Si compleix les condicions, la guardem
         $bicicletesFiltrades[] = $bici;
     }
 
-    // Enviem les bicicletes filtrades a la vista
+    // Passem les dades a la vista
     $response->set("bicicletes", $bicicletesFiltrades);
 
-    // Carreguem la vista
     $response->setTemplate("bicycle.php");
 
     return $response;

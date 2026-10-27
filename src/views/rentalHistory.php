@@ -21,6 +21,7 @@
 <main class="historial-main">
 
     <h1>El meu historial de lloguers</h1>
+
     <p>Consulta totes les teves reserves passades i futures</p>
 
     <!-- FILTRES -->
@@ -43,13 +44,15 @@
 
     </div>
 
-    <!-- RESERVES -->
+    <!-- LLISTA DE RESERVES -->
     <section class="llista-reserves">
 
         <?php if (empty($reserves)) { ?>
+
             <p class="sense-reserves">
                 No tens reserves en aquesta categoria.
             </p>
+
         <?php } ?>
 
         <?php foreach ($reserves as $reserva) { ?>
@@ -59,7 +62,7 @@
                 $final = new DateTime($reserva['data_final']);
                 $ara = new DateTime();
 
-                // Calculem l'estat segons la data
+                // Comprovem si és futura, passada o en curs
                 if ($inici > $ara) {
                     $estat = "Futura";
                 } elseif ($final <= $ara) {
@@ -69,35 +72,44 @@
                 }
 
                 // Calculem la durada en hores
-                $hores = ($final->getTimestamp() - $inici->getTimestamp()) / 3600;
+                $hores = ($final->getTimestamp() -
+                          $inici->getTimestamp()) / 3600;
             ?>
 
             <article class="reserva-card">
 
-                <img src="/public/Images/bicycle/<?= htmlspecialchars($reserva['imatge']) ?>"
-                     alt="<?= htmlspecialchars($reserva['nom']) ?>">
+                <!-- PART SUPERIOR DE LA TARGETA -->
+                <div class="reserva-resum">
 
-                <div class="reserva-info">
+                    <img
+                        src="/public/Images/bicycle/<?= htmlspecialchars($reserva['imatge']) ?>"
+                        alt="<?= htmlspecialchars($reserva['nom']) ?>"
+                    >
 
-                    <h2><?= htmlspecialchars($reserva['nom']) ?></h2>
+                    <div class="reserva-info">
 
-                    <p>
-                        <?= $inici->format('d/m/Y') ?>
-                        &nbsp;
-                        <?= $inici->format('H:i') ?>
-                        -
-                        <?= $hores ?> h
-                    </p>
+                        <h2><?= htmlspecialchars($reserva['nom']) ?></h2>
+
+                        <p>
+                            <?= $inici->format('d/m/Y') ?>
+                            &nbsp;
+                            <?= $inici->format('H:i') ?>
+                            -
+                            <?= $hores ?> h
+                        </p>
+
+                    </div>
+
+                    <span class="estat-reserva <?= strtolower(str_replace(' ', '-', $estat)) ?>">
+                        <?= $estat ?>
+                    </span>
 
                 </div>
 
-                <span class="estat-reserva <?= strtolower(str_replace(' ', '-', $estat)) ?>">
-                    <?= $estat ?>
-                </span>
-
+                <!-- PART QUE ES DESPLEGA -->
                 <details class="detalls-reserva">
 
-                    <summary>Veure detalls &gt;</summary>
+                    <summary>Veure detalls</summary>
 
                     <div class="contingut-detalls">
 
@@ -117,9 +129,38 @@
                         </p>
 
                         <p>
-                            <strong>Estat:</strong>
+                            <strong>Estat de la reserva:</strong>
                             <?= htmlspecialchars($reserva['estat']) ?>
                         </p>
+
+                        <!-- BOTONS -->
+                        <div class="botons-detalls">
+
+                            <!-- Només reserves futures confirmades -->
+                            <?php if (
+                                $inici > $ara &&
+                                $reserva['estat'] == 'confirmada'
+                            ) { ?>
+
+                                <a href="/public/?r=cancellation&id=<?= $reserva['id'] ?>">
+                                    Cancel·lar reserva
+                                </a>
+
+                            <?php } ?>
+
+                            <!-- Només reserves finalitzades -->
+                            <?php if (
+                                $final <= $ara &&
+                                $reserva['estat'] != 'cancelada'
+                            ) { ?>
+
+                                <a href="/public/?r=rating&id=<?= $reserva['id'] ?>">
+                                    Valorar bicicleta
+                                </a>
+
+                            <?php } ?>
+
+                        </div>
 
                     </div>
 
