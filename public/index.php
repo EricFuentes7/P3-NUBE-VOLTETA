@@ -24,8 +24,8 @@
  include "../src/controllers/ctrlAdminReservationsAction.php";
  //include "../src/controllers/ctrlAdminComments.php";
  //include "../src/controllers/ctrlAdminCommentsAction.php";
- //include "../src/controllers/ctrlAdminUsers.php";
- //include "../src/controllers/ctrlAdminUsersAction.php";
+ include "../src/controllers/ctrlAdminUsers.php";
+ include "../src/controllers/ctrlAdminUsersAction.php";
 
 
  
