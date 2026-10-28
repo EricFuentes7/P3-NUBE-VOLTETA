@@ -1,7 +1,8 @@
 <?php
+
 namespace Models;
 
-class Rating{
+class Rating {
 
     public \PDO $sql;
 
@@ -22,33 +23,31 @@ class Rating{
         ]);
     }
 
-    // ---- Part d'administració ----
-
-    // Valoracions que tenen comentari. Si $nomesPendents és true, només les pendents de moderar
-    public function getComments($nomesPendents): array
+    public function getComments()
     {
-        $query = "SELECT v.id, v.puntuacio, v.comentari, v.estat_comentari, v.data_creacio,
-                         u.nom AS usuari_nom, b.nom AS bici_nom
+        $query = "SELECT v.*, u.nom AS usuari_nom, b.nom AS bici_nom 
                   FROM valoracio v
-                  JOIN reserva r ON r.id = v.id_reserva
-                  JOIN usuari u ON u.id = r.id_usuari
-                  JOIN bicicleta b ON b.id = r.id_bici
-                  WHERE v.comentari IS NOT NULL AND v.comentari <> ''";
-
-        if ($nomesPendents) {
-            $query .= " AND v.estat_comentari = 'pendent'";
-        }
-
-        $query .= " ORDER BY v.data_creacio DESC";
-
-        return $this->sql->query($query)->fetchAll(\PDO::FETCH_ASSOC);
+                  JOIN reserva r ON v.id_reserva = r.id
+                  JOIN usuari u ON r.id_usuari = u.id
+                  JOIN bicicleta b ON r.id_bici = b.id
+                  WHERE v.estat_comentari = 'pendent' 
+                  ORDER BY v.data_creacio DESC";
+        
+        $stm = $this->sql->prepare($query);
+        $stm->execute();
+        
+        return $stm->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    // Valida o rebutja un comentari
-    public function setCommentStatus($id, $estat): bool
+    public function setCommentStatus($idValoracio, $nouEstat)
     {
-        $stmt = $this->sql->prepare("UPDATE valoracio SET estat_comentari = :estat WHERE id = :id");
-
-        return $stmt->execute([':estat' => $estat, ':id' => $id]);
+        $query = "UPDATE valoracio SET estat_comentari = :estat WHERE id = :id";
+        
+        $stm = $this->sql->prepare($query);
+        return $stm->execute([
+            ':estat' => $nouEstat,
+            ':id'    => $idValoracio
+        ]);
     }
+    
 }
