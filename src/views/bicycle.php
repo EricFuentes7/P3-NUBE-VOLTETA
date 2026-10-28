@@ -29,19 +29,19 @@
 
                 <label>
                     <input type="checkbox" name="tipus[]" value="Ciutat"
-                        <?= in_array('Ciutat', $_GET['tipus'] ?? []) ? 'checked' : '' ?>>
+                        <?= in_array('Ciutat', $tipus) ? 'checked' : '' ?>>
                     Ciutat
                 </label>
 
                 <label>
                     <input type="checkbox" name="tipus[]" value="Muntanya"
-                        <?= in_array('Muntanya', $_GET['tipus'] ?? []) ? 'checked' : '' ?>>
+                        <?= in_array('Muntanya', $tipus) ? 'checked' : '' ?>>
                     Muntanya
                 </label>
 
                 <label>
                     <input type="checkbox" name="tipus[]" value="Elèctrica"
-                        <?= in_array('Elèctrica', $_GET['tipus'] ?? []) ? 'checked' : '' ?>>
+                        <?= in_array('Elèctrica', $tipus) ? 'checked' : '' ?>>
                     Elèctrica
                 </label>
 
@@ -49,13 +49,13 @@
 
                 <label>
                     <input type="checkbox" name="estat[]" value="disponible"
-                        <?= in_array('disponible', $_GET['estat'] ?? []) ? 'checked' : '' ?>>
+                        <?= in_array('disponible', $estats) ? 'checked' : '' ?>>
                     Disponibles
                 </label>
 
                 <label>
                     <input type="checkbox" name="estat[]" value="llogada"
-                        <?= in_array('llogada', $_GET['estat'] ?? []) ? 'checked' : '' ?>>
+                        <?= in_array('llogada', $estats) ? 'checked' : '' ?>>
                     Llogades
                 </label>
 
