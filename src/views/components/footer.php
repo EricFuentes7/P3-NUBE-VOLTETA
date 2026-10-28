@@ -11,8 +11,7 @@
         <nav class="footer-column" aria-label="Enllaços">
             <h3 class="footer-title">Enllaços</h3>
             <ul>
-
-                <li><a href="/public/?r=bycicle">Bicicleta</a></li>
+                <li><a href="/public/?r=bicycle">Bicicleta</a></li>
                 <li><a href="/public/?r=rates">Tarifes</a></li>
                 <li><a href="/public/?r=gallery">Galeria</a></li>
                 <li><a href="/public/?r=about">Sobre nosaltres</a></li>
