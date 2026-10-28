@@ -20,12 +20,12 @@
  include "../src/controllers/ctrlRating.php";
  include "../src/controllers/ctrlAdminBicycles.php";
  include "../src/controllers/ctrlAdminBicyclesAction.php";
- include "../src/controllers/ctrlAdminReservations.php";
- include "../src/controllers/ctrlAdminReservationsAction.php";
- include "../src/controllers/ctrlAdminComments.php";
- include "../src/controllers/ctrlAdminCommentsAction.php";
- include "../src/controllers/ctrlAdminUsers.php";
- include "../src/controllers/ctrlAdminUsersAction.php";
+ //include "../src/controllers/ctrlAdminReservations.php";
+ //include "../src/controllers/ctrlAdminReservationsAction.php";
+ //include "../src/controllers/ctrlAdminComments.php";
+ //include "../src/controllers/ctrlAdminCommentsAction.php";
+ //include "../src/controllers/ctrlAdminUsers.php";
+ //include "../src/controllers/ctrlAdminUsersAction.php";
 
 
  
