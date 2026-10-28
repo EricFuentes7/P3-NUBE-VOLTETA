@@ -1,0 +1,228 @@
+/* PÀGINA HISTORIAL */
+
+.historial-main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 40px auto;
+    min-height: 450px;
+}
+
+.historial-main h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 0;
+}
+
+.historial-main > p {
+    font-size: 22px;
+    color: #555;
+}
+
+/* FILTRES */
+
+.filtres-historial {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filtres-historial a {
+    padding: 14px 35px;
+    min-width: 200px;
+    text-align: center;
+    background: #86a18b;
+    color: white;
+    border: 1px solid #86a18b;
+    border-radius: 7px;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 10px #0003;
+}
+
+.filtres-historial a.actiu {
+    border-bottom: 7px solid #2a5b44;
+    padding-bottom: 8px;
+}
+
+/* LLISTA DE RESERVES */
+
+.llista-reserves {
+    border-radius: 25px;
+    box-shadow: 0 6px 15px #0003;
+    background: white;
+    overflow: hidden;
+}
+
+.reserva-card {
+    padding: 20px;
+}
+
+.reserva-card + .reserva-card {
+    border-top: 2px solid #ddd;
+}
+
+/* PART SUPERIOR */
+
+.reserva-resum {
+    display: grid;
+    grid-template-columns: 110px 1fr 130px;
+    gap: 20px;
+    align-items: center;
+}
+
+.reserva-resum img {
+    width: 100px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.reserva-info h2 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.reserva-info p {
+    font-size: 19px;
+    color: #555;
+    margin: 0;
+}
+
+/* ESTATS */
+
+.estat-reserva {
+    text-align: center;
+    color: #0E7142;
+    border: 1px solid #aa9696;
+    border-radius: 8px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+.estat-reserva.futura {
+    background: #c9f2b7;
+}
+
+.estat-reserva.passada {
+    background: #fff2f2;
+}
+
+.estat-reserva.en-curs {
+    background: #fff0b3;
+}
+
+/* VEURE DETALLS */
+
+.detalls-reserva {
+    margin-top: 10px;
+}
+
+.detalls-reserva summary {
+    color: #0E7142;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    text-align: right;
+}
+
+.detalls-reserva summary::-webkit-details-marker {
+    display: none;
+}
+
+/* PART DESPLEGABLE */
+
+.contingut-detalls {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f1f5f1;
+    border-radius: 12px;
+}
+
+.contingut-detalls p {
+    margin-bottom: 10px;
+    color: #444;
+}
+
+/* BOTONS */
+
+.botons-detalls {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.botons-detalls a {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #86a18b;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.botons-detalls a:hover {
+    background: #0E7142;
+    color: white;
+}
+
+/* SENSE RESERVES */
+
+.sense-reserves {
+    text-align: center;
+    padding: 30px;
+    color: #555;
+}
+
+/* MÒBIL */
+
+@media (max-width: 768px) {
+
+    .historial-main h1 {
+        font-size: 28px;
+    }
+
+    .historial-main > p {
+        font-size: 16px;
+    }
+
+    .filtres-historial a {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 5px;
+        font-size: 16px;
+    }
+
+    .reserva-resum {
+        grid-template-columns: 80px 1fr;
+        gap: 10px;
+    }
+
+    .reserva-resum img {
+        width: 75px;
+    }
+
+    .reserva-info h2 {
+        font-size: 17px;
+    }
+
+    .reserva-info p {
+        font-size: 14px;
+    }
+
+    .estat-reserva {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .botons-detalls {
+        flex-direction: column;
+    }
+
+    .botons-detalls a {
+        text-align: center;
+    }
+}

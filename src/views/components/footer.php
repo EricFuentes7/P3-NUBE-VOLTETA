@@ -11,8 +11,7 @@
         <nav class="footer-column" aria-label="Enllaços">
             <h3 class="footer-title">Enllaços</h3>
             <ul>
-
-                <li><a href="/?r=bicycles">Bicicleta</a></li>
+                <li><a href="/public/?r=bicycle">Bicicleta</a></li>
                 <li><a href="/public/?r=rates">Tarifes</a></li>
                 <li><a href="/public/?r=gallery">Galeria</a></li>
                 <li><a href="/public/?r=about">Sobre nosaltres</a></li>
@@ -22,8 +21,8 @@
         <nav class="footer-column" aria-label="Legal">
             <h3 class="footer-title">Legal</h3>
             <ul>
-                <li><a href="#">Avís legal</a></li>
-                <li><a href="#">Cookies</a></li>
+                <li><a href="/public/?r=legal">Avís legal</a></li>
+                <li><a href="#">Condicions d'ús</a></li>
                 <li><a href="/public/?r=policy">Política de privacitat</a></li>
             </ul>
         </nav>

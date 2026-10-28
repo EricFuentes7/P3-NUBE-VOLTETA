@@ -7,6 +7,7 @@
           content="width=device-width, initial-scale=1.0">
 
     <title>Política de privacitat - Volteta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="/public/css/header.css">
     <link rel="stylesheet" href="/public/css/policy.css">

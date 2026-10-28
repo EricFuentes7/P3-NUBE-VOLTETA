@@ -1,6 +1,7 @@
 <?php
 
-function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response{
+function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
+{
 
     $images = [
         ["icon" => "clock.png", "text" => "Bicicletes disponibles", "alt" => "Rellotge de bicicletes disponibles"],
@@ -12,7 +13,7 @@ function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset
     $response->set("images", $images);
 
     $slider = [
-         [
+        [
             "imatge" => "bicicleta.png",
             "alt" => "Mobilitat sostenible"
         ],
@@ -24,13 +25,13 @@ function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset
             "imatge" => "frontPage/portada3.jpg",
             "alt" => "Bicicleta a la natura"
         ],
-         [
+        [
             "imatge" => "frontPage/portada4.png",
             "alt" => "Bicicleta a la natura"
         ]
     ];
 
-$response->set("slider", $slider);
+    $response->set("slider", $slider);
 
     $response->setTemplate("index.php");
 

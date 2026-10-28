@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -6,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sessió - Volteta</title>
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/public/css/header.css">
     <link rel="stylesheet" href="/public/css/signIn.css">
     <link rel="stylesheet" href="/public/css/footer.css">
@@ -24,17 +23,22 @@
                 <h1>Iniciar sessió</h1>
                 <p class="login-subtitle">Accedeix al teu compte</p>
 
-                <form action="/login" method="POST">
-
+                <form action="/public/?r=signIn" method="POST">
+                <!-- Mostrar error si n'hi ha -->
+                 <?php if(isset($error)):?>
+                    <div style="color:red;margin-bottom:15px;text-align:center;">
+                        <?php echo $error; ?>
+                    </div>
+                    <?php endif; ?>
                     <div class="form-group">
                         <label for="usuari">
                             Nom usuari o correu
                         </label>
-
                         <input
                             type="text"
                             id="usuari"
                             name="usuari"
+                            value="<?= htmlspecialchars($_COOKIE['recordar_usuari'] ?? '') ?>" 
                             autocomplete="username"
                             required
                         >
@@ -60,6 +64,7 @@
                             id="recordar"
                             name="recordar"
                             value="1"
+                            <?= isset($_COOKIE['recordar_usuari']) ? 'checked' : '' ?>
                         >
 
                         <label for="recordar">Recorda'm</label>
