@@ -21,6 +21,9 @@
                         <hr>
                         <a href="/public/?r=profile">Canviar imatge</a>
                         <a href="/public/?r=history">Historial</a>
+                        <?php if (($_SESSION['user_rol'] ?? '') === 'admin'): ?>
+                            <a href="/public/?r=adminBicycles">Panell admin</a>
+                        <?php endif; ?>
                         <a href="/public/?r=logout" class="text-danger">Tancar sessió</a>
                     </div>
                 </div>
@@ -51,6 +54,9 @@
                             <hr>
                             <a href="/public/?r=profile">Canviar imatge</a>
                             <a href="/public/?r=rentalHistory">Historial</a>
+                            <?php if (($_SESSION['user_rol'] ?? '') === 'admin'): ?>
+                                <a href="/public/?r=adminBicycles">Panell admin</a>
+                            <?php endif; ?>
                             <a href="/public/?r=logout" class="text-danger">Tancar sessió</a>
                         </div>
                     </div>
