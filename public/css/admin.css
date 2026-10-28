@@ -1,0 +1,267 @@
+/* PANELL D'ADMINISTRACIÓ */
+
+.admin-main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 40px auto;
+    min-height: 450px;
+}
+
+.admin-main h1 {
+    font-size: 38px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 0;
+}
+
+.admin-main > p {
+    font-size: 20px;
+    color: #555;
+}
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.admin-nav a {
+    padding: 12px 30px;
+    min-width: 170px;
+    text-align: center;
+    background: #86a18b;
+    color: white;
+    border: 1px solid #86a18b;
+    border-radius: 7px;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 10px #0003;
+}
+
+.admin-nav a.actiu {
+    border-bottom: 7px solid #2a5b44;
+    padding-bottom: 6px;
+}
+
+.admin-missatge {
+    background: #e8f3ea;
+    border-left: 6px solid #2a5b44;
+    border-radius: 8px;
+    color: #0E7142;
+    font-weight: bold;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+}
+
+.admin-card {
+    border-radius: 25px;
+    box-shadow: 0 6px 15px #0003;
+    background: white;
+    overflow: hidden;
+}
+
+.admin-taula-wrap {
+    overflow-x: auto;
+}
+
+.admin-taula {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-taula th {
+    background: #f1f5f1;
+    color: #2a5b44;
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.admin-taula td {
+    padding: 14px 16px;
+    border-top: 1px solid #ddd;
+    color: #333;
+    vertical-align: middle;
+}
+
+.admin-buit {
+    text-align: center;
+    color: #777;
+    padding: 30px;
+}
+
+.admin-imatge {
+    width: 80px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.admin-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.admin-estrelles {
+    color: #e0a800;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.admin-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background: #86a18b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 3px 8px #0003;
+}
+
+.admin-btn:hover {
+    background: #2a5b44;
+    color: white;
+}
+
+.admin-btn-petit {
+    padding: 6px 14px;
+    font-size: 15px;
+}
+
+.admin-btn-vermell {
+    background: #c0392b;
+}
+
+.admin-btn-vermell:hover {
+    background: #922b21;
+}
+
+.admin-btn-gris {
+    background: #999;
+}
+
+.admin-accions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.admin-accions form {
+    margin: 0;
+}
+
+.admin-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid #aa9696;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.estat-disponible, .estat-confirmada, .estat-validat {
+    background: #c9f2b7;
+    color: #0E7142;
+}
+
+.estat-llogada, .estat-pendent_cancelacio, .estat-pendent {
+    background: #fff0b3;
+    color: #7a5b00;
+}
+
+.estat-avariada, .estat-cancelada, .estat-rebutjat {
+    background: #f8d0d0;
+    color: #922b21;
+}
+
+.admin-select {
+    padding: 5px 10px;
+    border: 1px solid #aa9696;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.admin-filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-filtres select, .admin-filtres input[type="text"] {
+    padding: 9px 12px;
+    border: 1px solid #aa9696;
+    border-radius: 7px;
+}
+
+.admin-form-box {
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 6px 15px #0003;
+    padding: 20px 25px;
+    margin-bottom: 25px;
+}
+
+.admin-form-box summary {
+    color: #0E7142;
+    font-weight: bold;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.admin-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 25px;
+    margin-top: 20px;
+}
+
+.admin-form label {
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+    color: #444;
+}
+
+.admin-form input, .admin-form select, .admin-form textarea {
+    margin-top: 5px;
+    padding: 9px 12px;
+    border: 1px solid #aa9696;
+    border-radius: 7px;
+    font-weight: normal;
+}
+
+.admin-form-ample, .admin-form-botons {
+    grid-column: 1 / -1;
+}
+
+.admin-form-botons {
+    display: flex;
+    gap: 10px;
+}
+
+/* MÒBIL */
+
+@media (max-width: 700px) {
+    .admin-main h1 {
+        font-size: 28px;
+    }
+
+    .admin-nav a {
+        min-width: 45%;
+        font-size: 17px;
+    }
+
+    .admin-form {
+        grid-template-columns: 1fr;
+    }
+}
