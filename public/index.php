@@ -18,6 +18,14 @@
  include "../src/controllers/ctrlProfile.php";
  include "../src/controllers/ctrlCancellation.php";
  include "../src/controllers/ctrlRating.php";
+ include "../src/controllers/ctrlAdminBicycles.php";
+ include "../src/controllers/ctrlAdminBicyclesAction.php";
+ include "../src/controllers/ctrlAdminReservations.php";
+ include "../src/controllers/ctrlAdminReservationsAction.php";
+ include "../src/controllers/ctrlAdminComments.php";
+ include "../src/controllers/ctrlAdminCommentsAction.php";
+ include "../src/controllers/ctrlAdminUsers.php";
+ include "../src/controllers/ctrlAdminUsersAction.php";
 
 
  
@@ -34,9 +42,11 @@
  include "../src/Models/Profile.php";
  include "../src/Models/Cancellation.php";
  include "../src/Models/Rating.php";
+ include "../src/Models/Users.php";
 
  //Middleware
  include "../src/middleware/auth.php";
+ include "../src/middleware/admin.php";
 
 
  include "../src/Emeset/Container.php";
@@ -86,6 +96,21 @@ elseif($r == "cancellation") {$response = auth($request, $response, $container,'
 
 elseif($r == "rating") {$response= auth($request, $response, $container, 'ctrlRating');}
 
+elseif ($r == "adminBicycles") {$response = admin($request, $response, $container, 'ctrlAdminBicycles');}
+
+elseif ($r == "adminBicyclesAction") {$response = admin($request, $response, $container, 'ctrlAdminBicyclesAction');}
+
+elseif ($r == "adminReservations") {$response = admin($request, $response, $container, 'ctrlAdminReservations');}
+
+elseif ($r == "adminReservationsAction") {$response = admin($request, $response, $container, 'ctrlAdminReservationsAction');}
+
+elseif ($r == "adminComments") {$response = admin($request, $response, $container, 'ctrlAdminComments');}
+
+elseif ($r == "adminCommentsAction") {$response = admin($request, $response, $container, 'ctrlAdminCommentsAction');}
+
+elseif ($r == "adminUsers") {$response = admin($request, $response, $container, 'ctrlAdminUsers');}
+
+elseif ($r == "adminUsersAction") {$response = admin($request, $response, $container, 'ctrlAdminUsersAction');}
 
 
 else echo "No existeix la ruta";
