@@ -53,7 +53,7 @@ Som **Emma Padern, Raúl Osuna i José Hernández**. Hem treballat amb un reposi
     - Figma
     - Admin Navigation
 
-- **José:** 
+- **Jose:** 
     - Docker
     - Header
     - Logout
@@ -213,8 +213,6 @@ Aquesta és una de les parts on més hem après perquè, quan treballes en grup,
 **Canvis de codi que no es veien amb Docker.** Una altra dificultat va ser que, després de modificar fitxers, no sempre vèiem els canvis a la web. Vam comprovar que el contenidor podia estar utilitzant una imatge anterior i que havíem de tenir clar quina versió estàvem executant.
 
 **Adaptar el menú als mòbils.** Amb el header, en ordinador els enllaços quedaven bé, però quan obríem el menú en una pantalla petita es desplaçaven o s'alineaven malament. Vam haver de revisar els `margin-left`, els `justify-content` i les media queries perquè l'estil d'escriptori no afectés el desplegable del mòbil.
-
-**Altres incidències per completar, només si realment ens han passat:** [afegir un problema amb la base de dades, les dates de les reserves o els permisos de les imatges, explicant què passava i com ho vau solucionar].
 
 ## 13. Què milloraríem
 
