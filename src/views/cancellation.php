@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
-    <link rel="stylesheet" href="/public/css/cancellation.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/cancellation.css">
     <title>Cancel·lar Reserva - Volteta</title>
 </head>
 
@@ -25,7 +25,7 @@
             <p class="cancel-text">Estàs segur que vols cancel·lar aquesta reserva?</p>
 
             <div class="bike-info">
-                <img src="/public/Images/logo/logoReserva.png" alt="Bicicleta" class="bike-img">
+                <img src="/Images/logo/logoReserva.png" alt="Bicicleta" class="bike-img">
                 <div class="bike-details">
                     <!-- Treu l'ID i posa el nom -->
                     <h3><?php echo $reserva['nom_bicicleta']; ?></h3>
@@ -40,9 +40,9 @@
             </div>
 
             <div class="cancel-buttons">
-                <a href="/public/?r=rentalHistory" class="btn-cancel">Tornar</a>
+                <a href="/?r=rentalHistory" class="btn-cancel">Tornar</a>
 
-                <form action="/public/?r=cancellation&id=<?php echo $reserva['id']; ?>" method="POST" style="margin: 0;">
+                <form action="/?r=cancellation&id=<?php echo $reserva['id']; ?>" method="POST" style="margin: 0;">
                     <button type="submit" class="btn-confirm">Sol·licitar cancel·lació</button>
                 </form>
             </div>

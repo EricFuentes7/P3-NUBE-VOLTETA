@@ -9,9 +9,9 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/admin.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -31,9 +31,9 @@
 
     <!-- FILTRE: pendents o totes -->
     <div class="admin-filtres">
-        <a href="/public/?r=adminComments&filtre=pendents"
+        <a href="/?r=adminComments&filtre=pendents"
            class="admin-btn <?= $filtre == 'pendents' ? '' : 'admin-btn-gris' ?>">Pendents</a>
-        <a href="/public/?r=adminComments&filtre=totes"
+        <a href="/?r=adminComments&filtre=totes"
            class="admin-btn <?= $filtre == 'totes' ? '' : 'admin-btn-gris' ?>">Totes</a>
     </div>
 
@@ -77,7 +77,7 @@
 
                         <td class="admin-accions">
                             <?php if ($c['estat_comentari'] != 'validat') { ?>
-                                <form method="POST" action="/public/?r=adminCommentsAction">
+                                <form method="POST" action="/?r=adminCommentsAction">
                                     <input type="hidden" name="accio" value="validar">
                                     <input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
                                     <button type="submit" class="admin-btn admin-btn-petit">Validar</button>
@@ -85,7 +85,7 @@
                             <?php } ?>
 
                             <?php if ($c['estat_comentari'] != 'rebutjat') { ?>
-                                <form method="POST" action="/public/?r=adminCommentsAction">
+                                <form method="POST" action="/?r=adminCommentsAction">
                                     <input type="hidden" name="accio" value="rebutjar">
                                     <input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
                                     <button type="submit" class="admin-btn admin-btn-petit admin-btn-vermell">Rebutjar</button>

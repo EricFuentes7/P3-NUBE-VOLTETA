@@ -6,7 +6,7 @@ function ctrlReservation(\Emeset\Request $request, \Emeset\Response $response, \
 
     if (!$id)
     {
-        $response->redirect("Location: /public/?r=bicycle");
+        $response->redirect("Location: /?r=bicycle");
         return $response;
     }
 
@@ -14,7 +14,7 @@ function ctrlReservation(\Emeset\Request $request, \Emeset\Response $response, \
 
     if (!$bici || $bici['disponibilitat'] !== 'disponible')
     {
-        $response->redirect("Location: /public/?r=bicycle");
+        $response->redirect("Location: /?r=bicycle");
         return $response;
     }
 

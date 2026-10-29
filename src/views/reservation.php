@@ -9,9 +9,9 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/reservation.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/reservation.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -25,7 +25,7 @@
 
         <div class="foto-bicicleta">
             <img
-                src="/public/Images/bicycle/<?= htmlspecialchars($bici['imatge']) ?>"
+                src="/Images/bicycle/<?= htmlspecialchars($bici['imatge']) ?>"
                 alt="<?= htmlspecialchars($bici['nom']) ?>">
         </div>
 
@@ -64,7 +64,7 @@
             <p class="reserva-error"><?= htmlspecialchars($error) ?></p>
         <?php } ?>
 
-        <form method="POST" action="/public/?r=saveReservation">
+        <form method="POST" action="/?r=saveReservation">
 
             <input type="hidden" name="id_bici"
                    value="<?= (int)$bici['id'] ?>">

@@ -7,7 +7,7 @@ function ctrlCancellation(\Emeset\Request $request, \Emeset\Response $response, 
 
     // Si no tenim ID tornem a l'historial
     if (!$reservaId) {
-    header("Location: /public/?r=history");
+    header("Location: /?r=history");
     exit;
     }
 
@@ -17,7 +17,7 @@ function ctrlCancellation(\Emeset\Request $request, \Emeset\Response $response, 
     // Si l'usuari confirma que vol cancelar la reserva
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
         $cancellationModel->requestCancel($reservaId);
-        header("Location: /public/?r=rentalHistory");
+        header("Location: /?r=rentalHistory");
         exit;
     }
 

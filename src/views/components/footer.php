@@ -2,8 +2,8 @@
     <div class="footer-container">
 
         <div class="footer-brand">
-            <a href="/public/" class="footer-logo">
-                <img src="../../../public/Images/logo/Logotipo ciclista blanco Volteta.png" alt="Volteta">
+            <a href="/" class="footer-logo">
+                <img src="/Images/logo/Logotipo ciclista blanco Volteta.png" alt="Volteta">
             </a>
             <p class="footer-slogan">Mou-te millor, cuida el planeta</p>
         </div>
@@ -11,19 +11,19 @@
         <nav class="footer-column" aria-label="Enllaços">
             <h3 class="footer-title">Enllaços</h3>
             <ul>
-                <li><a href="/public/?r=bicycle">Bicicleta</a></li>
-                <li><a href="/public/?r=rates">Tarifes</a></li>
-                <li><a href="/public/?r=gallery">Galeria</a></li>
-                <li><a href="/public/?r=about">Sobre nosaltres</a></li>
+                <li><a href="/?r=bicycle">Bicicleta</a></li>
+                <li><a href="/?r=rates">Tarifes</a></li>
+                <li><a href="/?r=gallery">Galeria</a></li>
+                <li><a href="/?r=about">Sobre nosaltres</a></li>
             </ul>
         </nav>
 
         <nav class="footer-column" aria-label="Legal">
             <h3 class="footer-title">Legal</h3>
             <ul>
-                <li><a href="/public/?r=legal">Avís legal</a></li>
+                <li><a href="/?r=legal">Avís legal</a></li>
                 <li><a href="#">Condicions d'ús</a></li>
-                <li><a href="/public/?r=policy">Política de privacitat</a></li>
+                <li><a href="/?r=policy">Política de privacitat</a></li>
             </ul>
         </nav>
     </div>

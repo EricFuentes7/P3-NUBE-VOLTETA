@@ -9,9 +9,9 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/saveReservation.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/saveReservation.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -44,7 +44,7 @@
             <dd><?= number_format($reservation['preu_total'], 2, ',', '.') ?> €</dd>
         </dl>
 
-        <a href="/public/?r=bicycle" class="done-link">Tornar a les bicicletes</a>
+        <a href="/?r=bicycle" class="done-link">Tornar a les bicicletes</a>
 
     </section>
 

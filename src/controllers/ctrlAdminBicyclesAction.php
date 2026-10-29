@@ -59,7 +59,7 @@ function ctrlAdminBicyclesAction(\Emeset\Request $request, \Emeset\Response $res
     }
 
     $response->setSession("missatge", $missatge);
-    $response->redirect("Location: /public/?r=adminBicycles");
+    $response->redirect("Location: /?r=adminBicycles");
 
     return $response;
 }

@@ -7,7 +7,7 @@ function ctrlLogout(\Emeset\Request $request, \Emeset\Response $response, \Emese
     $response->unsetSession("user_avatar");
     
     // Redirigim a l'inici
-    $response->redirect("Location: /public/?r=");
+    $response->redirect("Location: /?r=");
     
     return $response;
 }

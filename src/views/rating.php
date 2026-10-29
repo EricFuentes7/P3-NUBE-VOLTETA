@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Valora el servei - Volteta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
-    <link rel="stylesheet" href="/public/css/rating.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/rating.css">
 </head>
 <body>
     <?php include __DIR__ . '/components/header.php'; ?>
@@ -17,7 +17,7 @@
             <h1>Valora el servei</h1>
             <p class="subtitle">La teva opinió ens ajuda a millorar</p>
 
-            <form action="/public/?r=rating&id=<?php echo $reserva_id; ?>" method="POST" class="rating-form">
+            <form action="/?r=rating&id=<?php echo $reserva_id; ?>" method="POST" class="rating-form">
                 
                 <div class="stars-container">
                     <span class="star" data-value="1">★</span>
@@ -44,6 +44,6 @@
     <?php include __DIR__ . '/components/footer.php'; ?>
 
     <!-- Enllaç al fitxer JS -->
-    <script src="/public/js/rating.js"></script>
+    <script src="/js/rating.js"></script>
 </body>
 </html>

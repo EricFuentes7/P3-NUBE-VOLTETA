@@ -7,13 +7,13 @@ function admin(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Con
 
     if (is_null($user))
     {
-        $response->redirect("Location: /public/?r=signIn");
+        $response->redirect("Location: /?r=signIn");
         return $response;
     }
 
     if ($rol !== "admin")
     {
-        $response->redirect("Location: /public/");
+        $response->redirect("Location: /");
         return $response;
     }
 

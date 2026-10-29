@@ -9,9 +9,9 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/admin.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -49,7 +49,7 @@
                 <?php foreach ($usuaris as $u) { ?>
                     <tr>
                         <td>
-                            <img src="/public/Images/profiles/<?= !empty($u['avatar']) ? htmlspecialchars($u['avatar']) : 'default.png' ?>"
+                            <img src="/Images/profiles/<?= !empty($u['avatar']) ? htmlspecialchars($u['avatar']) : 'default.png' ?>"
                                  alt="Avatar" class="admin-avatar">
                         </td>
 
@@ -64,7 +64,7 @@
 
                             <?php } else { ?>
 
-                                <form method="POST" action="/public/?r=adminUsersAction">
+                                <form method="POST" action="/?r=adminUsersAction">
                                     <input type="hidden" name="accio" value="rol">
                                     <input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
 
@@ -82,7 +82,7 @@
 
                         <td class="admin-accions">
                             <?php if ($u['id'] != $meuId) { ?>
-                                <form method="POST" action="/public/?r=adminUsersAction"
+                                <form method="POST" action="/?r=adminUsersAction"
                                       onsubmit="return confirm('Segur que vols eliminar aquest usuari?')">
                                     <input type="hidden" name="accio" value="eliminar">
                                     <input type="hidden" name="id" value="<?= (int) $u['id'] ?>">

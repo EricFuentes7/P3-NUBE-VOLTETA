@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Volteta</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-  <link rel="stylesheet" href="/public/css/header.css">
-  <link rel="stylesheet" href="/public/css/index.css">
-  <link rel="stylesheet" href="/public/css/footer.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -25,7 +25,7 @@
                 <?php foreach ($slider as $index => $slide) { ?>
                     <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
                         <img
-                            src="/public/Images/<?= htmlspecialchars($slide['imatge']) ?>"
+                            src="/Images/<?= htmlspecialchars($slide['imatge']) ?>"
                             alt="<?= htmlspecialchars($slide['alt']) ?>"
                         >
                     </div>
@@ -36,7 +36,7 @@
     <section class="caracteristiques">
       <?php foreach ($images as $image) { ?>
         <div class="caracteristica">
-          <img src="/public/Images/icon/<?php echo ($image['icon']); ?>"
+          <img src="/Images/icon/<?php echo ($image['icon']); ?>"
                alt="<?php echo ($image['alt']); ?>">
           <p><?php echo ($image['text']); ?></p>
         </div>

@@ -4,7 +4,7 @@ function ctrlRating(\Emeset\Request $request, \Emeset\Response $response, \Emese
     $reservaId = $request->get(INPUT_GET, "id");
 
     if(!$reservaId){
-        header("Location: /public/?r=rentalHistory");
+        header("Location: /?r=rentalHistory");
         exit;
     }
 
@@ -18,7 +18,7 @@ function ctrlRating(\Emeset\Request $request, \Emeset\Response $response, \Emese
         $ratingModel->saveRating($reservaId, $puntuacio, $comentari);
 
         // Tornem a l'historial
-        header("Location: /public/?r=rentalHistory");
+        header("Location: /?r=rentalHistory");
         exit;
     }
 

@@ -64,11 +64,11 @@ function ctrlSaveReservation(\Emeset\Request $request, \Emeset\Response $respons
         if ($error !== "") 
         {
             $response->setSession("error", $error);
-            $response->redirect("Location: /public/?r=reservation&id=" . $bikeId);
+            $response->redirect("Location: /?r=reservation&id=" . $bikeId);
         } 
         else 
         {
-            $response->redirect("Location: /public/?r=saveReservation&id=" . $reservationId);
+            $response->redirect("Location: /?r=saveReservation&id=" . $reservationId);
         }
 
         return $response;
@@ -80,7 +80,7 @@ function ctrlSaveReservation(\Emeset\Request $request, \Emeset\Response $respons
 
     if (!$reservation || (int) $reservation["id_usuari"] !== $userId) 
     {
-        $response->redirect("Location: /public/?r=bicycle");
+        $response->redirect("Location: /?r=bicycle");
         return $response;
     }
 

@@ -6,9 +6,9 @@
           content="width=device-width, initial-scale=1.0">
     <title>Bicicletes - Volteta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/bicycle.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/bicycle.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -22,7 +22,7 @@
     <div class="bicicletes-layout">
 
         <aside class="filtres">
-            <form method="GET" action="/public/">
+            <form method="GET" action="/">
                 <input type="hidden" name="r" value="bicycle">
 
                 <h2>Tipus</h2>
@@ -74,7 +74,7 @@
                 <article class="bici-card">
 
                     <img
-                        src="/public/Images/bicycle/<?= htmlspecialchars($bici['imatge'] ?: 'default.png') ?>"
+                        src="/Images/bicycle/<?= htmlspecialchars($bici['imatge'] ?: 'default.png') ?>"
                         alt="<?= htmlspecialchars($bici['nom']) ?>"
                     >
 
@@ -93,7 +93,7 @@
                     </p>
 
                     <?php if ($bici['disponibilitat'] === 'disponible') { ?>
-                        <a href="/public/?r=reservation&id=<?= $bici['id'] ?>" class="btn-reservar">
+                        <a href="/?r=reservation&id=<?= $bici['id'] ?>" class="btn-reservar">
                             Reservar
                         </a>
                     <?php } else { ?>

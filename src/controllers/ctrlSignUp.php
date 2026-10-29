@@ -51,7 +51,7 @@ function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, Contai
         }
 
         // Redirigir a l'inici
-        header("Location: /public/?r=");
+        header("Location: /?r=");
         exit;
     }
 

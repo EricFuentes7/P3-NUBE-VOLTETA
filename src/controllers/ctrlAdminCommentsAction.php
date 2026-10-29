@@ -17,7 +17,7 @@ function ctrlAdminCommentsAction(\Emeset\Request $request, \Emeset\Response $res
     }
 
     $response->setSession("missatge", $missatge);
-    $response->redirect("Location: /public/?r=adminComments");
+    $response->redirect("Location: /?r=adminComments");
 
     return $response;
 }

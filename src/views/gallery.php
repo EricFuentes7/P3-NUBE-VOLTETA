@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Galeria</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/gallery.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
-    <script src="/public/js/gallery.js"></script>
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/gallery.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <script src="/js/gallery.js"></script>
 </head>
 <body>
 
@@ -23,7 +23,7 @@
             <?php foreach ($images as $image) { ?>
                 <div class="photo">
                     <img
-                        src="/public/Images/ambient/<?php echo htmlspecialchars($image['ambient']); ?>"
+                        src="/Images/ambient/<?php echo htmlspecialchars($image['ambient']); ?>"
                         alt="<?php echo htmlspecialchars($image['alt']); ?>"
                     >
                 </div>

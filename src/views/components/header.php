@@ -7,44 +7,44 @@
             <span></span>
         </button>
 
-        <img id="imgHeader" src="../../../public/Images/logo/Logotipo Volteta bicicleta ecológica.png">
+        <img id="imgHeader" src="/Images/logo/Logotipo Volteta bicicleta ecológica.png">
 
         <div class="authMobile">
             <?php if ($isLogged): ?>
                 <div class="user-menu">
                     <div class="user-summary" id="userMenuBtnMobile">
-                        <img src="/public/Images/profiles/<?php echo !empty($_SESSION['user_avatar']) ? $_SESSION['user_avatar'] : 'default.png'; ?>" class="header-avatar">
+                        <img src="/Images/profiles/<?php echo !empty($_SESSION['user_avatar']) ? $_SESSION['user_avatar'] : 'default.png'; ?>" class="header-avatar">
                     </div>
                     <div class="dropdown-content" id="myDropdownMobile">
                         <p><strong><?php echo $_SESSION['user_nom']; ?></strong></p>
                         <p style="font-size:13px; color:#666;"><?php echo $_SESSION['user_email'] ?? 'correu@exemple.com'; ?></p>
                         <hr>
-                        <a href="/public/?r=profile">Canviar imatge</a>
-                        <a href="/public/?r=history">Historial</a>
+                        <a href="/?r=profile">Canviar imatge</a>
+                        <a href="/?r=history">Historial</a>
                         <?php if (($_SESSION['user_rol'] ?? '') === 'admin'): ?>
-                            <a href="/public/?r=adminBicycles">Panell admin</a>
+                            <a href="/?r=adminBicycles">Panell admin</a>
                         <?php endif; ?>
-                        <a href="/public/?r=logout" class="text-danger">Tancar sessió</a>
+                        <a href="/?r=logout" class="text-danger">Tancar sessió</a>
                     </div>
                 </div>
             <?php else: ?>
-                <a href="/public/?r=signIn" class="btnAuthMobile">Iniciar sessió</a>
-                <a href="/public/?r=signUp" class="btnAuthMobile btnSignUpMobile">Registra't</a>
+                <a href="/?r=signIn" class="btnAuthMobile">Iniciar sessió</a>
+                <a href="/?r=signUp" class="btnAuthMobile btnSignUpMobile">Registra't</a>
             <?php endif; ?>
         </div>
 
         <div class="optionsHeader" id="optionsHeader">
-            <a href="/public/">Inici</a>
-            <a href="/public/?r=bicycle">Bicicleta</a>
-            <a href="/public/?r=rates">Tarifes</a>
-            <a href="/public/?r=gallery">Galería</a>
-            <a href="/public/?r=about">Sobre nosaltres</a>
+            <a href="/">Inici</a>
+            <a href="/?r=bicycle">Bicicleta</a>
+            <a href="/?r=rates">Tarifes</a>
+            <a href="/?r=gallery">Galería</a>
+            <a href="/?r=about">Sobre nosaltres</a>
 
             <div class="authDesktop">
                 <?php if ($isLogged): ?>
                     <div class="user-menu">
                         <div class="user-summary" id="userMenuBtn">
-                            <img src="/public/Images/profiles/<?php echo !empty($_SESSION['user_avatar']) ? $_SESSION['user_avatar'] : 'default.png'; ?>" class="header-avatar">
+                            <img src="/Images/profiles/<?php echo !empty($_SESSION['user_avatar']) ? $_SESSION['user_avatar'] : 'default.png'; ?>" class="header-avatar">
                             <span><?php echo $_SESSION['user_nom']; ?></span>
                             <span style="font-size:10px;">▼</span>
                         </div>
@@ -52,21 +52,21 @@
                             <p><strong><?php echo $_SESSION['user_nom']; ?></strong></p>
                             <p style="font-size:13px; color:#666;"><?php echo $_SESSION['user_email'] ?? 'correu@exemple.com'; ?></p>
                             <hr>
-                            <a href="/public/?r=profile">Canviar imatge</a>
-                            <a href="/public/?r=rentalHistory">Historial</a>
+                            <a href="/?r=profile">Canviar imatge</a>
+                            <a href="/?r=rentalHistory">Historial</a>
                             <?php if (($_SESSION['user_rol'] ?? '') === 'admin'): ?>
-                                <a href="/public/?r=adminBicycles">Panell admin</a>
+                                <a href="/?r=adminBicycles">Panell admin</a>
                             <?php endif; ?>
-                            <a href="/public/?r=logout" class="text-danger">Tancar sessió</a>
+                            <a href="/?r=logout" class="text-danger">Tancar sessió</a>
                         </div>
                     </div>
                 <?php else: ?>
-                    <a href="/public/?r=signIn">Iniciar sessió</a>
-                    <a href="/public/?r=signUp" id="btnSignUp">Registra't</a>
+                    <a href="/?r=signIn">Iniciar sessió</a>
+                    <a href="/?r=signUp" id="btnSignUp">Registra't</a>
                 <?php endif; ?>
             </div>
         </div> 
     </div> 
 </header>
 
-<script src="/public/js/header.js"></script>
+<script src="/js/header.js"></script>

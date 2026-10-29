@@ -9,9 +9,9 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/admin.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -34,7 +34,7 @@
 
         <summary><?= $bike ? 'Editar bicicleta' : '+ Nova bicicleta' ?></summary>
 
-        <form method="POST" action="/public/?r=adminBicyclesAction" class="admin-form">
+        <form method="POST" action="/?r=adminBicyclesAction" class="admin-form">
 
             <input type="hidden" name="accio" value="<?= $bike ? 'editar' : 'crear' ?>">
             <input type="hidden" name="id" value="<?= $bike ? (int) $bike['id'] : 0 ?>">
@@ -105,7 +105,7 @@
                 </button>
 
                 <?php if ($bike) { ?>
-                    <a href="/public/?r=adminBicycles" class="admin-btn admin-btn-gris">Cancel·lar</a>
+                    <a href="/?r=adminBicycles" class="admin-btn admin-btn-gris">Cancel·lar</a>
                 <?php } ?>
             </div>
 
@@ -132,7 +132,7 @@
                 <?php foreach ($bicycles as $b) { ?>
                     <tr>
                         <td>
-                            <img src="/public/Images/bicycle/<?= htmlspecialchars($b['imatge']) ?>"
+                            <img src="/Images/bicycle/<?= htmlspecialchars($b['imatge']) ?>"
                                  alt="<?= htmlspecialchars($b['nom']) ?>" class="admin-imatge">
                         </td>
 
@@ -142,7 +142,7 @@
 
                         <!-- Canvi d'estat directe: en canviar el desplegable s'envia el formulari -->
                         <td>
-                            <form method="POST" action="/public/?r=adminBicyclesAction">
+                            <form method="POST" action="/?r=adminBicyclesAction">
                                 <input type="hidden" name="accio" value="estat">
                                 <input type="hidden" name="id" value="<?= (int) $b['id'] ?>">
 
@@ -158,9 +158,9 @@
                         </td>
 
                         <td class="admin-accions">
-                            <a href="/public/?r=adminBicycles&id=<?= (int) $b['id'] ?>" class="admin-btn admin-btn-petit">Editar</a>
+                            <a href="/?r=adminBicycles&id=<?= (int) $b['id'] ?>" class="admin-btn admin-btn-petit">Editar</a>
 
-                            <form method="POST" action="/public/?r=adminBicyclesAction"
+                            <form method="POST" action="/?r=adminBicyclesAction"
                                   onsubmit="return confirm('Segur que vols eliminar aquesta bicicleta?')">
                                 <input type="hidden" name="accio" value="eliminar">
                                 <input type="hidden" name="id" value="<?= (int) $b['id'] ?>">

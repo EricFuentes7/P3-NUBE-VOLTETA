@@ -5,7 +5,7 @@ FROM php:8.5-apache
 RUN docker-php-ext-install pdo_mysql
 
 # Copiem el codi dins la imatge mantenint la mateixa estructura que en local,
-# així les rutes "/public/..." de les vistes continuen funcionant
+# així les rutes "/..." de les vistes continuen funcionant
 COPY public/ /var/www/html/public/
 COPY src/ /var/www/html/src/
 

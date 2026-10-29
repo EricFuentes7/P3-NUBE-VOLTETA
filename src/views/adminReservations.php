@@ -9,9 +9,9 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/admin.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -39,7 +39,7 @@
     ?>
 
     <!-- FILTRES -->
-    <form method="GET" action="/public/" class="admin-filtres">
+    <form method="GET" action="/" class="admin-filtres">
         <input type="hidden" name="r" value="adminReservations">
 
         <select name="estat">
@@ -52,7 +52,7 @@
         <input type="text" name="cerca" placeholder="Cerca per usuari" value="<?= htmlspecialchars($cerca) ?>">
 
         <button type="submit" class="admin-btn">Filtrar</button>
-        <a href="/public/?r=adminReservations" class="admin-btn admin-btn-gris">Netejar</a>
+        <a href="/?r=adminReservations" class="admin-btn admin-btn-gris">Netejar</a>
     </form>
 
     <!-- TAULA DE RESERVES -->
@@ -94,13 +94,13 @@
                         <td class="admin-accions">
                             <?php if ($r['estat'] == 'pendent_cancelacio') { ?>
 
-                                <form method="POST" action="/public/?r=adminReservationsAction">
+                                <form method="POST" action="/?r=adminReservationsAction">
                                     <input type="hidden" name="accio" value="acceptar">
                                     <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
                                     <button type="submit" class="admin-btn admin-btn-petit">Acceptar</button>
                                 </form>
 
-                                <form method="POST" action="/public/?r=adminReservationsAction">
+                                <form method="POST" action="/?r=adminReservationsAction">
                                     <input type="hidden" name="accio" value="rebutjar">
                                     <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
                                     <button type="submit" class="admin-btn admin-btn-petit admin-btn-vermell">Rebutjar</button>

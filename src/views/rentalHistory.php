@@ -9,9 +9,9 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/rentalHistory.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/rentalHistory.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -27,17 +27,17 @@
     <!-- FILTRES -->
     <div class="filtres-historial">
 
-        <a href="/public/?r=rentalHistory&filtre=totes"
+        <a href="/?r=rentalHistory&filtre=totes"
            class="<?= $filtre == 'totes' ? 'actiu' : '' ?>">
             Totes
         </a>
 
-        <a href="/public/?r=rentalHistory&filtre=futures"
+        <a href="/?r=rentalHistory&filtre=futures"
            class="<?= $filtre == 'futures' ? 'actiu' : '' ?>">
             Futures
         </a>
 
-        <a href="/public/?r=rentalHistory&filtre=passades"
+        <a href="/?r=rentalHistory&filtre=passades"
            class="<?= $filtre == 'passades' ? 'actiu' : '' ?>">
             Passades
         </a>
@@ -82,7 +82,7 @@
                 <div class="reserva-resum">
 
                     <img
-                        src="/public/Images/bicycle/<?= htmlspecialchars($reserva['imatge']) ?>"
+                        src="/Images/bicycle/<?= htmlspecialchars($reserva['imatge']) ?>"
                         alt="<?= htmlspecialchars($reserva['nom']) ?>"
                     >
 
@@ -142,7 +142,7 @@
                                 $reserva['estat'] == 'confirmada'
                             ) { ?>
 
-                                <a href="/public/?r=cancellation&id=<?= $reserva['id'] ?>">
+                                <a href="/?r=cancellation&id=<?= $reserva['id'] ?>">
                                     Cancel·lar reserva
                                 </a>
 
@@ -154,7 +154,7 @@
                                 $reserva['estat'] != 'cancelada'
                             ) { ?>
 
-                                <a href="/public/?r=rating&id=<?= $reserva['id'] ?>">
+                                <a href="/?r=rating&id=<?= $reserva['id'] ?>">
                                     Valorar bicicleta
                                 </a>
 

@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sessió - Volteta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/signIn.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/signIn.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -23,7 +23,7 @@
                 <h1>Iniciar sessió</h1>
                 <p class="login-subtitle">Accedeix al teu compte</p>
 
-                <form action="/public/?r=signIn" method="POST">
+                <form action="/?r=signIn" method="POST">
                 <!-- Mostrar error si n'hi ha -->
                  <?php if(isset($error)):?>
                     <div style="color:red;margin-bottom:15px;text-align:center;">
@@ -80,7 +80,7 @@
 
             <p class="register-text">
                 No tens compte?
-                <a href="/public/?r=signUp">Registra't</a>
+                <a href="/?r=signUp">Registra't</a>
             </p>
 
         </section>

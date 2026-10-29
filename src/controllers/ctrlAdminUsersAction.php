@@ -31,7 +31,7 @@ function ctrlAdminUsersAction(\Emeset\Request $request, \Emeset\Response $respon
     }
 
     $response->setSession("missatge", $missatge);
-    $response->redirect("Location: /public/?r=adminUsers");
+    $response->redirect("Location: /?r=adminUsers");
 
     return $response;
 }

@@ -25,7 +25,7 @@ function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emese
                 // Guardem l'usuari durant 30 dies
                 setcookie("recordar_usuari", $userInput, [
                     "expires" => time() + (86400 * 30),
-                    "path" => "/public/",
+                    "path" => "/",
                     "samesite" => "Lax"
                 ]);
 
@@ -34,11 +34,11 @@ function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emese
                 // Si no ha marcat Recorda'm, eliminem la cookie
                 setcookie("recordar_usuari", "", [
                     "expires" => time() - 3600,
-                    "path" => "/public/"
+                    "path" => "/"
                 ]);
             }
 
-            header("Location: /public/?r=");
+            header("Location: /?r=");
             exit;
             
         } else {

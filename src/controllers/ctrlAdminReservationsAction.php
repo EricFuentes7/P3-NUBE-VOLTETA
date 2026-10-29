@@ -18,7 +18,7 @@ function ctrlAdminReservationsAction(\Emeset\Request $request, \Emeset\Response 
     }
 
     $response->setSession("missatge", $missatge);
-    $response->redirect("Location: /public/?r=adminReservations");
+    $response->redirect("Location: /?r=adminReservations");
 
     return $response;
 }

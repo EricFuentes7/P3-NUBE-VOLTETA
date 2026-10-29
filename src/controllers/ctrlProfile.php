@@ -26,7 +26,7 @@ function ctrlProfile(\Emeset\Request $request, \Emeset\Response $response, \Emes
             $response->setSession("user_avatar", $nomFitxerImatge);
         }
 
-        header("Location: /public/?r=");
+        header("Location: /?r=");
         exit;
     }
 

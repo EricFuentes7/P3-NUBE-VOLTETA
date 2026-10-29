@@ -7,9 +7,9 @@
           content="width=device-width, initial-scale=1.0">
     <title>Avís legal </title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/public/css/header.css">
-    <link rel="stylesheet" href="/public/css/legal.css">
-    <link rel="stylesheet" href="/public/css/footer.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/legal.css">
+    <link rel="stylesheet" href="/css/footer.css">
 </head>
 
 <body>
@@ -115,7 +115,7 @@
                     les dades personals a la nostra
                     Política de privacitat.
                 </p>
-                <a href="/public/?r=privacy"
+                <a href="/?r=privacy"
                    class="legal-link">
                     Consultar la política de privacitat →
                 </a>
