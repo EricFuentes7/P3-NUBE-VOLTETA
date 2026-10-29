@@ -26,11 +26,8 @@
  include "../src/controllers/ctrlAdminCommentsAction.php";
  include "../src/controllers/ctrlAdminUsers.php";
  include "../src/controllers/ctrlAdminUsersAction.php";
+ include "../src/controllers/ctrlCarbonFootprint.php";
 
-
- 
-
- 
  // Models
  include "../src/Models/Db.php";
  include "../src/Models/Rates.php";
@@ -79,6 +76,8 @@ elseif ($r == "signIn") $response = ctrlSignIn($request, $response, $container);
 elseif ($r == "legal") $response = ctrlLegal($request, $response, $container);
 
 elseif ($r == "bicycle") $response = ctrlBicycle($request, $response, $container);
+
+elseif ($r == "carbonFootprint") $response = ctrlcarbonFootprint($request, $response, $container);
 
 elseif ($r == "reservation") {$response = auth($request, $response,$container,'ctrlReservation');}
 
