@@ -24,7 +24,7 @@
                 <li><a href="/?r=legal">Avís legal</a></li>
                 <li><a href="#">Condicions d'ús</a></li>
                 <li><a href="/?r=policy">Política de privacitat</a></li>
-            </ul>
+                <li><a href="/?r=carbonFootprint">Petjada de Carboni</a></li>
         </nav>
     </div>
 </footer>
