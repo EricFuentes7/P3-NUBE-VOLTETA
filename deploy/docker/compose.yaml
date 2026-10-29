@@ -12,7 +12,7 @@ services:
       DB_PASSWORD: ${MYSQL_PASSWORD:?Defineix MYSQL_PASSWORD al fitxer .env}
     volumes:
       # Conserva els avatars pujats encara que s'esborri el contenidor
-      - volteta_profiles:/var/www/html/public/Images/profiles
+      - volteta_profiles:/var/www/html/Images/profiles
     depends_on:
       db:
         condition: service_healthy      # la web espera que MySQL estigui llest

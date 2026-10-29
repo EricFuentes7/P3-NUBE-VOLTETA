@@ -34,7 +34,7 @@ function ctrlSignUp(\Emeset\Request $request, \Emeset\Response $response, Contai
             $nomFitxerImatge = uniqid() . '.' . $extensio;
             
             // Ruta on es guardarà la foto dins del projecte
-            $rutaDesti = "../public/Images/profiles/" . $nomFitxerImatge;
+            $rutaDesti = $_SERVER['DOCUMENT_ROOT'] . "/Images/profiles/" . $nomFitxerImatge;
 
             // Movem la foto de la carpeta temporal a la nostra carpeta
             move_uploaded_file($fitxerTemporal, $rutaDesti);

@@ -16,7 +16,7 @@ function ctrlProfile(\Emeset\Request $request, \Emeset\Response $response, \Emes
             $extensio = pathinfo($nomOriginal, PATHINFO_EXTENSION);
             $nomFitxerImatge = uniqid() . '.' . $extensio;
             
-            $rutaDesti = "../public/Images/profiles/" . $nomFitxerImatge;
+            $rutaDesti = $_SERVER['DOCUMENT_ROOT'] . "/Images/profiles/" . $nomFitxerImatge;
             move_uploaded_file($fitxerTemporal, $rutaDesti);
         }
 
