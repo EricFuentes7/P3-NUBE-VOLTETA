@@ -115,10 +115,6 @@
                     les dades personals a la nostra
                     Política de privacitat.
                 </p>
-                <a href="/?r=privacy"
-                   class="legal-link">
-                    Consultar la política de privacitat →
-                </a>
             </section>
 
             <section class="legal-card">
