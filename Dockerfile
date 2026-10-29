@@ -7,7 +7,7 @@ RUN docker-php-ext-install pdo_mysql
 # Copiem el codi dins la imatge mantenint la mateixa estructura que en local,
 # així les rutes "/..." de les vistes continuen funcionant
 COPY public/ /var/www/html/
-COPY src/ /var/www/html/
+COPY src/ /var/www/src/
 
 # Els avatars es desen a public/Images/profiles. Apache s'executa com a usuari www-data,
 # per tant aquesta carpeta ha de ser seva, si no, no podrà desar les fotos pujades
