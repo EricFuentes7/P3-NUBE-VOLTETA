@@ -1,4 +1,4 @@
-# P2.- VOLTETA 🚲
+# P2.- VOLTETA  🌱
 ##### Raul Osuna, Jose Hernandez i Emma Padern
 
 # Nom i descripció del projecte.
