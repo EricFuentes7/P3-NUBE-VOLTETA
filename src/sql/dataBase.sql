@@ -1,5 +1,8 @@
 SET NAMES utf8mb4;
 
+
+USE linxe_p2;
+
 -- 1. USUARI
 CREATE TABLE IF NOT EXISTS usuari (
     id INT AUTO_INCREMENT PRIMARY KEY,

@@ -17,7 +17,7 @@ Hem intentat que la web sigui fàcil d'utilitzar i que tant els usuaris com els 
 
 Els objectius principals han estat muntar una aplicació PHP connectada a una base de dades, poder gestionar reserves reals de bicicletes i practicar el treball en equip amb Git i GitHub.
 
-**Sense iniciar sessió**, un visitant pot entrar a la pàgina principal, consultar el catàleg de bicicletes, els preus i tarifes, la galeria i la informació del projecte.
+**Sense iniciar sessió**, un visitant pot entrar a la pàgina principal, consultar el catàleg de bicicletes, els preus i tarifes, la galeria, la informació del projecte i la petjada de carboni.
 
 **Amb un compte d'usuari**, es pot registrar, iniciar sessió, consultar el perfil, escollir una bicicleta, seleccionar la data i la tarifa, fer una reserva, veure l'historial i demanar una cancel·lació. També hi ha una pàgina per valorar una reserva.
 
@@ -29,7 +29,7 @@ Al document inicial també es demana poder descarregar les reserves en PDF, afeg
 
 Som **Emma Padern, Raúl Osuna i José Hernández**. Hem treballat amb un repositori compartit i diferents branques per no estar modificant tots la mateixa part alhora.
 
-**Repartiment de tasques (acabar de concretar entre nosaltres abans de lliurar):**
+**Repartiment de tasques:**
 
 - **Emma:** 
     - Docker
@@ -66,8 +66,6 @@ Som **Emma Padern, Raúl Osuna i José Hernández**. Hem treballat amb un reposi
 
 - **En comú:** revisió del funcionament, proves, resolució de conflictes i integració dels canvis.
 
-No volem atribuir-nos feina que no hàgim fet: aquest apartat s'ha d'acabar d'omplir segons el repartiment real.
-
 ## 4. Tecnologies i eines
 
 - **PHP:** lògica de l'aplicació, controladors i gestió de formularis.
@@ -85,24 +83,147 @@ Hem seguit una estructura semblant al patró **MVC**, per separar les consultes 
 
 ```text
 P2-Padern-Osuna-Hernandez/
+├── deploy/docker/
+│   - .env
+│   - .env.example
+│   - compose.yaml
 ├── public/
-│   ├── index.php          # Rutes i punt d'entrada
-│   ├── css/               # Estils
-│   ├── js/                # JavaScript
-│   └── Images/            # Imatges del projecte
+│   - index.php
+│   ├── css/
+│   │   - about.css
+│   │   - admin.css
+│   │   - bicycle.css
+│   │   - cancellation.css
+│   │   - carbonFootprint.css
+│   │   - footer.css
+│   │   - gallery.css
+│   │   - header.css
+│   │   - index.css
+│   │   - legal.css
+│   │   - policy.css
+│   │   - profile.css
+│   │   - rates.css
+│   │   - rating.css
+│   │   - rentalHistory.css
+│   │   - reservation.css
+│   │   - saveReservation.css
+│   │   - signIn.css
+│   │   - signUp.css
+│   │   - web.css
+│   ├── Images/
+│   │   - bicicleta.png
+│   │   (i carpetes: about, ambient, bicycle, frontPage, icon, logo, profiles)
+│   └── js/
+│       - gallery.js
+│       - header.js
+│       - rating.js
+│       - saveReservation.js
 ├── src/
-│   ├── controllers/       # Lògica de cada pàgina o acció
-│   ├── Models/            # Consultes a MySQL
-│   ├── views/             # HTML i parts visuals
-│   ├── middleware/        # Comprovacions d'accés
-│   ├── Emeset/            # Classes de Request, Response, etc.
-│   ├── sql/dataBase.sql   # Taules i dades inicials
-│   ├── Container.php      # Accés als models
-│   └── config.php         # Configuració de BD
-├── deploy/docker/         # Docker Compose i exemple d'entorn
+│   - config.php
+│   - Container.php
+│   ├── controllers/
+│   │   - ctrlAbout.php
+│   │   - ctrlAdminBicycles.php
+│   │   - ctrlAdminBicyclesAction.php
+│   │   - ctrlAdminComments.php
+│   │   - ctrlAdminCommentsAction.php
+│   │   - ctrlAdminReservations.php
+│   │   - ctrlAdminReservationsAction.php
+│   │   - ctrlAdminUsers.php
+│   │   - ctrlAdminUsersAction.php
+│   │   - ctrlBicycle.php
+│   │   - ctrlCancellation.php
+│   │   - ctrlCarbonFootprint.php
+│   │   - ctrlGallery.php
+│   │   - ctrlIndex.php
+│   │   - ctrlJson.php
+│   │   - ctrlLegal.php
+│   │   - ctrlLogout.php
+│   │   - ctrlPolicy.php
+│   │   - ctrlProfile.php
+│   │   - ctrlRates.php
+│   │   - ctrlRating.php
+│   │   - ctrlRentalHistory.php
+│   │   - ctrlReservation.php
+│   │   - ctrlSaveReservation.php
+│   │   - ctrlSignIn.php
+│   │   - ctrlSignUp.php
+│   ├── Emeset/
+│   │   - Container.php
+│   │   - Request.php
+│   │   - Response.php
+│   ├── middleware/
+│   │   - admin.php
+│   │   - auth.php
+│   │   - example.php
+│   ├── Models/
+│   │   - Bicycles.php
+│   │   - Cancellation.php
+│   │   - Db.php
+│   │   - Profile.php
+│   │   - Rates.php
+│   │   - Rating.php
+│   │   - RentalHistory.php
+│   │   - Reservations.php
+│   │   - SignIn.php
+│   │   - SignUp.php
+│   │   - Users.php
+│   ├── sql/
+│   │   - dataBase.sql
+│   └── views/
+│       ├── components/
+│       │   - adminNav.php
+│       │   - footer.php
+│       │   - header.php
+│       - about.php
+│       - adminBicycles.php
+│       - adminComments.php
+│       - adminReservations.php
+│       - adminUsers.php
+│       - bicycle.php
+│       - cancellation.php
+│       - carbonFootprint.php
+│       - gallery.php
+│       - index.php
+│       - legal.php
+│       - policy.php
+│       - profile.php
+│       - rates.php
+│       - rating.php
+│       - rentalHistory.php
+│       - reservation.php
+│       - saveReservation.php
+│       - signIn.php
+│       - signUp.php
 ├── Dockerfile
+├── LICENSE
 └── README.md
 ```
+
+### 5.1. Pàgines i rutes
+Les rutes es gestionen des del fitxer `public/index.php` utilitzant el paràmetre `r` (ex: `http://localhost:8080/public/?r=bicycle`). A continuació es detallen les principals rutes i la seva funcionalitat:
+
+| Pàgina o acció | Ruta | Descripció |
+|---|---|---|
+| Inici | `/?r=` | Portada del projecte amb el slider i informació inicial. |
+| Catàleg | `/?r=bicycle` | Llistat de bicicletes disponibles amb filtres. |
+| Detall de bicicleta i reserva | `/?r=reservation&id=X` | Fitxa de la bicicleta i formulari per reservar-la. |
+| Desar reserva | `/?r=saveReservation` (POST) | Validació i creació de la reserva a la base de dades. |
+| Galeria | `/?r=gallery` | Fotografies de l'entorn i les bicicletes. |
+| Sobre nosaltres | `/?r=about` | Informació del projecte i valors. |
+| Tarifes | `/?r=rates` | Llistat de preus i condicions. |
+| Petjada de carboni | `/?r=carbonFootprint` | Informació sobre sostenibilitat i medi ambient. |
+| Inici de sessió | `/?r=signIn` | Formulari d'accés per a usuaris registrats. |
+| Registre | `/?r=signUp` | Formulari de creació de compte. |
+| Tancar sessió | `/?r=logout` | Finalització de la sessió de l'usuari. |
+| Perfil | `/?r=profile` | Dades del compte personal i canvi d'avatar. |
+| Historial de lloguers | `/?r=rentalHistory` | Llistat de les reserves fetes per l'usuari. |
+| Sol·licitar cancel·lació | `/?r=cancellation&id=X` | Petició per cancel·lar una reserva. |
+| Valorar servei | `/?r=rating&id=X` | Formulari per enviar una valoració (estrelles i comentari). |
+| Gestió de bicicletes (Admin) | `/?r=adminBicycles` | Panell per crear, editar i esborrar bicicletes. |
+| Gestió de reserves (Admin) | `/?r=adminReservations` | Panell per revisar i aprovar cancel·lacions. |
+| Gestió de comentaris (Admin) | `/?r=adminComments` | Panell per validar o rebutjar valoracions. |
+| Gestió d'usuaris (Admin) | `/?r=adminUsers` | Panell per gestionar els rols dels usuaris. |
 
 Per exemple, quan algú entra al catàleg, `public/index.php` identifica la ruta `r=bicycle` i crida `ctrlBicycle.php`. El controlador obté les bicicletes des del model i passa les dades a la vista `bicycle.php`. Ho hem fet separat perquè, si hem de canviar una consulta o un detall visual, no cal tocar tot el projecte.
 
@@ -152,21 +273,50 @@ Normalment seguim aquests passos: crear o modificar el mètode del model si cal 
 
 El fitxer `src/sql/dataBase.sql` crea uns usuaris de prova:
 
-| Usuari | Correu | Rol |
-|---|---|---|
-| `admin` | `admin@volteta.cat` | Administrador |
-| `laura` | `laura@example.com` | Usuari |
-| `marc` | `marc@example.com` | Usuari |
+| Usuari | Correu | Rol | Contrasenya |
+|---|---|---|---|
+| `admin` | `admin@volteta.cat` | Administrador | `1234` |
+| `laura` | `laura@example.com` | Usuari | `1234` |
+| `marc` | `marc@example.com` | Usuari | `1234` |
 
-**Contrasenya de prova:** [confirmar amb l'equip la contrasenya d'aquests usuaris abans de publicar el README]. Al SQL les contrasenyes estan desades com a hashes i no és correcte inventar-ne una. Aquestes dades només són per fer proves, no per a un entorn real amb usuaris.
+Aquestes dades només són per fer proves, no per a un entorn real amb usuaris.
 
 ## 8. Git, branques i manera de treballar
 
-Hem utilitzat **GitHub** com a repositori comú. La branca `develop` ens ha servit per integrar el treball i hem utilitzat branques de feina per desenvolupar funcionalitats sense tocar directament el treball dels altres.
+Hem utilitzat **GitHub** com a repositori comú. La branca `develop` ens ha servit per integrar el treball i hem utilitzat branques de feina (`fear-[nom]`) per desenvolupar funcionalitats sense tocar directament el treball dels altres.
 
 El funcionament que hem seguit és fer els canvis a la branca corresponent, provar-los, fer `commit` amb un missatge que expliqui què s'ha canviat i després integrar-los amb la resta. Quan hi havia canvis simultanis, havíem de fer `pull` i resoldre els conflictes abans de continuar.
 
-**Abans del lliurament:** revisar que tot estigui integrat, passar la versió definitiva a **`main`** i crear una etiqueta de versió, per exemple **`v1.0`**, perquè és el que demana l'apartat d'entrega. Que el ZIP tingui el codi no significa que ja estigui publicat i etiquetat a `main`.
+### Llistat de branques del projecte
+
+A continuació es detallen les branques que hem creat al repositori (tant les locals com les remotes) i la funcionalitat que s'ha desenvolupat a cadascuna:
+
+**Branques principals:**
+- `main`: És la branca principal on es troba la versió estable i definitiva del projecte que s'avalua.
+- `develop`: És la branca d'integració on hem anat ajuntant (fent merge) totes les funcionalitats abans de passar-les a `main`.
+
+**Branques de funcionalitats (`fear-*`):**
+- `fear-AdminComments`: Desenvolupament del panell d'administració per moderar els comentaris dels usuaris.
+- `fear-Intro`: Creació de la pàgina d'inici i la portada inicial de la web.
+- `fear-SignIn`: Implementació del sistema d'inici de sessió i validació d'usuaris.
+- `fear-aboutUs` / `fear-about`: Desenvolupament de la pàgina "Sobre nosaltres".
+- `fear-bd`: Configuració inicial i creació de l'esquema de la base de dades (SQL).
+- `fear-bicycle`: Creació del catàleg de bicicletes, els filtres i la seva vista.
+- `fear-cancellation`: Sistema per sol·licitar la cancel·lació d'una reserva.
+- `fear-container`: Configuració del contenidor de dependències (Container.php).
+- `fear-docker`: Creació dels fitxers de configuració de Docker (Dockerfile i compose).
+- `fear-footer`: Maquetació i estils del peu de pàgina (footer).
+- `fear-gallery`: Implementació de la galeria d'imatges i el seu carrusel.
+- `fear-header`: Creació de la barra de navegació superior (header) i menú desplegable.
+- `fear-legality` / `fear-Privacy`: Creació de les pàgines d'Avís Legal i Política de Privacitat.
+- `fear-logout`: Funcionalitat per tancar la sessió de l'usuari de forma segura.
+- `fear-profile`: Pàgina de perfil d'usuari i pujada d'imatge d'avatar.
+- `fear-rates`: Maquetació de la pàgina de tarifes de lloguer.
+- `fear-rating`: Sistema de valoracions per part dels usuaris (estrelles i comentaris).
+- `fear-rentalHistory`: Creació de l'historial de lloguers de l'usuari.
+- `fear-reservation`: Procés inicial de creació d'una reserva.
+- `fear-saveReservation`: Lògica per desar la reserva a la base de dades i confirmar-la.
+- `fear-signUp`: Sistema de registre de nous usuaris.
 
 ## 9. Estat actual del projecte
 
@@ -214,20 +364,21 @@ Aquesta és una de les parts on més hem après perquè, quan treballes en grup,
 
 **Adaptar el menú als mòbils.** Amb el header, en ordinador els enllaços quedaven bé, però quan obríem el menú en una pantalla petita es desplaçaven o s'alineaven malament. Vam haver de revisar els `margin-left`, els `justify-content` i les media queries perquè l'estil d'escriptori no afectés el desplegable del mòbil.
 
+**Avisos de sessions (Headers already sent).** Ens va passar que el sistema no iniciava la sessió de l'usuari perquè hi havia espais en blanc invisibles o caràcters estranys abans de l'etiqueta `<?php` en alguns controladors. Ens va fer perdre una estona, però vam aprendre que el codi PHP ha de començar sempre net i sense espais previs.
+
+**Recàrrega de pàgina i formularis (F5).** Quan recarregàvem una pàgina després d'enviar un formulari (per exemple, una reserva o un comentari), aquest s'enviava per duplicat. Es va solucionar aplicant el patró *Post/Redirect/Get* (PRG) i utilitzant redireccions per netejar l'estat del navegador.
+
 ## 13. Què milloraríem
 
 Si tinguéssim més temps, ens agradaria fer més proves de tots els casos possibles, sobretot quan els usuaris introdueixen dades incorrectes o intenten fer accions que no els pertoquen. També revisaríem els estils de totes les pantalles perquè siguin igual de còmodes al mòbil, i acabaríem de verificar totes les funcionalitats que demana l'enunciat.
 
 El que més ens emportem del projecte és haver treballat amb un web que no és només HTML: hem hagut de relacionar formularis, PHP, base de dades, sessions, Git i Docker, i també coordinar-nos entre tres persones.
 
----
+## 14. Aspectes Ambientals, Socials i de Governança (ASG)
 
-### Comprovacions finals abans d'entregar
+Hem volgut que el projecte no només sigui una eina funcional, sinó que també tingui un impacte positiu i segueixi unes bones pràctiques de desenvolupament sostenible.
 
-- [ ] Confirmar el repartiment real de tasques i completar l'apartat 3.
-- [ ] Confirmar les contrasenyes dels comptes de prova i publicar-les només si són exclusives de desenvolupament.
-- [ ] Revisar PDF, ICS i la petjada de carboni i indicar-ne l'estat real.
-- [ ] Provar el flux complet de reserves, valoracions i administració.
-- [ ] Revisar que `main` tingui la versió que s'avaluarà.
-- [ ] Crear l'etiqueta de versió (`v1.0` o la que decidiu).
-- [ ] Substituir el `README.md` actual pel definitiu, amb la informació contrastada.
+- **Optimització del codi i eficiència:** Hem evitat l'ús de llibreries externes pesades (com frameworks de JavaScript grans) i hem utilitzat JavaScript pur i CSS modern (Flexbox, Grid). Això redueix el temps de càrrega i, per tant, el consum energètic dels servidors i dels dispositius dels usuaris.
+- **Accessibilitat universal (ODS 3 i 10):** Hem intentat dissenyar una interfície clara, amb contrasts de colors adequats i formularis senzills, perquè persones amb diferents nivells de capacitat visual o digital puguin fer servir el servei.
+- **Foment de la mobilitat sostenible (ODS 11):** El nucli del projecte és la promoció de la bicicleta com a alternativa al vehicle privat, contribuint a tenir ciutats més netes i amb menys emissions.
+- **Transparència:** Hem creat una pàgina específica on s'explica la petjada de carboni del servei i es consciencia l'usuari sobre la importància de reduir emissions.
