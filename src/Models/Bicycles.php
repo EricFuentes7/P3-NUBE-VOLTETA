@@ -88,9 +88,10 @@ class Bicycles
     }
 
     // Llista els fitxers d'imatge que hi ha a public/Images/bicycle
+    
     public function getImages(): array
     {
-        $folder = __DIR__ . $_SERVER['DOCUMENT_ROOT'] . "/Images/profiles/";
+        $folder = __DIR__ . "/../../public/Images/bicycle/";
         $images = [];
 
         foreach (scandir($folder) as $file) {
@@ -101,6 +102,7 @@ class Bicycles
 
         return $images;
     }
+
 
     private function params(array $d): array
     {

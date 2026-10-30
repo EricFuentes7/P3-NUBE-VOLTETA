@@ -44,6 +44,22 @@
             <dd><?= number_format($reservation['preu_total'], 2, ',', '.') ?> €</dd>
         </dl>
 
+        <div class="done-actions">
+            <button
+                type="button"
+                class="done-btn boton-pdf"
+                data-id="<?= (int) $reservation['id'] ?>"
+                data-usuari="<?= htmlspecialchars($reservation['usuari_nom'] . ' ' . $reservation['usuari_cognoms']) ?>"
+                data-bicicleta="<?= htmlspecialchars($reservation['bici_nom']) ?>"
+                data-inici="<?= date('d/m/Y H:i', strtotime($reservation['data_inici'])) ?>"
+                data-final="<?= date('d/m/Y H:i', strtotime($reservation['data_final'])) ?>"
+                data-tarifa="<?= htmlspecialchars($reservation['tarifa_nom']) ?>"
+                data-total="<?= number_format($reservation['preu_total'], 2, ',', '.') ?>"
+            >
+                Descarregar PDF
+            </button>
+        </div>
+
         <a href="/?r=bicycle" class="done-link">Tornar a les bicicletes</a>
 
     </section>
@@ -51,6 +67,9 @@
 </main>
 
 <?php include __DIR__ . '/components/footer.php'; ?>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="/js/saveReservation.js"></script>
 
 </body>
 </html>

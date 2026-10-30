@@ -14,8 +14,8 @@ function ctrlBicycle(\Emeset\Request $request, \Emeset\Response $response, Conta
 
     foreach ($bicicletes as $bici) {
 
-        // No mostrem bicicletes avariades
-        if ($bici['disponibilitat'] === 'avariada') {
+        // Només mostrem bicicletes disponibles
+        if ($bici['disponibilitat'] !== 'disponible') {
             continue;
         }
 
