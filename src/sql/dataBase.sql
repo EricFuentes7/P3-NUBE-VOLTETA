@@ -1,10 +1,3 @@
-DROP DATABASE IF EXISTS volteta;
-
-CREATE DATABASE volteta
-CHARACTER SET utf8mb4;
-
-USE volteta;
-
 SET NAMES utf8mb4;
 
 -- 1. USUARI
