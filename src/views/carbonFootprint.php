@@ -37,8 +37,8 @@
 
         <p>
            Segons la pàgina web oficial de Web carbon el resultat ha estat el següent:
-
         </p>
+        <h2>A+</h2>
     </section>
 
     <section class="beneficisCarboni">
