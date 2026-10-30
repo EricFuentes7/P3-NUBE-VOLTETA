@@ -200,6 +200,31 @@ P2-Padern-Osuna-Hernandez/
 └── README.md
 ```
 
+### 5.1. Pàgines i rutes
+Les rutes es gestionen des del fitxer `public/index.php` utilitzant el paràmetre `r` (ex: `http://localhost:8080/public/?r=bicycle`). A continuació es detallen les principals rutes i la seva funcionalitat:
+
+| Pàgina o acció | Ruta | Descripció |
+|---|---|---|
+| Inici | `/?r=` | Portada del projecte amb el slider i informació inicial. |
+| Catàleg | `/?r=bicycle` | Llistat de bicicletes disponibles amb filtres. |
+| Detall de bicicleta i reserva | `/?r=reservation&id=X` | Fitxa de la bicicleta i formulari per reservar-la. |
+| Desar reserva | `/?r=saveReservation` (POST) | Validació i creació de la reserva a la base de dades. |
+| Galeria | `/?r=gallery` | Fotografies de l'entorn i les bicicletes. |
+| Sobre nosaltres | `/?r=about` | Informació del projecte i valors. |
+| Tarifes | `/?r=rates` | Llistat de preus i condicions. |
+| Petjada de carboni | `/?r=carbonFootprint` | Informació sobre sostenibilitat i medi ambient. |
+| Inici de sessió | `/?r=signIn` | Formulari d'accés per a usuaris registrats. |
+| Registre | `/?r=signUp` | Formulari de creació de compte. |
+| Tancar sessió | `/?r=logout` | Finalització de la sessió de l'usuari. |
+| Perfil | `/?r=profile` | Dades del compte personal i canvi d'avatar. |
+| Historial de lloguers | `/?r=rentalHistory` | Llistat de les reserves fetes per l'usuari. |
+| Sol·licitar cancel·lació | `/?r=cancellation&id=X` | Petició per cancel·lar una reserva. |
+| Valorar servei | `/?r=rating&id=X` | Formulari per enviar una valoració (estrelles i comentari). |
+| Gestió de bicicletes (Admin) | `/?r=adminBicycles` | Panell per crear, editar i esborrar bicicletes. |
+| Gestió de reserves (Admin) | `/?r=adminReservations` | Panell per revisar i aprovar cancel·lacions. |
+| Gestió de comentaris (Admin) | `/?r=adminComments` | Panell per validar o rebutjar valoracions. |
+| Gestió d'usuaris (Admin) | `/?r=adminUsers` | Panell per gestionar els rols dels usuaris. |
+
 Per exemple, quan algú entra al catàleg, `public/index.php` identifica la ruta `r=bicycle` i crida `ctrlBicycle.php`. El controlador obté les bicicletes des del model i passa les dades a la vista `bicycle.php`. Ho hem fet separat perquè, si hem de canviar una consulta o un detall visual, no cal tocar tot el projecte.
 
 ## 6. Què necessites per executar-lo
