@@ -7,6 +7,7 @@
 
     <title>Historial de lloguers - Volteta</title>
 
+    <!-- Carreguem Bootstrap i els CSS que utilitzem en aquesta pàgina -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="/css/header.css">
@@ -16,6 +17,7 @@
 
 <body>
 
+<!-- Incloem el header que compartim amb les altres pàgines -->
 <?php include __DIR__ . '/components/header.php'; ?>
 
 <main class="historial-main">
@@ -24,7 +26,7 @@
 
     <p>Consulta totes les teves reserves passades i futures</p>
 
-    <!-- FILTRES -->
+    <!-- Filtres per mostrar totes les reserves, les futures o les passades -->
     <div class="filtres-historial">
 
         <a href="/?r=rentalHistory&filtre=totes"
@@ -44,9 +46,10 @@
 
     </div>
 
-    <!-- LLISTA DE RESERVES -->
+    <!-- Llista on mostrem les reserves que ens ha passat el controlador -->
     <section class="llista-reserves">
 
+        <!-- Si no tenim reserves amb el filtre seleccionat, mostrem un missatge -->
         <?php if (empty($reserves)) { ?>
 
             <p class="sense-reserves">
@@ -55,14 +58,16 @@
 
         <?php } ?>
 
+        <!-- Recorrem totes les reserves de l'usuari -->
         <?php foreach ($reserves as $reserva) { ?>
 
             <?php
+                // Convertim les dates de la reserva a objectes DateTime
                 $inici = new DateTime($reserva['data_inici']);
                 $final = new DateTime($reserva['data_final']);
                 $ara = new DateTime();
 
-                // Comprovem si és futura, passada o en curs
+                // Comparem les dates per saber si la reserva és futura, passada o en curs
                 if ($inici > $ara) {
                     $estat = "Futura";
                 } elseif ($final <= $ara) {
@@ -71,14 +76,14 @@
                     $estat = "En curs";
                 }
 
-                // Calculem la durada en hores
+                // Calculem les hores que dura la reserva
                 $hores = ($final->getTimestamp() -
                           $inici->getTimestamp()) / 3600;
             ?>
 
             <article class="reserva-card">
 
-                <!-- PART SUPERIOR DE LA TARGETA -->
+                <!-- Part superior de la targeta amb la informació principal -->
                 <div class="reserva-resum">
 
                     <img
@@ -90,6 +95,7 @@
 
                         <h2><?= htmlspecialchars($reserva['nom']) ?></h2>
 
+                        <!-- Mostrem la data, l'hora d'inici i la durada -->
                         <p>
                             <?= $inici->format('d/m/Y') ?>
                             &nbsp;
@@ -100,13 +106,14 @@
 
                     </div>
 
+                    <!-- Mostrem si la reserva és futura, passada o en curs -->
                     <span class="estat-reserva <?= strtolower(str_replace(' ', '-', $estat)) ?>">
                         <?= $estat ?>
                     </span>
 
                 </div>
 
-                <!-- PART QUE ES DESPLEGA -->
+                <!-- Apartat desplegable per consultar més informació de la reserva -->
                 <details class="detalls-reserva">
 
                     <summary>Veure detalls</summary>
@@ -133,10 +140,10 @@
                             <?= htmlspecialchars($reserva['estat']) ?>
                         </p>
 
-                        <!-- BOTONS -->
+                        <!-- Botons per cancel·lar o valorar una reserva -->
                         <div class="botons-detalls">
 
-                            <!-- Només reserves futures confirmades -->
+                            <!-- Si la reserva és futura i està confirmada, permetem demanar la cancel·lació -->
                             <?php if (
                                 $inici > $ara &&
                                 $reserva['estat'] == 'confirmada'
@@ -148,7 +155,7 @@
 
                             <?php } ?>
 
-                            <!-- Només reserves finalitzades -->
+                            <!-- Si la reserva ha acabat i no està cancel·lada, permetem valorar-la -->
                             <?php if (
                                 $final <= $ara &&
                                 $reserva['estat'] != 'cancelada'
@@ -174,6 +181,7 @@
 
 </main>
 
+<!-- Incloem el footer que utilitzem a tota la web -->
 <?php include __DIR__ . '/components/footer.php'; ?>
 
 </body>
