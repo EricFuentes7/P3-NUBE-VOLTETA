@@ -1,6 +1,5 @@
 
-
-USE linxe_p2;
+USE jhernandez_p2;
 
 -- 1. USUARI
 CREATE TABLE IF NOT EXISTS usuari (
