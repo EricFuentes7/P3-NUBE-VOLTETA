@@ -6,8 +6,8 @@ function ctrlBicycle(\Emeset\Request $request, \Emeset\Response $response, Conta
     $bicicletes = $container->Bicycles()->getAll();
 
     // Recollim els checkbox seleccionats
-    $tipus = $_GET['tipus'] ?? [];
-    $estats = $_GET['estat'] ?? [];
+    $tipus = $_GET['tipus'] ?? []; // agafar del request
+    $estats = $_GET['estat'] ?? []; // agafar del request
 
     // Guardem les bicicletes que compleixen els filtres
     $bicicletesFiltrades = [];

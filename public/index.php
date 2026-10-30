@@ -114,5 +114,3 @@ else echo "No existeix la ruta";
 
  // Enviem la resposta al client
  $response->execute();
-
- 
