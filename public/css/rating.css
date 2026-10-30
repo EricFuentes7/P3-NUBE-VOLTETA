@@ -1,9 +1,11 @@
+/* Contenidor principal (centra la targeta a la pantalla) */
 .rating-main {
     display: flex;
     justify-content: center;
     padding: 50px 20px;
 }
 
+/* La targeta blanca on va el formulari */
 .rating-card {
     background: white;
     padding: 40px;
@@ -26,6 +28,7 @@
     margin-bottom: 30px;
 }
 
+/* Contenidor de les estrelles */
 .stars-container {
     font-size: 50px;
     cursor: pointer;
@@ -35,22 +38,26 @@
     gap: 10px;
 }
 
+/* Estil d'una estrella buida (blanca amb vora negra) */
 .star {
     color: white;
     -webkit-text-stroke: 2px black;
 }
 
+/* Quan el JS afegeix la classe 'active', l'estrella es pinta de groc */
 .star.active {
     color: #FFD700;
     -webkit-text-stroke: 2px #FFD700;
 }
 
+/* El text que mostra la puntuació (ex: 4/5) */
 .rating-value {
     font-size: 18px;
     color: #666;
     margin-bottom: 30px;
 }
 
+/* Estil del camp de text del comentari */
 .form-group {
     text-align: left;
     margin-bottom: 20px;
@@ -68,10 +75,11 @@
     border: 1px solid #ccc;
     border-radius: 10px;
     font-size: 15px;
-    resize: none;
+    resize: none; /* Evita que l'usuari el pugui fer més gran */
     font-family: inherit;
 }
 
+/* Botó d'enviar valoració */
 .btn-enviar {
     width: 100%;
     padding: 15px;

@@ -1,5 +1,6 @@
 /* PÀGINA HISTORIAL */
 
+/* Contenidor principal de la pàgina */
 .historial-main {
     width: 90%;
     max-width: 1150px;
@@ -19,7 +20,7 @@
     color: #555;
 }
 
-/* FILTRES */
+/* FILTRES (Botons de Totes / Futures / Passades) */
 
 .filtres-historial {
     display: flex;
@@ -41,12 +42,13 @@
     box-shadow: 0 4px 10px #0003;
 }
 
+/* Marca quin filtre està actiu (línia verda fosca a sota) */
 .filtres-historial a.actiu {
     border-bottom: 7px solid #2a5b44;
     padding-bottom: 8px;
 }
 
-/* LLISTA DE RESERVES */
+/* LLISTA DE RESERVES (Contenidor blanc) */
 
 .llista-reserves {
     border-radius: 25px;
@@ -59,15 +61,16 @@
     padding: 20px;
 }
 
+/* Afegeix una línia separadora entre targetes de reserves */
 .reserva-card + .reserva-card {
     border-top: 2px solid #ddd;
 }
 
-/* PART SUPERIOR */
+/* PART SUPERIOR DE LA TARGETA (Imatge, dades i estat) */
 
 .reserva-resum {
     display: grid;
-    grid-template-columns: 110px 1fr 130px;
+    grid-template-columns: 110px 1fr 130px; /* 3 columnes: foto, text, estat */
     gap: 20px;
     align-items: center;
 }
@@ -91,7 +94,7 @@
     margin: 0;
 }
 
-/* ESTATS */
+/* ESTATS (Futura, Passada, En curs) */
 
 .estat-reserva {
     text-align: center;
@@ -102,19 +105,20 @@
     font-weight: bold;
 }
 
+/* Colors de fons segons l'estat */
 .estat-reserva.futura {
-    background: #c9f2b7;
+    background: #c9f2b7; /* Verd clar */
 }
 
 .estat-reserva.passada {
-    background: #fff2f2;
+    background: #fff2f2; /* Vermellós clar */
 }
 
 .estat-reserva.en-curs {
-    background: #fff0b3;
+    background: #fff0b3; /* Groc clar */
 }
 
-/* VEURE DETALLS */
+/* BOTÓ "VEURE DETALLS" (El desplegable) */
 
 .detalls-reserva {
     margin-top: 10px;
@@ -124,15 +128,16 @@
     color: #0E7142;
     font-weight: bold;
     cursor: pointer;
-    list-style: none;
+    list-style: none; /* Treu la fletxeta per defecte */
     text-align: right;
 }
 
+/* Amaga la fletxa en navegadors Webkit (Chrome/Safari) */
 .detalls-reserva summary::-webkit-details-marker {
     display: none;
 }
 
-/* PART DESPLEGABLE */
+/* PART QUE ES DESPLEGA (On surten les dates i el preu) */
 
 .contingut-detalls {
     margin-top: 20px;
@@ -146,7 +151,7 @@
     color: #444;
 }
 
-/* BOTONS */
+/* BOTONS D'ACCIÓ (Cancel·lar / Valorar) */
 
 .botons-detalls {
     display: flex;
@@ -169,7 +174,7 @@
     color: white;
 }
 
-/* SENSE RESERVES */
+/* MISSATGE QUAN NO HI HA RESERVES */
 
 .sense-reserves {
     text-align: center;
@@ -189,6 +194,7 @@
         font-size: 16px;
     }
 
+    /* Els botons de filtre s'adapten a l'ample */
     .filtres-historial a {
         min-width: 0;
         flex: 1;
@@ -196,6 +202,7 @@
         font-size: 16px;
     }
 
+    /* Passem de 3 columnes a 2 */
     .reserva-resum {
         grid-template-columns: 80px 1fr;
         gap: 10px;
@@ -213,11 +220,13 @@
         font-size: 14px;
     }
 
+    /* L'etiqueta d'estat passa a sota del text */
     .estat-reserva {
         grid-column: 2;
         justify-self: start;
     }
 
+    /* Els botons es posen un a sota de l'altre */
     .botons-detalls {
         flex-direction: column;
     }

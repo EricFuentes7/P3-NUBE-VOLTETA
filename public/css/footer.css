@@ -1,3 +1,4 @@
+/* Contenidor principal del peu de pàgina */
 .site-footer {
     background-color: #16653b;
     color: #ffffff;
@@ -5,6 +6,7 @@
     font-family: inherit;
 }
 
+/* Distribució en 3 columnes (Marca, Enllaços, Legal) */
 .footer-container {
     max-width: 1100px;
     margin: 0 auto;
@@ -44,7 +46,8 @@
     padding: 0;
 }
 
-nav{
+/* Desplaça una mica els enllaços cap a la dreta */
+nav {
     margin-left: 60px;
     margin-bottom: 20px;
 }
@@ -53,6 +56,7 @@ nav{
     margin-bottom: 2px;
 }
 
+/* Estil dels enllaços (blanc una mica transparent) */
 .footer-column a {
     color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
@@ -61,21 +65,25 @@ nav{
     transition: color 0.2s ease;
 }
 
+/* Quan passes el ratolí per sobre, es tornen blancs i es subratllen */
 .footer-column a:hover, .footer-column a:focus {
     color: #ffffff;
     text-decoration: underline;
 }
 
+/* Adaptació per a mòbils (pantalles de menys de 600px) */
 @media (max-width: 600px) {
     .site-footer {
         padding: 20px 16px;
     }
 
+    /* Passem a 2 columnes */
     .footer-container {
         grid-template-columns: 1fr 1fr;
         gap: 28px 24px;
     }
 
+    /* La marca ocupa les 2 columnes (a dalt de tot) */
     .footer-brand {
         grid-column: 1 / -1;
     }

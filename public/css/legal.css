@@ -1,13 +1,13 @@
-
 /* AVÍS LEGAL */
 
+/* Contenidor principal de la pàgina */
 .legal-main {
     width: 90%;
     max-width: 1100px;
     margin: 40px auto 70px;
 }
 
-/* CAPÇALERA */
+/* CAPÇALERA (La caixa verda de dalt) */
 
 .legal-hero {
     background-color: #0E7142;
@@ -34,27 +34,30 @@
     margin: 0;
 }
 
-/* TARGETES */
+/* TARGETES (On va el text legal) */
 
 .legal-content {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 columnes */
     gap: 20px;
 }
 
+/* Estil de cada targeta */
 .legal-card {
     background-color: white;
     padding: 30px;
     border-radius: 18px;
     border: 1px solid #e0eae2;
     box-shadow: 0 5px 20px rgba(0, 60, 30, 0.07);
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease; /* Per fer l'animació suau */
 }
 
+/* Efecte al passar el ratolí (la targeta puja una mica) */
 .legal-card:hover {
     transform: translateY(-4px);
 }
 
+/* El numeroet (01, 02, etc.) de dins de la targeta */
 .legal-number {
     display: inline-block;
     background-color: #e5f2e9;
@@ -109,6 +112,7 @@
         font-size: 16px;
     }
 
+    /* Passem a 1 sola columna */
     .legal-content {
         grid-template-columns: 1fr;
     }

@@ -1,5 +1,6 @@
 /* PANELL D'ADMINISTRACIÓ */
 
+/* Contenidor principal de la pàgina d'admin */
 .admin-main {
     width: 90%;
     max-width: 1150px;
@@ -19,6 +20,7 @@
     color: #555;
 }
 
+/* Menú de navegació entre les diferents seccions d'admin */
 .admin-nav {
     display: flex;
     flex-wrap: wrap;
@@ -26,6 +28,7 @@
     margin: 20px 0;
 }
 
+/* Botons del menú d'admin */
 .admin-nav a {
     padding: 12px 30px;
     min-width: 170px;
@@ -40,11 +43,13 @@
     box-shadow: 0 4px 10px #0003;
 }
 
+/* Marca quin botó del menú està actiu */
 .admin-nav a.actiu {
     border-bottom: 7px solid #2a5b44;
     padding-bottom: 6px;
 }
 
+/* Missatges d'èxit o informació (verd) */
 .admin-missatge {
     background: #e8f3ea;
     border-left: 6px solid #2a5b44;
@@ -55,6 +60,7 @@
     margin-bottom: 20px;
 }
 
+/* Contenidor blanc on van les taules */
 .admin-card {
     border-radius: 25px;
     box-shadow: 0 6px 15px #0003;
@@ -62,10 +68,12 @@
     overflow: hidden;
 }
 
+/* Permet fer scroll horitzontal si la taula és molt ampla */
 .admin-taula-wrap {
     overflow-x: auto;
 }
 
+/* Estil general de les taules */
 .admin-taula {
     width: 100%;
     border-collapse: collapse;
@@ -87,12 +95,14 @@
     vertical-align: middle;
 }
 
+/* Missatge quan la taula està buida */
 .admin-buit {
     text-align: center;
     color: #777;
     padding: 30px;
 }
 
+/* Mides per a les imatges i avatars de les taules */
 .admin-imatge {
     width: 80px;
     height: 60px;
@@ -106,12 +116,14 @@
     object-fit: cover;
 }
 
+/* Estil per a les estrelles de valoració */
 .admin-estrelles {
     color: #e0a800;
     font-size: 20px;
     white-space: nowrap;
 }
 
+/* Botons d'acció generals */
 .admin-btn {
     display: inline-block;
     padding: 10px 22px;
@@ -130,11 +142,13 @@
     color: white;
 }
 
+/* Botons més petits (per a les taules) */
 .admin-btn-petit {
     padding: 6px 14px;
     font-size: 15px;
 }
 
+/* Botons perillosos (esborrar, rebutjar) */
 .admin-btn-vermell {
     background: #c0392b;
 }
@@ -143,10 +157,12 @@
     background: #922b21;
 }
 
+/* Botons secundaris (cancel·lar, netejar) */
 .admin-btn-gris {
     background: #999;
 }
 
+/* Contenidor per agrupar botons en una fila */
 .admin-accions {
     display: flex;
     gap: 8px;
@@ -158,6 +174,7 @@
     margin: 0;
 }
 
+/* Etiquetes d'estat (Disponible, Pendent, etc.) */
 .admin-badge {
     display: inline-block;
     padding: 4px 12px;
@@ -168,6 +185,7 @@
     white-space: nowrap;
 }
 
+/* Colors dels estats: Verd (positiu), Groc (atenció), Vermell (negatiu) */
 .estat-disponible, .estat-confirmada, .estat-validat {
     background: #c9f2b7;
     color: #0E7142;
@@ -183,6 +201,7 @@
     color: #922b21;
 }
 
+/* Desplegables per canviar estats o rols */
 .admin-select {
     padding: 5px 10px;
     border: 1px solid #aa9696;
@@ -190,6 +209,7 @@
     font-weight: bold;
 }
 
+/* Barra de filtres (cerca i selectors) */
 .admin-filtres {
     display: flex;
     flex-wrap: wrap;
@@ -203,6 +223,7 @@
     border-radius: 7px;
 }
 
+/* Contenidor del formulari (desplegable) */
 .admin-form-box {
     background: white;
     border-radius: 25px;
@@ -218,6 +239,7 @@
     cursor: pointer;
 }
 
+/* Formulari intern en 2 columnes */
 .admin-form {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -240,6 +262,7 @@
     font-weight: normal;
 }
 
+/* Els elements que ocupen tot l'ample del formulari */
 .admin-form-ample, .admin-form-botons {
     grid-column: 1 / -1;
 }
@@ -261,6 +284,7 @@
         font-size: 17px;
     }
 
+    /* Passem el formulari a 1 columna */
     .admin-form {
         grid-template-columns: 1fr;
     }

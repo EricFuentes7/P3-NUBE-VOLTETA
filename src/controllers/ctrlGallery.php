@@ -2,7 +2,6 @@
 
 function ctrlGallery(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
 {
-
     $images = [
         ["ambient" => "ambient1.jpg", "alt" => "Rellotge de bicicletes disponibles"],
         ["ambient" => "ambient5.jpg", "alt" => "Icona de reserva"],

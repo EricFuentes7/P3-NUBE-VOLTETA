@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -6,6 +5,8 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
     <title>Avís legal </title>
+
+    <!-- Carreguem Bootstrap i els CSS de la pàgina -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/header.css">
     <link rel="stylesheet" href="/css/legal.css">
@@ -13,10 +14,13 @@
 </head>
 
 <body>
+
+    <!-- Incloem el header que compartim amb la resta de pàgines -->
     <?php include __DIR__ . '/components/header.php'; ?>
 
     <main class="legal-main">
 
+        <!-- Títol i petita introducció de l'avís legal -->
         <div class="legal-hero">
             <h1>Avís legal</h1>
             <p>
@@ -25,8 +29,10 @@
             </p>
         </div>
 
+        <!-- Agrupem els diferents apartats de l'avís legal -->
         <div class="legal-content">
 
+            <!-- Informació sobre el projecte i els seus responsables -->
             <section class="legal-card">
                 <span class="legal-number">01</span>
                 <h2>Informació general</h2>
@@ -46,6 +52,7 @@
                 </p>
             </section>
 
+            <!-- Expliquem per a què serveix Volteta -->
             <section class="legal-card">
                 <span class="legal-number">02</span>
                 <h2>Objectiu de la plataforma</h2>
@@ -62,6 +69,7 @@
                 </p>
             </section>
 
+            <!-- Condicions que han de respectar els usuaris -->
             <section class="legal-card">
                 <span class="legal-number">03</span>
                 <h2>Condicions d'ús</h2>
@@ -74,6 +82,7 @@
                 </p>
             </section>
 
+            <!-- Informem sobre els drets del codi, imatges i altres recursos -->
             <section class="legal-card">
                 <span class="legal-number">04</span>
                 <h2>Propietat intel·lectual</h2>
@@ -91,6 +100,7 @@
                 </p>
             </section>
 
+            <!-- Avisem que poden haver-hi errors perquè és un projecte en desenvolupament -->
             <section class="legal-card">
                 <span class="legal-number">05</span>
                 <h2>Responsabilitat</h2>
@@ -107,6 +117,7 @@
                 </p>
             </section>
 
+            <!-- Indiquem on es pot consultar la informació sobre les dades personals -->
             <section class="legal-card">
                 <span class="legal-number">06</span>
                 <h2>Protecció de dades</h2>
@@ -117,6 +128,7 @@
                 </p>
             </section>
 
+            <!-- Expliquem que el contingut de l'avís legal es pot actualitzar -->
             <section class="legal-card">
                 <span class="legal-number">07</span>
                 <h2>Actualitzacions</h2>
@@ -131,6 +143,8 @@
         </div>
     </main>
 
+    <!-- Incloem el footer que utilitzem a tota la web -->
     <?php include __DIR__ . '/components/footer.php'; ?>
+
 </body>
 </html>

@@ -1,21 +1,25 @@
+/* Títol principal del perfil */
 .profile-title {
     text-align: center;
-    color:#0E7142;
+    color: #0E7142; /* Verd de la marca */
 }
 
+/* Subtítol (el text de salutació) */
 .profile-subtitle {
     text-align: center;
 }
 
+/* Contenidor de la foto de perfil (el centra) */
 .profile-photo-container {
     text-align: center;
     margin-bottom: 25px;
 }
 
+/* Estil de la foto de perfil (rodona i amb una vora verda) */
 .profile-photo {
     width: 130px;
     height: 130px;
-    border-radius: 50%;
-    object-fit: cover;
+    border-radius: 50%; /* Fa que la imatge sigui rodona */
+    object-fit: cover;  /* Evita que la imatge es deformi */
     border: 3px solid #0E7142;
 }
