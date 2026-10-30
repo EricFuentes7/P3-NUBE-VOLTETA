@@ -45,20 +45,6 @@
                     Elèctrica
                 </label>
 
-                <h2>Estat</h2>
-
-                <label>
-                    <input type="checkbox" name="estat[]" value="disponible"
-                        <?= in_array('disponible', $_GET['estat'] ?? []) ? 'checked' : '' ?>>
-                    Disponibles
-                </label>
-
-                <label>
-                    <input type="checkbox" name="estat[]" value="llogada"
-                        <?= in_array('llogada', $_GET['estat'] ?? []) ? 'checked' : '' ?>>
-                    Llogades
-                </label>
-
                 <button type="submit">Filtrar</button>
             </form>
         </aside>
