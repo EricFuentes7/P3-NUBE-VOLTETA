@@ -1,9 +1,11 @@
+/* Contenidor principal de la pàgina */
 .rates {
     max-width: 1100px;
     margin: 0 auto;
     padding: 32px 20px 48px;
 }
 
+/* Capçalera (títol i subtítol) */
 .rates-intro {
     text-align: center;
     margin-bottom: 32px;
@@ -22,12 +24,14 @@
     margin: 0;
 }
 
+/* Graella on van les targetes de les tarifes (3 columnes) */
 .rates-list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
+/* Estil de cada targeta de tarifa */
 .rate-card {
     display: flex;
     flex-direction: column;
@@ -47,6 +51,7 @@
     margin-bottom: 8px;
 }
 
+/* El preu gran de cada targeta */
 .rate-price {
     color: #0e7142;
     font-size: 2rem;
@@ -67,8 +72,9 @@
     margin-bottom: 20px;
 }
 
+/* Botó de reservar de cada targeta */
 .rate-button {
-    margin-top: auto;
+    margin-top: auto; /* Empeny el botó cap avall */
     padding: 8px 28px;
     background-color: #0e7142;
     color: #ffffff;
@@ -82,6 +88,7 @@
     color: #ffffff;
 }
 
+/* Caixa d'informació extra de sota (nota) */
 .rates-note {
     display: flex;
     align-items: center;
@@ -113,8 +120,8 @@
     font-weight: 600;
 }
 
+/* Adaptació per a mòbils (1 columna en lloc de 3) */
 @media (max-width: 768px) {
-
     .rates {
         padding: 20px 16px 36px;
     }

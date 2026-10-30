@@ -1,3 +1,4 @@
+/* Contenidor principal de la galeria */
 .galeria {
     width: 90%;
     max-width: 1300px;
@@ -19,6 +20,7 @@
 
 /* CARRUSEL */
 
+/* Contenidor del carrusel d'imatges */
 .photos {
     max-width: 950px;
     width: 90%;
@@ -32,13 +34,14 @@
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
+/* Mides de les imatges del carrusel */
 #carouselGaleria .carousel-item img {
     width: 100%;
     height: 500px;
-    object-fit: cover;
+    object-fit: cover; /* Retalla la imatge perquè ompli l'espai */
 }
 
-/* FLETXES */
+/* FLETXES (Controls del carrusel) */
 
 #carouselGaleria .carousel-control-prev,
 #carouselGaleria .carousel-control-next {
@@ -46,6 +49,7 @@
     opacity: 0.9;
 }
 
+/* Estil de les fletxes (cercles foscos) */
 #carouselGaleria .carousel-control-prev-icon,
 #carouselGaleria .carousel-control-next-icon {
     width: 35px;
@@ -56,7 +60,7 @@
     padding: 22px;
 }
 
-/* INDICADORS */
+/* INDICADORS (Els punts de sota) */
 
 #carouselGaleria .carousel-indicators {
     margin-bottom: 18px;
@@ -74,6 +78,7 @@
     margin: 0;
 }
 
+/* El punt de la imatge activa es posa de color verd */
 #carouselGaleria .carousel-indicators button.active {
     opacity: 1;
     background-color: #0E7142;
@@ -90,6 +95,7 @@
         font-size: 20px;
     }
 
+    /* Imatges més baixes per estalviar espai */
     #carouselGaleria .carousel-item img {
         height: 380px;
     }
@@ -120,10 +126,12 @@
         border-radius: 15px;
     }
 
+    /* Imatges encara més baixes per a mòbil */
     #carouselGaleria .carousel-item img {
         height: 260px;
     }
 
+    /* Fletxes més petites */
     #carouselGaleria .carousel-control-prev-icon,
     #carouselGaleria .carousel-control-next-icon {
         width: 25px;
@@ -131,6 +139,7 @@
         padding: 16px;
     }
 
+    /* Punts indicadors més petits */
     #carouselGaleria .carousel-indicators button {
         width: 8px;
         height: 8px;

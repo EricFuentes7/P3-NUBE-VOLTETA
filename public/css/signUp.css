@@ -1,4 +1,5 @@
-main.signUp{
+/* Contenidor principal que centra el formulari a la pantalla */
+main.signUp {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -7,16 +8,18 @@ main.signUp{
     min-height: 80vh; 
 }
 
+/* La targeta blanca on va el formulari */
 .signup-form {
     background-color: #ffffff;
     padding: 30px;
     border-radius: 10px;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); /* shadow */
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); /* Ombra suau */
     width: 100%;
-    max-width: 600px; /* Max width */
+    max-width: 600px; /* Amplada màxima */
     margin-bottom: 30px;
 }
 
+/* Títol i text de benvinguda */
 .title {
     display: flex;
     flex-direction: column;
@@ -26,18 +29,19 @@ main.signUp{
     font-size: 30px;
     text-align: center;
     margin: 0;
-        font-weight: bold;
-
+    font-weight: bold;
 }
+
 main.signUp h1, main.signUp h5 {
     margin-bottom: 20px;
 }
 
-.textSignUpJoin{
+.textSignUpJoin {
     font-size: 17px;
     margin-bottom: 45px;
 }
 
+/* Estil de cada camp del formulari */
 .form-group {
     margin-bottom: 15px;
     display: flex;
@@ -57,6 +61,7 @@ main.signUp h1, main.signUp h5 {
     font-size: 16px;
 }
 
+/* Botó de registrar-se */
 .btn-submit {
     width: 100%;
     padding: 12px;
@@ -71,10 +76,11 @@ main.signUp h1, main.signUp h5 {
     margin-bottom: 20px;
 }
 
-.btn-submit:hover{
+.btn-submit:hover {
     background-color: #21867a;
 }
 
+/* Separació del botó de pujar fitxers (per a la foto de perfil) */
 input[type="file"]::file-selector-button {
     margin-right: 20px;
 }

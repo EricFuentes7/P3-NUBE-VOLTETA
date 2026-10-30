@@ -1,14 +1,16 @@
-
+/* Color de fons general de la pàgina */
 body {
     background-color: #f6f9f6;
 }
 
+/* Contenidor principal de la pàgina */
 .privacitat {
     max-width: 1100px;
     width: 90%;
     margin: 45px auto 70px;
 }
 
+/* Títol principal (adaptable a la mida de la pantalla) */
 .privacitat h1 {
     color: #0d7045;
     font-size: clamp(32px, 4vw, 48px);
@@ -16,6 +18,7 @@ body {
     margin-bottom: 15px;
 }
 
+/* Text d'introducció */
 .privacitat .intro {
     color: #66756c;
     font-size: 19px;
@@ -23,6 +26,7 @@ body {
     margin-bottom: 40px;
 }
 
+/* Estil de cada bloc de text (les targetes blanques) */
 .privacitat section {
     background: white;
     padding: 30px;
@@ -30,14 +34,16 @@ body {
     margin-bottom: 20px;
     border: 1px solid #e0eae2;
     box-shadow: 0 5px 20px rgba(0, 60, 30, 0.04);
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s; /* Fa que l'animació sigui suau */
 }
 
+/* Efecte al passar el ratolí (la targeta puja i l'ombra és més gran) */
 .privacitat section:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 25px rgba(0, 60, 30, 0.09);
 }
 
+/* Títols de cada secció */
 .privacitat h2 {
     color: #0d7045;
     font-size: 23px;
@@ -45,6 +51,7 @@ body {
     margin-bottom: 15px;
 }
 
+/* Estil del text i de les llistes */
 .privacitat p,
 .privacitat li {
     color: #59645d;
@@ -52,6 +59,7 @@ body {
     line-height: 1.8;
 }
 
+/* Adaptació per a mòbils */
 @media (max-width: 768px) {
     .privacitat {
         width: 92%;

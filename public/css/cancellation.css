@@ -1,3 +1,4 @@
+/* Contenidor principal que centra la targeta a la pantalla */
 .big-box {
     display: flex;
     justify-content: center;
@@ -6,6 +7,7 @@
     background-color: #f8f9fa;
 }
 
+/* La targeta blanca on va tota la informació */
 .cancel-card {
     background-color: #ffffff;
     width: 100%;
@@ -16,6 +18,7 @@
     text-align: center;
 }
 
+/* Capçalera (icona d'alerta + títol) */
 .cancel-header {
     display: flex;
     align-items: center;
@@ -24,8 +27,8 @@
     margin-bottom: 20px;
 }
 
-.cancel-header span{
-    font-size:35px;
+.cancel-header span {
+    font-size: 35px;
 }
 
 .cancel-header h1 {
@@ -46,6 +49,7 @@
     margin-bottom: 30px;
 }
 
+/* Caixa on es mostren les dades de la bici i la reserva */
 .bike-info {
     background-color: #f7f9f8;
     padding: 20px;
@@ -83,6 +87,7 @@
     margin-top: 10px;
 }
 
+/* Avís de validació de l'admin (el text en cursiva) */
 .cancel-warning {
     background-color: #c1d5c9;
     color: #445c4d;
@@ -93,12 +98,14 @@
     margin-bottom: 30px;
 }
 
+/* Contenidor dels botons */
 .cancel-buttons {
     display: flex;
     justify-content: center;
     gap: 20px;
 }
 
+/* Botó de "Tornar" */
 .btn-cancel {
     background-color: #006747;
     color: white;
@@ -116,6 +123,7 @@
     color: white;
 }
 
+/* Botó de "Sol·licitar cancel·lació" */
 .btn-confirm {
     background-color: #006747;
     color: white;

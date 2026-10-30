@@ -1,9 +1,11 @@
+/* Contenidor principal de la pàgina */
 .paginaCarboni {
     background-color: #f5f8f5;
     padding: 50px 20px;
     font-family: Arial, sans-serif;
 }
 
+/* Introducció (títol i text de dalt) */
 .introCarboni {
     text-align: center;
     max-width: 800px;
@@ -22,6 +24,7 @@
     line-height: 1.7;
 }
 
+/* Caixa de la calculadora de carboni */
 .calculadoraCarboni {
     max-width: 650px;
     margin: 0 auto 60px;
@@ -43,6 +46,7 @@
     line-height: 1.6;
 }
 
+/* Formulari de la calculadora (input i botó) */
 .calculadoraCarboni form {
     display: flex;
     flex-direction: column;
@@ -78,6 +82,7 @@
     background-color: #09512f;
 }
 
+/* Resultat que es mostra després de calcular */
 .resultatCarboni {
     background-color: #e7f3ea;
     border-radius: 15px;
@@ -96,6 +101,7 @@
     margin: 15px 0;
 }
 
+/* Secció dels beneficis (les 3 targetes) */
 .beneficisCarboni {
     max-width: 1100px;
     margin: 0 auto;
@@ -130,6 +136,7 @@
     line-height: 1.6;
 }
 
+/* Text petit de sota la pàgina */
 .notaCarboni {
     text-align: center;
     max-width: 800px;
@@ -138,14 +145,14 @@
     font-size: 13px;
 }
 
-/* TABLET */
+/* TABLET (2 columnes en lloc de 3) */
 @media (max-width: 1024px) {
     .targetesCarboni {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* MÒBIL */
+/* MÒBIL (1 columna i lletres més petites) */
 @media (max-width: 768px) {
     .paginaCarboni {
         padding: 30px 15px;

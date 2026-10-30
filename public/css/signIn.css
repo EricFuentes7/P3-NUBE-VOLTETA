@@ -1,3 +1,4 @@
+/* Contenidor principal que centra la targeta a la pantalla */
 .login-main {
     min-height: 65vh;
     display: flex;
@@ -12,10 +13,12 @@
     max-width: 570px;
 }
 
+/* Color del checkbox de "Recorda'm" */
 #recordar {
-    accent-color:green;
+    accent-color: green;
 }
 
+/* La targeta blanca on va el formulari */
 .login-card {
     background-color: white;
     border-radius: 25px;
@@ -65,12 +68,13 @@
     outline: none;
 }
 
+/* Efecte quan l'usuari fa clic a un camp (es marca en verd) */
 .form-group input:focus {
-    border-color:#0E7142;
+    border-color: #0E7142;
     box-shadow: 0 0 0 3px rgba(134, 161, 139, 0.2);
 }
 
-/* RECORDAR-ME */
+/* RECORDAR-ME (El checkbox) */
 
 .remember-me {
     display: flex;
@@ -92,8 +96,7 @@
     cursor: pointer;
 }
 
-
-/* BOTÓ */
+/* BOTÓ D'ENTRAR */
 
 .login-btn {
     width: 100%;
@@ -104,16 +107,16 @@
     font-size: 19px;
     font-weight: bold;
     cursor: pointer;
-    color:white;
+    color: white;
     transition: background-color 0.2s ease;
 }
 
 .login-btn:hover {
-    color:white;
+    color: white;
     background-color: #21867a;
 }
 
-/* REGISTRE */
+/* TEXT PER ANAR AL REGISTRE */
 
 .register-text {
     text-align: center;
@@ -132,7 +135,7 @@
     text-decoration: underline;
 }
 
-/* RESPONSIVE MÒBIL */
+/* RESPONSIVE MÒBIL (Ajustem mides i espais) */
 
 @media (max-width: 768px) {
 

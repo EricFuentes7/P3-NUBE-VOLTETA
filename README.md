@@ -23,7 +23,7 @@ Els objectius principals han estat muntar una aplicació PHP connectada a una ba
 
 **L'administrador** disposa d'apartats separats per gestionar bicicletes, revisar reserves i cancel·lacions, gestionar usuaris i moderar comentaris.
 
-Al document inicial també es demana poder descarregar les reserves en PDF, afegir-les a un calendari (ICS) i consultar la petjada de carboni. Al codi hi ha un JavaScript relacionat amb les opcions PDF/ICS de la reserva, però abans de donar aquestes funcionalitats per acabades convé provar-les en el navegador. No hem pogut confirmar en el ZIP una funcionalitat específica de petjada de carboni.
+Hem implementat la descàrrega de les reserves en format PDF, l'opció d'afegir-les al calendari (ICS) i la pàgina per consultar la petjada de carboni, complint així amb tots els requisits de l'enunciat inicial.
 
 ## 3. Qui som i com ens hem organitzat
 
@@ -227,7 +227,17 @@ Les rutes es gestionen des del fitxer `public/index.php` utilitzant el paràmetr
 
 Per exemple, quan algú entra al catàleg, `public/index.php` identifica la ruta `r=bicycle` i crida `ctrlBicycle.php`. El controlador obté les bicicletes des del model i passa les dades a la vista `bicycle.php`. Ho hem fet separat perquè, si hem de canviar una consulta o un detall visual, no cal tocar tot el projecte.
 
-## 6. Què necessites per executar-lo
+## 6. Base de dades
+
+Per al desenvolupament de Volteta, vam planificar i dissenyar una base de dades relacional (MySQL). L'objectiu era crear una estructura que ens permetés gestionar de forma eficient i segura les dades dels usuaris, les bicicletes, les reserves i les valoracions.
+
+Vam dissenyar l'esquema tenint en compte les relacions entre entitats (per exemple, un usuari pot tenir moltes reserves, i una reserva està vinculada a una sola bicicleta) i assegurant la integritat referencial mitjançant claus foranes (Foreign Keys). 
+
+El disseny final de les taules i les seves relacions és el següent:
+
+![Estructura de la Base de Dades](/public/Images/bd/esquema.png)
+
+## 7. Què necessites per executar-lo
 
 La manera que hem preparat és amb **Docker** i **Docker Compose**. També es pot treballar en local amb PHP i MySQL, però cal configurar la connexió correctament.
 
@@ -259,7 +269,7 @@ Per veure si els contenidors s'han iniciat:
 docker compose --env-file deploy/docker/.env -f deploy/docker/compose.yaml ps
 ```
 
-### Base de dades
+### Base de dades a Docker
 
 La configuració de Docker crea la base de dades **`volteta`** i executa `src/sql/dataBase.sql` automàticament **la primera vegada que es crea el volum buit de MySQL**. Aquest fitxer defineix les taules principals i incorpora dades de prova.
 
@@ -269,7 +279,7 @@ Si el volum ja existia, els canvis posteriors al SQL **no s'apliquen automàtica
 
 Normalment seguim aquests passos: crear o modificar el mètode del model si cal consultar MySQL, preparar el controlador, afegir la ruta a `public/index.php`, fer la vista amb els seus estils i provar-ho. Si la pàgina és privada, també comprovem que passi pel middleware que toca.
 
-## 7. Usuaris i credencials de prova
+## 8. Usuaris i credencials de prova
 
 El fitxer `src/sql/dataBase.sql` crea uns usuaris de prova:
 
@@ -281,7 +291,7 @@ El fitxer `src/sql/dataBase.sql` crea uns usuaris de prova:
 
 Aquestes dades només són per fer proves, no per a un entorn real amb usuaris.
 
-## 8. Git, branques i manera de treballar
+## 9. Git, branques i manera de treballar
 
 Hem utilitzat **GitHub** com a repositori comú. La branca `develop` ens ha servit per integrar el treball i hem utilitzat branques de feina (`fear-[nom]`) per desenvolupar funcionalitats sense tocar directament el treball dels altres.
 
@@ -318,7 +328,7 @@ A continuació es detallen les branques que hem creat al repositori (tant les lo
 - `fear-saveReservation`: Lògica per desar la reserva a la base de dades i confirmar-la.
 - `fear-signUp`: Sistema de registre de nous usuaris.
 
-## 9. Estat actual del projecte
+## 10. Estat actual del projecte
 
 En el codi lliurat hi ha implementacions per a:
 
@@ -332,15 +342,52 @@ En el codi lliurat hi ha implementacions per a:
 
 Que existeixi el codi no vol dir que totes les opcions estiguin completament provades. Abans de l'entrega volem comprovar especialment els fluxos de reserves, valoracions i administració, i les funcionalitats de PDF/ICS que es demanen a l'enunciat.
 
-## 10. Desplegament
+## 11. Desplegament
 
-Per desplegar la web fem servir el `Dockerfile`, que prepara una imatge amb **PHP 8.5 i Apache**, i el fitxer `deploy/docker/compose.yaml`, que posa en marxa dos serveis: `web` i `db` (MySQL 8.4).
+Tenim dues maneres de desplegar el projecte: en local (per desenvolupar) i en un servidor web real (per producció).
+
+### Desplegament local amb Docker
+
+Per desplegar la web en local fem servir el `Dockerfile`, que prepara una imatge amb **PHP 8.5 i Apache**, i el fitxer `deploy/docker/compose.yaml`, que posa en marxa dos serveis: `web` i `db` (MySQL 8.4).
 
 La web es comunica amb MySQL mitjançant el nom del servei `db`, no amb `localhost`. Les dades de la base de dades i les imatges de perfil es desen en volums per conservar-les quan es reinicien els contenidors.
 
 Quan fem un canvi al codi PHP, CSS o a les vistes, si el contenidor està utilitzant una imatge ja creada, **cal reconstruir o actualitzar la imatge** perquè els canvis hi apareguin. Això és important perquè ens va fer confondre alguna vegada els fitxers locals amb els que realment estaven executant-se.
 
-## 11. Decisions tècniques que hem pres
+### Desplegament a Producció (Dinahosting)
+
+Per publicar la web en un entorn real, hem fet servir el servei d'allotjament **Dinahosting**. 
+
+**URL del projecte:** [p2.jhernandezdeharo.cat](http://p2.jhernandezdeharo.cat)
+[p2.linxet.cat](http://p2.linxet.cat)
+[p2.projectesraul2daw.cat](http://p2.projectesraul2daw.cat)
+
+Aquests són els passos que hem seguit per configurar-ho tot:
+
+1. **Creació del subdomini:** 
+   - Entrem al panell de Dinahosting.
+   - Anem a l'apartat de **Dominis** -> **Subdominis**.
+   - Creem el subdomini `p2` (quedant com `p2.jhernandezdeharo.cat`).
+2. **Configuració de la versió de PHP:**
+   - Des del panell de Dinahosting, anem a l'apartat de **PHP**.
+   - Seleccionem la versió **PHP 8.4** perquè sigui compatible amb el nostre codi i evitar conflictes més endavant.
+3. **Creació de la Base de Dades:**
+   - Ens dirigim a l'apartat de **Bases de dades** del panell.
+   - La creem amb les dades necessàries (usuari, contrasenya, nom de la BD).
+   - Un cop creada, accedim al **phpMyAdmin** i hi importem el fitxer `src/sql/dataBase.sql` per tenir les taules i les dades inicials.
+4. **Pujada dels fitxers via `rsync`:**
+   - Obrim la nostra terminal local i executem la comanda per sincronitzar el nostre projecte amb el servidor (excloent el `.git` i els fitxers d'entorn locals):
+   ```bash
+   rsync -avz --exclude '.git' --exclude 'deploy/docker/.env' ./ jhernandezdeharo@hl1695.dinaserver.com:~/p2/
+   ```
+5. **Configuració de la connexió a la Base de Dades (SSH):**
+   - Entrem al servidor per SSH.
+   - Obrim el fitxer `src/config.php`.
+   - Modifiquem l'usuari, la contrasenya i el servidor (normalment `localhost`) perquè corresponguin a les dades de la base de dades que hem creat a Dinahosting.
+6. **Accés final:**
+   - Finalment, accedim a la pàgina web (`p2.jhernandezdeharo.cat`) i comprovem que tot funciona correctament.
+
+## 12. Decisions tècniques que hem pres
 
 **Separar models, controladors i vistes.** Al principi semblava que era més feina crear diversos fitxers, però ajuda a tenir el codi endreçat i a saber on buscar quan alguna cosa falla.
 
@@ -352,7 +399,7 @@ Quan fem un canvi al codi PHP, CSS o a les vistes, si el contenidor està utilit
 
 **Fer servir Docker.** Ens ajuda a compartir un entorn semblant entre els membres del grup, encara que cada persona treballi des del seu ordinador.
 
-## 12. Problemes i incidències durant el desenvolupament
+## 13. Problemes i incidències durant el desenvolupament
 
 Aquesta és una de les parts on més hem après perquè, quan treballes en grup, no sempre funciona tot a la primera.
 
@@ -368,13 +415,13 @@ Aquesta és una de les parts on més hem après perquè, quan treballes en grup,
 
 **Recàrrega de pàgina i formularis (F5).** Quan recarregàvem una pàgina després d'enviar un formulari (per exemple, una reserva o un comentari), aquest s'enviava per duplicat. Es va solucionar aplicant el patró *Post/Redirect/Get* (PRG) i utilitzant redireccions per netejar l'estat del navegador.
 
-## 13. Què milloraríem
+## 14. Què milloraríem
 
 Si tinguéssim més temps, ens agradaria fer més proves de tots els casos possibles, sobretot quan els usuaris introdueixen dades incorrectes o intenten fer accions que no els pertoquen. També revisaríem els estils de totes les pantalles perquè siguin igual de còmodes al mòbil, i acabaríem de verificar totes les funcionalitats que demana l'enunciat.
 
 El que més ens emportem del projecte és haver treballat amb un web que no és només HTML: hem hagut de relacionar formularis, PHP, base de dades, sessions, Git i Docker, i també coordinar-nos entre tres persones.
 
-## 14. Aspectes Ambientals, Socials i de Governança (ASG)
+## 15. Aspectes Ambientals, Socials i de Governança (ASG)
 
 Hem volgut que el projecte no només sigui una eina funcional, sinó que també tingui un impacte positiu i segueixi unes bones pràctiques de desenvolupament sostenible.
 

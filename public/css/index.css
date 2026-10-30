@@ -1,25 +1,39 @@
+/* Reset per controlar les mides */
 * {
     box-sizing: border-box;
 }
 
+/* --- SECCIÓ DE LA PORTADA (SLIDER) --- */
+
+/* Contenidor del carrusel d'imatges de la portada */
 .portada {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.portada .carousel-inner {
     width: 100%;
 }
 
-.portada img {
+/* Mides de les imatges del carrusel */
+.portada .carousel-item img {
     width: 100%;
     height: 500px;
     object-fit: cover;
-    display: block;
+    object-position: center 70%; /* Ajusta quina part de la imatge es veu centrada */
 }
+
+/* --- SECCIÓ DE CARACTERÍSTIQUES (Les 4 targetes blanques) --- */
 
 .caracteristiques {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, 1fr); /* 4 columnes iguals */
     gap: 20px;
 
     width: 90%;
-    margin: -45px auto 25px;
+    margin: -45px auto 25px; /* El marge negatiu fa que la caixa pugi per sobre de la imatge */
     padding: 30px 20px;
 
     background-color: white;
@@ -27,9 +41,10 @@
     box-shadow: 0 5px 12px #0003;
 
     position: relative;
-    z-index: 10;
+    z-index: 10; /* Ens assegurem que quedi per sobre la imatge */
 }
 
+/* Estil de cada targeta individual */
 .caracteristica {
     text-align: center;
 }
@@ -45,42 +60,32 @@
     font-size: 20px;
     font-weight: bold;
 }
-.portada {
-    width: 100%;
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-}
 
-.portada .carousel-inner {
-    width: 100%;
-}
+/* --- RESPONSIVE (TABLET I MÒBIL) --- */
 
-.portada .carousel-item img {
-    width: 100%;
-    height: 500px;
-    object-fit: cover;
-    object-position: center 70%;
-}
 @media (max-width: 768px) {
 
-    .portada img {
+    /* Imatge del carrusel més baixa */
+    .portada img, 
+    .portada .carousel-item img {
         height: 280px;
         object-fit: cover;
         object-position: 35% center;
     }
 
+    /* Passem de 4 columnes a 2 columnes */
     .caracteristiques {
         grid-template-columns: repeat(2, 1fr);
         gap: 25px 10px;
 
         width: 92%;
-        margin: -25px auto 25px;
+        margin: -25px auto 25px; /* El marge negatiu és més petit */
         padding: 25px 12px;
 
         border-radius: 18px;
     }
 
+    /* Icones i textos més petits */
     .caracteristica img {
         width: 55px;
         height: 55px;
@@ -89,11 +94,5 @@
     .caracteristica p {
         font-size: 14px;
         line-height: 1.4;
-    }
-}
-@media (max-width: 768px) {
-    .portada .carousel-item img {
-        height: 280px;
-        object-position: center center;
     }
 }

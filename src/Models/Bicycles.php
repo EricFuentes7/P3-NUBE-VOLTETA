@@ -4,20 +4,31 @@ namespace Models;
 
 /**
  * Model de les bicicletes (taula `bicicleta`).
+ * Aquesta classe s'encarrega de totes les operacions a la base de dades
+ * relacionades amb les bicicletes (llegir, crear, modificar, esborrar).
  */
 class Bicycles
 {
     public \PDO $sql;
 
+    /**
+     * El constructor rep la connexió a la base de dades (a través del model Db)
+     * i la guarda per fer-la servir a la resta de mètodes.
+     */
     public function __construct(Db $db)
     {
         $this->sql = $db->getDb();
     }
 
+    /**
+     * Retorna un array amb TOTES les bicicletes de la base de dades.
+     */
     public function getAll(): array
     {
         $query = 'select * from bicicleta';
         $result = [];
+        
+        // Recorrem els resultats i els guardem en un array
         foreach ($this->sql->query($query, \PDO::FETCH_ASSOC) as $bicycle) 
         {
             $result[] = $bicycle;
@@ -25,29 +36,44 @@ class Bicycles
         return $result;
     }
 
+    /**
+     * Busca una bicicleta concreta pel seu ID.
+     */
     public function getById($id)
     {
         $sql = "SELECT * FROM bicicleta WHERE id = ?";
 
-        $stmt = $this->sql->prepare($sql); // Preparem la consulta sql abans de executar-l
-        $stmt->execute([$id]); // Executa la consulta utilitzant l'id que hem rebut
+        // Preparem la consulta per evitar atacs d'injecció SQL
+        $stmt = $this->sql->prepare($sql); 
+        
+        // Executem la consulta passant-li l'ID que hem rebut
+        $stmt->execute([$id]); 
 
-        return $stmt->fetch(\PDO::FETCH_ASSOC); //Recuperem una sola fila de la base de dades (només volem d'una bicicleta)
+        // Retornem una sola fila (només volem d'una bicicleta)
+        return $stmt->fetch(\PDO::FETCH_ASSOC); 
     }
 
-    // Crea una bicicleta nova i retorna el seu id
+    /**
+     * Crea una bicicleta nova i retorna el seu ID (útil per si el necessitem després).
+     */
     public function insert(array $d): int
     {
+        // Preparem la consulta amb paràmetres (:nom, :marca...) per seguretat
         $stmt = $this->sql->prepare(
             "INSERT INTO bicicleta (nom, marca, tipo, descripcio, talla, color, preu_hora, imatge, disponibilitat)
              VALUES (:nom, :marca, :tipo, :descripcio, :talla, :color, :preu_hora, :imatge, :disponibilitat)"
         );
+        
+        // Executem la consulta amb les dades rebudes (utilitzant la funció privada params())
         $stmt->execute($this->params($d));
 
+        // Retornem l'ID de la bicicleta que s'acaba de crear
         return (int) $this->sql->lastInsertId();
     }
 
-    // Modifica totes les dades d'una bicicleta
+    /**
+     * Modifica totes les dades d'una bicicleta existent.
+     */
     public function update($id, array $d): bool
     {
         $stmt = $this->sql->prepare(
@@ -57,10 +83,14 @@ class Bicycles
              WHERE id = :id"
         );
 
+        // Ajuntem les dades a actualitzar amb l'ID de la bicicleta
         return $stmt->execute($this->params($d) + [':id' => $id]);
     }
 
-    // Canvia només l'estat
+    /**
+     * Canvia només l'estat (disponible, llogada, avariada) d'una bicicleta.
+     * És una manera ràpida de canviar la disponibilitat sense haver d'actualitzar tota la fila.
+     */
     public function setStatus($id, $status): bool
     {
         $stmt = $this->sql->prepare("UPDATE bicicleta SET disponibilitat = :estat WHERE id = :id");
@@ -68,6 +98,9 @@ class Bicycles
         return $stmt->execute([':estat' => $status, ':id' => $id]);
     }
 
+    /**
+     * Esborra una bicicleta de la base de dades.
+     */
     public function delete($id): bool
     {
         $stmt = $this->sql->prepare("DELETE FROM bicicleta WHERE id = :id");
@@ -75,26 +108,36 @@ class Bicycles
         return $stmt->execute([':id' => $id]);
     }
 
-    // Si té reserves o reparacions, la base de dades no deixa eliminar-la
+    /**
+     * Comprova si una bicicleta té reserves o reparacions associades.
+     * Això és molt important: si té relacions, la base de dades no ens deixarà 
+     * esborrar-la per no trencar la integritat de les dades.
+     */
     public function hasRelations($id): bool
     {
+        // Comptem si hi ha reserves o reparacions que facin referència a aquesta bici
         $stmt = $this->sql->prepare(
             "SELECT (SELECT COUNT(*) FROM reserva WHERE id_bici = :id1)
                   + (SELECT COUNT(*) FROM reparacio WHERE id_bici = :id2)"
         );
         $stmt->execute([':id1' => $id, ':id2' => $id]);
 
+        // Si el resultat és més gran que 0, vol dir que sí que té relacions
         return $stmt->fetchColumn() > 0;
     }
 
-    // Llista els fitxers d'imatge que hi ha a public/Images/bicycle
-    
+    /**
+     * Llista tots els fitxers d'imatge que hi ha a la carpeta public/Images/bicycle.
+     * Ens serveix per mostrar un desplegable d'imatges disponibles a l'administrador.
+     */
     public function getImages(): array
     {
         $folder = __DIR__ . "/../../public/Images/bicycle/";
         $images = [];
 
+        // Llegeix els fitxers de la carpeta
         foreach (scandir($folder) as $file) {
+            // Comprova que siguin imatges (png, jpg, jpeg o webp) i els afegeix a la llista
             if (preg_match('/\.(png|jpe?g|webp)$/i', $file)) {
                 $images[] = $file;
             }
@@ -103,7 +146,10 @@ class Bicycles
         return $images;
     }
 
-
+    /**
+     * Funció auxiliar privada per mapejar l'array de dades ($d) 
+     * als paràmetres que espera la consulta SQL.
+     */
     private function params(array $d): array
     {
         return [
@@ -119,4 +165,3 @@ class Bicycles
         ];
     }
 }
-
