@@ -1,11 +1,4 @@
-DROP DATABASE IF EXISTS volteta;
-
-CREATE DATABASE volteta
-CHARACTER SET utf8mb4;
-
-USE volteta;
-
-SET NAMES utf8mb4;
+USE jhernandez_p2;
 
 -- 1. USUARI
 CREATE TABLE IF NOT EXISTS usuari (
