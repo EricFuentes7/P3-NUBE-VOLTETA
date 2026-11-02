@@ -2,26 +2,34 @@
 
 function ctrlSaveReservation(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
 {
+    // Agafem l'id de l'usuari connectat per associar-li la reserva
     $userId = (int) $request->get("SESSION", "user_id");
 
+    // Agafem el model que s'encarrega de gestionar les reserves
     $reservationsModel = $container->Reservations();
 
+    // Si arriba el formulari, vol dir que volem crear una reserva
     if ($request->has(INPUT_POST, "id_bici")) 
     {
 
+        // Recollim les dades que ha introduït l'usuari
         $bikeId = (int) $request->get(INPUT_POST, "id_bici", FILTER_VALIDATE_INT);
         $rateId = (int) $request->get(INPUT_POST, "id_tarifa", FILTER_VALIDATE_INT);
         $date = $request->getRaw(INPUT_POST, "data") ?? "";
         $time = $request->getRaw(INPUT_POST, "hora") ?? "";
 
+        // Recuperem la bicicleta i la tarifa seleccionades
         $bike = $container->Bicycles()->getById($bikeId);
         $rate = $container->Rates()->getById($rateId);
 
+        // Ajuntem la data i l'hora per crear la data d'inici de la reserva
         $start = DateTime::createFromFormat("Y-m-d H:i", $date . " " . $time);
 
+        // Inicialitzem el missatge d'error i l'id de la reserva
         $error = "";
         $reservationId = 0;
 
+        // Comprovem que la bicicleta existeixi i estigui disponible
         if (!$bike || $bike["disponibilitat"] !== "disponible") 
         {
             $error = "La bicicleta no està disponible.";
@@ -61,6 +69,7 @@ function ctrlSaveReservation(\Emeset\Request $request, \Emeset\Response $respons
             }
         }
 
+        // Si hi ha algun error, el guardem per mostrar-lo al formulari
         if ($error !== "") 
         {
             $response->setSession("error", $error);

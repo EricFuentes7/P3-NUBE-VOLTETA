@@ -1,6 +1,7 @@
 <?php
 function ctrlRating(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container) : \Emeset\Response
 {
+    // Recuperem l'id de la reserva que volem valorar
     $reservaId = $request->get(INPUT_GET, "id");
 
     if(!$reservaId){
