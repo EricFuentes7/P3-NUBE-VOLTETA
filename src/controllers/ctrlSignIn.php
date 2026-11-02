@@ -4,6 +4,7 @@ function ctrlSignIn(\Emeset\Request $request, \Emeset\Response $response, \Emese
 {
     global $config;
 
+    // Comprovem si s'ha enviat el formulari d'inici de sessió
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $userInput = $_POST['usuari'] ?? '';

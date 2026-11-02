@@ -3,6 +3,7 @@
 function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
 {
 
+    // Icones dels avantatges que surten sota el banner
     $images = [
         ["icon" => "clock.png", "text" => "Bicicletes disponibles", "alt" => "Rellotge de bicicletes disponibles"],
         ["icon" => "reservation.png", "text" => "Reserva fàcil i ràpida", "alt" => "Icona de reserva"],
@@ -12,6 +13,7 @@ function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset
 
     $response->set("images", $images);
 
+    // Imatges del slider de la pàgina principal
     $slider = [
         [
             "imatge" => "bicicleta.png",
@@ -33,6 +35,7 @@ function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset
 
     $response->set("slider", $slider);
 
+    // Carreguem la pàgina principal
     $response->setTemplate("index.php");
 
     return $response;

@@ -5,12 +5,13 @@ function ctrlAdminBicyclesAction(\Emeset\Request $request, \Emeset\Response $res
     $model = $container->Bicycles();
 
     $accio = $request->getRaw(INPUT_POST, "accio");
-    $id = (int) $request->get(INPUT_POST, "id", FILTER_VALIDATE_INT);
+    $id = (int) $request->get(INPUT_POST, "id", FILTER_VALIDATE_INT); // Guardem l'id perquè sapiguem quina bicicleta volem modificar o eliminar
     $estatsValids = ["disponible", "llogada", "avariada"];
     $missatge = "";
 
     if ($accio === "crear" || $accio === "editar") {
 
+        // Recollim les dades del formulari i traiem els espais
         $dades = [
             "nom"            => trim($request->getRaw(INPUT_POST, "nom") ?? ""),
             "marca"          => trim($request->getRaw(INPUT_POST, "marca") ?? ""),
@@ -23,6 +24,7 @@ function ctrlAdminBicyclesAction(\Emeset\Request $request, \Emeset\Response $res
             "disponibilitat" => $request->getRaw(INPUT_POST, "disponibilitat") ?? "",
         ];
 
+        // Comprovem que les dades siguin correctes abans de guardar-les
         if ($dades["nom"] === "" || $dades["marca"] === "" || $dades["tipo"] === "") {
             $missatge = "El nom, la marca i el tipus són obligatoris.";
         } elseif ($dades["preu_hora"] === false || $dades["preu_hora"] === null || $dades["preu_hora"] < 0) {
@@ -43,6 +45,7 @@ function ctrlAdminBicyclesAction(\Emeset\Request $request, \Emeset\Response $res
 
         $estat = $request->getRaw(INPUT_POST, "estat") ?? "";
 
+        // Només canviem l'estat si és un dels que tenim permesos
         if (in_array($estat, $estatsValids)) {
             $model->setStatus($id, $estat);
             $missatge = "Estat de la bicicleta actualitzat.";
@@ -50,6 +53,7 @@ function ctrlAdminBicyclesAction(\Emeset\Request $request, \Emeset\Response $res
 
     } elseif ($accio === "eliminar") {
 
+        // Abans d'eliminar-la comprovem que no tingui reserves ni reparacions
         if ($model->hasRelations($id)) {
             $missatge = "No es pot eliminar: té reserves o reparacions. Marca-la com a avariada.";
         } else {
@@ -58,6 +62,7 @@ function ctrlAdminBicyclesAction(\Emeset\Request $request, \Emeset\Response $res
         }
     }
 
+    // Guardem el missatge a la sessió per poder mostrar-lo després de redirigir
     $response->setSession("missatge", $missatge);
     $response->redirect("Location: /?r=adminBicycles");
 

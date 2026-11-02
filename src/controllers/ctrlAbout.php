@@ -3,6 +3,7 @@
 function ctrlAbout(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
 {
 
+    // Valors que mostrem a la pàgina de Sobre el servei
     $values = [
         [
             "icon"  => "leaf.svg",
@@ -24,6 +25,7 @@ function ctrlAbout(\Emeset\Request $request, \Emeset\Response $response, \Emeset
         ]
     ];
 
+    // Enviem els valors a la vista i carreguem la plantilla
     $response->set("values", $values);
     $response->setTemplate("about.php");
 

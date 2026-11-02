@@ -2,8 +2,10 @@
 
 function ctrlAdminReservationsAction(\Emeset\Request $request, \Emeset\Response $response, \Emeset\Container $container): \Emeset\Response
 {
+    // Agafem el model de les reserves
     $model = $container->Reservations();
 
+    // Recollim l'acció i l'id de la reserva que volem resoldre
     $accio = $request->getRaw(INPUT_POST, "accio");
     $id = (int) $request->get(INPUT_POST, "id", FILTER_VALIDATE_INT);
     $missatge = "";
@@ -17,6 +19,7 @@ function ctrlAdminReservationsAction(\Emeset\Request $request, \Emeset\Response 
         $missatge = "Cancel·lació rebutjada. La reserva continua confirmada.";
     }
 
+    // Guardem el missatge i tornem al llistat de reserves
     $response->setSession("missatge", $missatge);
     $response->redirect("Location: /?r=adminReservations");
 
