@@ -180,4 +180,17 @@ class Bicycles
         return $stm->fetchAll(\PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Retorna les bicicletes disponibles
+     */
+    public function getAvailable(): array
+    {
+        $query = "SELECT * FROM bicicleta WHERE disponibilitat = :estat";
+
+        $stm = $this->sql->prepare($query);
+        $stm->execute([':estat' => 'disponible']);
+
+        return $stm->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
 }
