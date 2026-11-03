@@ -132,8 +132,12 @@ class Bicycles
      */
     public function getImages(): array
     {
-        $folder = __DIR__ . "/../../public/Images/bicycle/";
+        $folder = $_SERVER['DOCUMENT_ROOT'] . "/Images/bicycle/";
         $images = [];
+
+        if (!is_dir($folder)) {
+            return $images;
+        }
 
         // Llegeix els fitxers de la carpeta
         foreach (scandir($folder) as $file) {
