@@ -27,10 +27,9 @@ class Bicycles
     {
         $query = 'select * from bicicleta';
         $result = [];
-        
+
         // Recorrem els resultats i els guardem en un array
-        foreach ($this->sql->query($query, \PDO::FETCH_ASSOC) as $bicycle) 
-        {
+        foreach ($this->sql->query($query, \PDO::FETCH_ASSOC) as $bicycle) {
             $result[] = $bicycle;
         }
         return $result;
@@ -44,13 +43,13 @@ class Bicycles
         $sql = "SELECT * FROM bicicleta WHERE id = ?";
 
         // Preparem la consulta per evitar atacs d'injecció SQL
-        $stmt = $this->sql->prepare($sql); 
-        
+        $stmt = $this->sql->prepare($sql);
+
         // Executem la consulta passant-li l'ID que hem rebut
-        $stmt->execute([$id]); 
+        $stmt->execute([$id]);
 
         // Retornem una sola fila (només volem d'una bicicleta)
-        return $stmt->fetch(\PDO::FETCH_ASSOC); 
+        return $stmt->fetch(\PDO::FETCH_ASSOC);
     }
 
     /**
@@ -63,7 +62,7 @@ class Bicycles
             "INSERT INTO bicicleta (nom, marca, tipo, descripcio, talla, color, preu_hora, imatge, disponibilitat)
              VALUES (:nom, :marca, :tipo, :descripcio, :talla, :color, :preu_hora, :imatge, :disponibilitat)"
         );
-        
+
         // Executem la consulta amb les dades rebudes (utilitzant la funció privada params())
         $stmt->execute($this->params($d));
 
@@ -149,6 +148,25 @@ class Bicycles
 
         return $images;
     }
+
+    public function repair($id): bool
+    {
+        $query = "UPDATE bicicleta
+              SET disponibilitat = :disponible
+              WHERE id = :id
+              AND disponibilitat = :avariada";
+
+        $stm = $this->sql->prepare($query);
+
+        $stm->execute([
+            ':disponible' => 'disponible',
+            ':id' => $id,
+            ':avariada' => 'avariada'
+        ]);
+
+        return $stm->rowCount() > 0;
+    }
+
 
     /**
      * Funció auxiliar privada per mapejar l'array de dades ($d) 

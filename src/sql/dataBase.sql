@@ -116,6 +116,8 @@ CREATE TABLE IF NOT EXISTS solicitud_cancelacio (
         REFERENCES reserva(id)
 );
 
+
+
 -- Tarifes
 INSERT IGNORE INTO tarifa (id, nom, descripcio, preu, tempsUtilitat) VALUES
 (1, '1 hora', 'Ideal per a un recorregut curt', 5, 1),
