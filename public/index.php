@@ -27,6 +27,8 @@
  include "../src/controllers/ctrlAdminUsers.php";
  include "../src/controllers/ctrlAdminUsersAction.php";
  include "../src/controllers/ctrlCarbonFootprint.php";
+ include "../src/controllers/ctrlApiBroken.php";
+ include "../src/controllers/ctrlApiStock.php";
 
  // Models
  include "../src/Models/Db.php";
@@ -108,6 +110,10 @@ elseif ($r == "adminCommentsAction") {$response = admin($request, $response, $co
 elseif ($r == "adminUsers") {$response = admin($request, $response, $container, 'ctrlAdminUsers');}
 
 elseif ($r == "adminUsersAction") {$response = admin($request, $response, $container, 'ctrlAdminUsersAction');}
+
+elseif ($r == "api-broken") {$response = ctrlApiBroken($request, $response, $container);}
+
+elseif ($r == "api-stock") $response = ctrlApiStock($request, $response, $container);
 
 
 else echo "No existeix la ruta";

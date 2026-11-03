@@ -186,4 +186,31 @@ class Bicycles
             ':disponibilitat' => $d['disponibilitat'],
         ];
     }
+
+    //Retorna les bicicletes avariades.
+    public function getBroken(): array
+    {
+        $query = "SELECT * FROM bicicleta
+                WHERE disponibilitat = :estat";
+
+        $stm = $this->sql->prepare($query);
+        $stm->execute([':estat' => 'avariada']);
+
+        return $stm->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Retorna les bicicletes disponibles
+     */
+    public function getAvailable(): array
+    {
+        $query = "SELECT * FROM bicicleta WHERE disponibilitat = :estat";
+
+        $stm = $this->sql->prepare($query);
+        $stm->execute([':estat' => 'disponible']);
+
+        return $stm->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
 }
+
