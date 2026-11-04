@@ -116,6 +116,16 @@ CREATE TABLE IF NOT EXISTS solicitud_cancelacio (
         REFERENCES reserva(id)
 );
 
+-- 8. PUNTS D'INTERES
+CREATE TABLE punts_interes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    tipus VARCHAR(50) NOT NULL,
+    descripcio TEXT,
+    latitud DECIMAL(9,6),
+    longitud DECIMAL(9,6)
+);
+
 
 
 -- Tarifes
@@ -165,5 +175,59 @@ INSERT IGNORE INTO valoracio (id, id_reserva, puntuacio, comentari, estat_coment
 INSERT IGNORE INTO solicitud_cancelacio (id, id_reserva, motiu, estat, persona_resolta, data_resolucio) VALUES
 (1, 5, 'No podré venir aquell dia.', 'pendent', NULL, NULL),
 (2, 6, 'He canviat de plans.', 'acceptada', 'admin', CURRENT_TIMESTAMP);
+
+-- Punts d'interes
+INSERT INTO punts_interes
+    (nom, tipus, descripcio, latitud, longitud)
+VALUES
+    ('Teatre-Museu Dalí',
+     'Museu',
+     'Museu dedicat a Salvador Dalí situat al centre de Figueres.',
+     42.268100, 2.959800),
+
+    ('Monestir de Sant Pere de Rodes',
+     'Patrimoni històric',
+     'Conjunt monàstic situat a la serra de Rodes.',
+     42.323000, 3.166600),
+
+    ('Ciutadella de Roses',
+     'Patrimoni històric',
+     'Recinte arqueològic i monumental que conserva restes de diferents èpoques.',
+     42.263400, 3.174000),
+
+    ('Parc Natural dels Aiguamolls de l''Empordà',
+     'Espai natural',
+     'Espai natural protegit de gran importància per a les aus i els ecosistemes humits.',
+     42.225500, 3.095700),
+
+    ('Ruïnes d''Empúries',
+     'Jaciment arqueològic',
+     'Jaciment arqueològic amb restes de les antigues ciutats grega i romana.',
+     42.134800, 3.120600),
+
+    ('Castell de Sant Ferran',
+     'Fortificació',
+     'Fortalesa militar de grans dimensions construïda al segle XVIII.',
+     42.274700, 2.944400),
+
+    ('Cap de Creus',
+     'Espai natural',
+     'Zona natural del litoral situada a l''extrem oriental de la península Ibèrica.',
+     42.319200, 3.315800),
+
+    ('Casa Salvador Dalí',
+     'Museu',
+     'Casa on Salvador Dalí va viure i treballar durant bona part de la seva vida.',
+     42.293300, 3.285000),
+
+    ('Castell de Peralada',
+     'Patrimoni històric',
+     'Conjunt monumental situat a Peralada.',
+     42.307800, 3.011200),
+
+    ('Monestir de Sant Quirze de Colera',
+     'Patrimoni històric',
+     'Antiga abadia benedictina situada al paratge natural de l''Albera.',
+     42.417000, 3.058000);
 
 select * from usuari
