@@ -43,6 +43,7 @@
  include "../src/Models/Cancellation.php";
  include "../src/Models/Rating.php";
  include "../src/Models/Users.php";
+ include "../src/Models/PointsOfInterest.php";
 
  //Middleware
  include "../src/middleware/auth.php";

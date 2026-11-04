@@ -229,5 +229,3 @@ VALUES
      'Patrimoni històric',
      'Antiga abadia benedictina situada al paratge natural de l''Albera.',
      42.417000, 3.058000);
-
-select * from usuari

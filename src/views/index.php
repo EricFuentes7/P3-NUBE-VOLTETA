@@ -80,7 +80,12 @@
 
   <!-- Carreguem el JavaScript de Bootstrap perquè funcioni el carrusel -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/js/index.js"></script>
+  <script>
+    const points = <?= json_encode($points, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+</script>
+
+<script src="/js/index.js"></script>
+
 
 </body>
 </html>
