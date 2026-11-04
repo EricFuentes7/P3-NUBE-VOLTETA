@@ -71,5 +71,9 @@ class Container extends \Emeset\Container {
             $this->config["db"]["port"]
         );
     }
+    public function PointsOfInterest(): \Models\PointsOfInterest
+    {
+        return new \Models\PointsOfInterest($this->db);
+    }
     
 }

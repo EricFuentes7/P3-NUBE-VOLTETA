@@ -35,6 +35,14 @@ function ctrlIndex(\Emeset\Request $request, \Emeset\Response $response, \Emeset
 
     $response->set("slider", $slider);
 
+    // Agafem els punts d'interès de la base de dades
+    $pointsModel = $container->PointsOfInterest();
+
+    $points = $pointsModel->getAll();
+
+    // Enviem les dades a la vista
+    $response->set("points", $points);
+    
     // Carreguem la pàgina principal
     $response->setTemplate("index.php");
 
