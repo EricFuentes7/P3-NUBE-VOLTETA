@@ -29,6 +29,7 @@
  include "../src/controllers/ctrlCarbonFootprint.php";
  include "../src/controllers/ctrlApiBroken.php";
  include "../src/controllers/ctrlApiStock.php";
+ include "../src/controllers/ctrlApiRepair.php";
 
  // Models
  include "../src/Models/Db.php";
@@ -114,6 +115,8 @@ elseif ($r == "adminUsersAction") {$response = admin($request, $response, $conta
 elseif ($r == "api-broken") {$response = ctrlApiBroken($request, $response, $container);}
 
 elseif ($r == "api-stock") $response = ctrlApiStock($request, $response, $container);
+
+elseif ($r == "api-repair") $response = ctrlApiRepair($request, $response, $container);
 
 
 else echo "No existeix la ruta";
