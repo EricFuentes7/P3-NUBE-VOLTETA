@@ -33,4 +33,11 @@ points.forEach(function(point) {
     popup.append(title, type, description);
 
     marker.bindPopup(popup);
+
+    var newIcon = L.icon({
+    iconUrl: '/Images/icon/ecoBike.png',
+    iconSize:50
+});
+
+marker.setIcon(newIcon);
 });
