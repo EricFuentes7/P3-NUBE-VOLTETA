@@ -149,24 +149,6 @@ class Bicycles
         return $images;
     }
 
-    public function repair($id): bool
-    {
-        $query = "UPDATE bicicleta
-              SET disponibilitat = :disponible
-              WHERE id = :id
-              AND disponibilitat = :avariada";
-
-        $stm = $this->sql->prepare($query);
-
-        $stm->execute([
-            ':disponible' => 'disponible',
-            ':id' => $id,
-            ':avariada' => 'avariada'
-        ]);
-
-        return $stm->rowCount() > 0;
-    }
-
 
     /**
      * Funció auxiliar privada per mapejar l'array de dades ($d) 
@@ -186,6 +168,8 @@ class Bicycles
             ':disponibilitat' => $d['disponibilitat'],
         ];
     }
+
+    
 
     //Retorna les bicicletes avariades.
     public function getBroken(): array
@@ -211,6 +195,26 @@ class Bicycles
 
         return $stm->fetchAll(\PDO::FETCH_ASSOC);
     }
+
+    public function repair($id): bool
+    {
+        $query = "UPDATE bicicleta
+              SET disponibilitat = :disponible
+              WHERE id = :id
+              AND disponibilitat = :avariada";
+
+        $stm = $this->sql->prepare($query);
+
+        $stm->execute([
+            ':disponible' => 'disponible',
+            ':id' => $id,
+            ':avariada' => 'avariada'
+        ]);
+
+        return $stm->rowCount() > 0;
+    }
+
+    
 
 }
 

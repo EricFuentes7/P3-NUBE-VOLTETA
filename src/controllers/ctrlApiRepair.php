@@ -2,13 +2,13 @@
 
 function ctrlApiRepair(\Emeset\Request $request, \Emeset\Response $response, \Container $container): \Emeset\Response
 {
-    // Busca en GET
-    $id = $request->get(INPUT_GET, "id", FILTER_VALIDATE_INT);
+    // per fer prova GET
+    $id = $request->get(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
     $response->set("status", "ko");
 
-    // Exige que sea GET
-    if ($_SERVER['REQUEST_METHOD'] !== 'GET' || !$id) {
+    // per fer prova GET
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$id) {
         $response->set("error", "ID o petició incorrecta");
     } else {
         $bicycleModel = $container->Bicycles();
