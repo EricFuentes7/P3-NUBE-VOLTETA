@@ -3,7 +3,7 @@
     box-sizing: border-box;
 }
 
-/* --- SECCIÓ DE LA PORTADA (SLIDER) --- */
+/* SECCIÓ DE LA PORTADA (SLIDER) */
 
 /* Contenidor del carrusel d'imatges de la portada */
 .portada {
@@ -25,7 +25,7 @@
     object-position: center 70%; /* Ajusta quina part de la imatge es veu centrada */
 }
 
-/* --- SECCIÓ DE CARACTERÍSTIQUES (Les 4 targetes blanques) --- */
+/* SECCIÓ DE CARACTERÍSTIQUES (Les 4 targetes blanques)*/
 
 .caracteristiques {
     display: grid;
@@ -61,7 +61,7 @@
     font-weight: bold;
 }
 
-/* --- RESPONSIVE (TABLET I MÒBIL) --- */
+/* RESPONSIVE (TABLET I MÒBIL) */
 
 @media (max-width: 768px) {
 
@@ -105,4 +105,126 @@
     height:580px;
     box-shadow: 5px 5px 5px #888;
     margin-bottom:50px;
+}
+
+
+/* Portada amb el carrusel */
+.portada {
+    position: relative;
+}
+
+/* Centrem la caixa sobre la fotografia */
+.portada-contingut {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Caixa blanca semitransparent */
+.portada-caixa {
+    background: rgba(255, 255, 255, 0.468);
+    backdrop-filter: blur(5px);
+
+    padding: 40px;
+    width: 600px;
+    max-width: 90%;
+    border-radius: 30px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    pointer-events: auto;
+}
+
+/* Títol */
+.portada-caixa h1 {
+    color: #223b25;
+    font-size: 43px;
+    font-weight: 750;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+/* Text de la portada */
+.portada-caixa p {
+    color: #344335;
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Contenidor dels botons */
+.portada-botons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Estil compartit dels botons */
+.portada-botons a {
+    padding: 13px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+/* Botó principal */
+.boto-llogar {
+    background-color: #176b31;
+    color: white;
+}
+
+.boto-llogar:hover {
+    background-color: #0e4e22;
+    color: white;
+}
+
+/* Botó secundari */
+.boto-veure {
+    background-color: transparent;
+    color: #176b31;
+    border: 2px solid #176b31;
+}
+
+.boto-veure:hover {
+    background-color: #e3f0e5;
+    color: #176b31;
+}
+
+/* Adaptació per a mòbils */
+@media (max-width: 768px) {
+
+    .portada-contingut {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .portada-caixa {
+        padding: 22px;
+        width: 100%;
+        border-radius: 20px;
+    }
+
+    .portada-caixa h1 {
+        font-size: 25px;
+        margin-bottom: 12px;
+    }
+
+    .portada-caixa p {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .portada-botons a {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
 }

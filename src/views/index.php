@@ -44,8 +44,30 @@
                         >
                     </div>
                 <?php } ?>
+            </div>
+
+            <!-- Caixa d'info sobre la imatge-->
+            <div class="portada-contingut">
+
+                <div class="portada-caixa">
+
+                    <h1>Descobreix la teva propera aventura sobre rodes</h1>
+
+                    <p>
+                        Lloguer de bicicletes sostenible, fàcil i flexible
+                        perquè gaudeixis de la natura al teu ritme.
+                    </p>
+
+                    <div class="portada-botons">
+                        <a href="/?r=bicycle" class="boto-llogar">
+                            Lloga una bicicleta
+                        </a>
+                    </div>
+
+                </div>
 
             </div>
+
         </div>
 
     </section>
