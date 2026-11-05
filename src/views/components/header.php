@@ -7,8 +7,10 @@
             <span></span>
         </button>
 
-        <img id="imgHeader" src="/Images/logo/Logotipo Volteta bicicleta ecológica.png">
-
+        <a href="/">
+            <img id="imgHeader" src="/Images/logo/Logotipo Volteta bicicleta ecológica.png">
+        </a>
+        
         <div class="authMobile">
             <?php if ($isLogged): ?>
                 <div class="user-menu">
