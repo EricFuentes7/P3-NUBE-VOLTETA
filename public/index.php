@@ -30,6 +30,7 @@
  include "../src/controllers/ctrlApiBroken.php";
  include "../src/controllers/ctrlApiStock.php";
  include "../src/controllers/ctrlApiRepair.php";
+ include "../src/controllers/ctrlAdminIncident.php";
 
  // Models
  include "../src/Models/Db.php";
@@ -110,6 +111,8 @@ elseif ($r == "adminComments") {$response = admin($request, $response, $containe
 elseif ($r == "adminCommentsAction") {$response = admin($request, $response, $container, 'ctrlAdminCommentsAction');}
 
 elseif ($r == "adminUsers") {$response = admin($request, $response, $container, 'ctrlAdminUsers');}
+
+elseif ($r == "adminIncident") {$response = admin($request, $response, $container, 'ctrlAdminIncident');}
 
 elseif ($r == "adminUsersAction") {$response = admin($request, $response, $container, 'ctrlAdminUsersAction');}
 

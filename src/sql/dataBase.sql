@@ -126,6 +126,16 @@ CREATE TABLE punts_interes (
     longitud DECIMAL(9,6)
 );
 
+-- 9. INCIDENCIES
+CREATE TABLE IF NOT EXISTS incidencia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_reserva INT NOT NULL,
+    descripcio VARCHAR(500) NOT NULL,
+    estat VARCHAR(30) NOT NULL DEFAULT 'pendent',
+    data_creacio DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (id_reserva) REFERENCES reserva(id)
+);
 
 
 -- Tarifes
