@@ -239,3 +239,17 @@ VALUES
      'Patrimoni històric',
      'Antiga abadia benedictina situada al paratge natural de l''Albera.',
      42.417000, 3.058000);
+
+
+     CREATE TABLE incidencia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_bici INT NOT NULL,
+    id_usuari INT NOT NULL,  
+    descripcio TEXT NOT NULL,
+    estat ENUM('pendent', 'resolta') DEFAULT 'pendent',
+    data_creacio DATETIME DEFAULT CURRENT_TIMESTAMP,
+    data_resolucio DATETIME NULL,
+    
+    FOREIGN KEY (id_bici) REFERENCES bicicleta(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_usuari) REFERENCES usuari(id) ON DELETE CASCADE 
+);
