@@ -179,7 +179,7 @@
                                 $reserva['estat'] == 'confirmada'
                             ) { ?>
 
-                                <a href="/?r=incidents&id=<?= (int)$reserva['id'] ?>">
+                                <a href="/?r=reportIncidence&id_bici=<?= (int)$reserva['id_bici'] ?>">
                                     Comunicar incidència
                                 </a>
 

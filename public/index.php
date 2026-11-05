@@ -30,7 +30,10 @@
  include "../src/controllers/ctrlApiBroken.php";
  include "../src/controllers/ctrlApiStock.php";
  include "../src/controllers/ctrlApiRepair.php";
+
+ include "../src/controllers/ctrlReportIncidence.php";
  include "../src/controllers/ctrlAdminIncident.php";
+
 
  // Models
  include "../src/Models/Db.php";
@@ -45,6 +48,7 @@
  include "../src/Models/Rating.php";
  include "../src/Models/Users.php";
  include "../src/Models/PointsOfInterest.php";
+ include "../src/Models/Incidence.php";
 
  //Middleware
  include "../src/middleware/auth.php";
@@ -121,6 +125,10 @@ elseif ($r == "api-broken") {$response = ctrlApiBroken($request, $response, $con
 elseif ($r == "api-stock") $response = ctrlApiStock($request, $response, $container);
 
 elseif ($r == "api-repair") $response = ctrlApiRepair($request, $response, $container);
+
+elseif ($r == "reportIncidence"){
+    $response = auth($request,$response,$container,'ctrlReportIncidence');
+}
 
 
 else echo "No existeix la ruta";
