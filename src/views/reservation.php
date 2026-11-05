@@ -42,9 +42,6 @@
 
             <p id="bici-descripcio"><?= htmlspecialchars($bici['descripcio']) ?></p>
 
-            <!-- Desplegable amb les bicicletes disponibles (es carrega des de l'API) -->
-            <label for="bici-select">Canvia de bicicleta</label>
-            <select id="bici-select"></select>
         </div>
 
         <div class="dades-bicicleta">
