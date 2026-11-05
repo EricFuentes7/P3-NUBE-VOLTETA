@@ -66,6 +66,12 @@
                 $inici = new DateTime($reserva['data_inici']);
                 $final = new DateTime($reserva['data_final']);
                 $ara = new DateTime();
+                
+                // Comprovo si avui és el dia de la reserva (zona incidencies)
+                $esDiaReserva = (
+                    $ara->format('Y-m-d') >= $inici->format('Y-m-d') &&
+                    $ara->format('Y-m-d') <= $final->format('Y-m-d')
+                );
 
                 // Comparem les dates per saber si la reserva és futura, passada o en curs
                 if ($inici > $ara) {
@@ -167,6 +173,17 @@
 
                             <?php } ?>
 
+                         <!-- Ensenyem el botó d'incidències durant els dies de la reserva -->
+                            <?php if (
+                                $esDiaReserva &&
+                                $reserva['estat'] == 'confirmada'
+                            ) { ?>
+
+                                <a href="/?r=incidents&id=<?= (int)$reserva['id'] ?>">
+                                    Comunicar incidència
+                                </a>
+
+                            <?php } ?>
                         </div>
 
                     </div>
