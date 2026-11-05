@@ -1,8 +1,24 @@
-const select = document.getElementById("bici-select");
-let bicycles = [];
+const form = document.querySelector(".reserva-formulari form");
+const bikeId = Number(document.getElementById("id_bici").value);
 
-// Demana a l'API les bicicletes disponibles
-function loadAvailable() {
+// Mostra un missatge d'error a sobre del formulari
+function showError(message) {
+    let error = document.getElementById("api-error");
+
+    if (!error) {
+        error = document.createElement("p");
+        error.id = "api-error";
+        error.className = "reserva-error";
+        form.before(error);
+    }
+
+    error.textContent = message;
+}
+
+// Abans d'enviar, comprovem amb l'API que la bicicleta encara està disponible
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
     fetch("/?r=api-stock")
         .then(response => {
             if (!response.ok) {
@@ -12,53 +28,22 @@ function loadAvailable() {
             return response.json();
         })
         .then(data => {
-            if (!data) return;
+            // Si l'API falla, deixem que el servidor validi la reserva
+            if (!data || data.status !== "ok") {
+                form.submit();
+                return;
+            }
 
-            if (data.status === "ok") {
-                bicycles = data.bicycles;
-                fillSelect();
+            const available = data.bicycles.some(bicycle => Number(bicycle.id) === bikeId);
+
+            if (available) {
+                form.submit();
             } else {
-                console.error("No s'han pogut obtenir les bicicletes:", data);
+                showError("Aquesta bicicleta ja no està disponible.");
             }
         })
         .catch(error => {
             console.error("Error en la petició:", error);
+            form.submit();
         });
-}
-
-// Crea una opció al desplegable per cada bicicleta disponible
-function fillSelect() {
-    const currentId = Number(document.getElementById("id_bici").value);
-
-    bicycles.forEach(bicycle => {
-        const option = document.createElement("option");
-        option.value = bicycle.id;
-        option.textContent = bicycle.nom + " - " + bicycle.tipo;
-        option.selected = Number(bicycle.id) === currentId;
-        select.appendChild(option);
-    });
-}
-
-// Canvia la informació de la pàgina amb la bicicleta escollida
-function showBicycle(id) {
-    const bicycle = bicycles.find(item => Number(item.id) === Number(id));
-    if (!bicycle) return;
-
-    const image = document.getElementById("bici-img");
-    image.src = "/Images/bicycle/" + (bicycle.imatge || "default.png");
-    image.alt = bicycle.nom;
-
-    document.getElementById("bici-nom").textContent = bicycle.nom;
-    document.getElementById("bici-preu").textContent = Number(bicycle.preu_hora).toFixed(2).replace(".", ",") + " € / h";
-    document.getElementById("bici-descripcio").textContent = bicycle.descripcio;
-    document.getElementById("bici-tipo").textContent = bicycle.tipo;
-    document.getElementById("bici-talla").textContent = bicycle.talla;
-    document.getElementById("bici-color").textContent = bicycle.color;
-
-    // Actualitzem el camp ocult per a que el formulari reservi la bicicleta nova
-    document.getElementById("id_bici").value = bicycle.id;
-}
-
-select.addEventListener("change", () => showBicycle(select.value));
-
-loadAvailable();
+});
