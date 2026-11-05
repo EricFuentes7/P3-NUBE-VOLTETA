@@ -25,41 +25,33 @@
     <!-- Mostrem tota la informació de la bicicleta que volem reservar -->
     <div class="detall-bicicleta">
 
-        <!-- Imatge de la bicicleta -->
         <div class="foto-bicicleta">
-            <img
-                src="/Images/bicycle/<?= htmlspecialchars($bici['imatge']) ?>"
-                alt="<?= htmlspecialchars($bici['nom']) ?>">
+            <img id="bici-img"
+                 src="/Images/bicycle/<?= htmlspecialchars($bici['imatge']) ?>"
+                 alt="<?= htmlspecialchars($bici['nom']) ?>">
         </div>
 
-        <!-- Informació principal de la bicicleta -->
         <div class="info-bicicleta">
+            <h1 id="bici-nom"><?= htmlspecialchars($bici['nom']) ?></h1>
 
-            <h1><?= htmlspecialchars($bici['nom']) ?></h1>
-
-            <!-- Mostrem si la bicicleta està disponible o llogada -->
             <p class="disponible">
                 <?= htmlspecialchars(ucfirst($bici['disponibilitat'])) ?>
             </p>
 
-            <!-- Mostrem el preu per hora i la descripció -->
-            <h2><?= number_format($bici['preu_hora'], 2, ',', '.') ?> € / h</h2>
+            <h2 id="bici-preu"><?= number_format($bici['preu_hora'], 2, ',', '.') ?> € / h</h2>
 
-            <p><?= htmlspecialchars($bici['descripcio']) ?></p>
+            <p id="bici-descripcio"><?= htmlspecialchars($bici['descripcio']) ?></p>
 
+            <!-- Desplegable amb les bicicletes disponibles (es carrega des de l'API) -->
+            <label for="bici-select">Canvia de bicicleta</label>
+            <select id="bici-select"></select>
         </div>
 
-        <!-- Altres característiques de la bicicleta -->
         <div class="dades-bicicleta">
-
-            <p>Tipus: <strong><?= htmlspecialchars($bici['tipo']) ?></strong></p>
-
-            <p>Talla: <strong><?= htmlspecialchars($bici['talla']) ?></strong></p>
-
-            <p>Color: <strong><?= htmlspecialchars($bici['color']) ?></strong></p>
-
+            <p>Tipus: <strong id="bici-tipus"><?= htmlspecialchars($bici['tipo']) ?></strong></p>
+            <p>Talla: <strong id="bici-talla"><?= htmlspecialchars($bici['talla']) ?></strong></p>
+            <p>Color: <strong id="bici-color"><?= htmlspecialchars($bici['color']) ?></strong></p>
         </div>
-
     </div>
 
     <!-- Formulari per escollir el dia, l'hora i la tarifa de la reserva -->
@@ -76,7 +68,7 @@
         <form method="POST" action="/?r=saveReservation">
 
             <!-- Enviem l'ID de la bicicleta que volem reservar -->
-            <input type="hidden" name="id_bici"
+            <input type="hidden" name="id_bici" id="id_bici"
                    value="<?= (int)$bici['id'] ?>">
 
             <div class="reserva-camps">
@@ -124,6 +116,8 @@
 
 <!-- Incloem el footer que utilitzem a tota la web -->
 <?php include __DIR__ . '/components/footer.php'; ?>
+
+<script src="/js/reservation.js"></script>
 
 </body>
 </html>
