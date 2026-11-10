@@ -22,7 +22,6 @@ function ctrlApiRepair(\Emeset\Request $request, \Emeset\Response $response, \Co
         }
     }
 
-    $response->setJson();
-
-    return $response;
+    header("Location: ?r=adminIncidences");
+    exit;
 }

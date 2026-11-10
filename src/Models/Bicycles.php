@@ -196,24 +196,29 @@ class Bicycles
         return $stm->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public function repair($id): bool
+        public function repair($id): bool
     {
         $query = "UPDATE bicicleta
-              SET disponibilitat = :disponible
+              SET disponibilitat = 'disponible'
               WHERE id = :id
-              AND disponibilitat = :avariada";
+              AND disponibilitat = 'avariada'";
 
         $stm = $this->sql->prepare($query);
+        $stm->execute([':id' => $id]);
 
-        $stm->execute([
-            ':disponible' => 'disponible',
-            ':id' => $id,
-            ':avariada' => 'avariada'
-        ]);
-
-        return $stm->rowCount() > 0;
+        if ($stm->rowCount() > 0) {
+            // Cerramos la incidencia pendiente de esta bici
+            $queryInc = "UPDATE incidencia 
+                         SET estat = 'resolta', data_resolucio = NOW() 
+                         WHERE id_bici = :id AND estat = 'pendent'";
+            $stmInc = $this->sql->prepare($queryInc);
+            $stmInc->execute([':id' => $id]);
+            
+            return true;
+        }
+        
+        return false;
     }
-
     
 
 }
