@@ -15,7 +15,6 @@
 </head>
 
 <body>
-
     <!-- Incloem el header que fem servir a tota la web -->
     <?php include __DIR__ . '/components/header.php'; ?>
 
@@ -37,10 +36,40 @@
                      class="profile-photo" alt="Foto de perfil">
             </div>
 
-            <!-- Permetem seleccionar una imatge nova des del dispositiu -->
+            <!-- Opció per pujar una fotografia -->
             <div class="form-group">
-                <label for="nova_foto">Selecciona una nova foto:</label>
-                <input type="file" id="nova_foto" name="nova_foto" accept="image/*" required>
+                <label for="nova_foto">Selecciona una nova fotografia:</label>
+                <input type="file" id="nova_foto" name="nova_foto"
+                    accept="image/*" required>
+            </div>
+
+            <!-- Opció per fer una fotografia amb la càmera -->
+            <div class="webcam-section">
+
+                <p>O fes una fotografia amb la càmera:</p>
+ 
+                <!-- Contenidor de la càmera -->
+                <div class="camera-box">
+
+                    <!-- Icona que es mostra quan la càmera està apagada -->
+                    <div id="cameraPlaceholder" class="camera-placeholder">
+                        <span>📷</span>
+                        <p>Prem «Obrir càmera» per fer una fotografia</p>
+                    </div>
+
+                    <!-- Vídeo de la càmera -->
+                    <video id="videoLocal" autoplay playsinline muted></video>
+
+                </div>
+
+                <div class="webcam-buttons">
+                    <button type="button" id="iniciar">Obrir càmera</button>
+                    <button type="button" id="aturar" disabled>Tancar càmera</button>
+                    <button type="button" id="capturar" disabled>Fer fotografia</button>
+                </div>
+
+                <p id="missatgeCamera" aria-live="polite"></p>
+
             </div>
 
             <!-- Enviem el formulari per guardar la nova imatge -->
@@ -49,7 +78,8 @@
         </form>
 
     </main>
-
+    <!-- Carreguem el JavaScript de la webcam -->
+    <script src="/js/webcam.js"></script>
     <!-- Incloem el footer que compartim amb la resta de pàgines -->
     <?php include __DIR__ . '/components/footer.php'; ?>
 

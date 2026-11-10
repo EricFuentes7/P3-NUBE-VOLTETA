@@ -23,3 +23,164 @@
     object-fit: cover;  /* Evita que la imatge es deformi */
     border: 3px solid #0E7142;
 }
+
+/* Contenidor de la webcam */
+.webcam-section {
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* Imatge de la càmera */
+#localVideo {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 15px;
+    margin: 15px 0;
+    background-color: #eee;
+}
+
+/* Botons de la càmera */
+.webcam-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.webcam-buttons button {
+    background-color: #176b31;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.webcam-buttons button:hover {
+    background-color: #0e4e22;
+}
+
+.webcam-buttons button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+/* Missatge després de capturar */
+#webcam-message {
+    margin-top: 15px;
+    color: #176b31;
+}
+
+
+/* Contenidor de la càmera */
+.webcam-section {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* Vídeo de la càmera */
+#videoLocal {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+
+    margin: 15px auto;
+    border-radius: 15px;
+    border: 2px solid #176b31;
+    background-color: #eee;
+}
+
+/* Botons de la càmera */
+.webcam-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.webcam-buttons button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: #176b31;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.webcam-buttons button:hover {
+    background-color: #0e4e22;
+}
+
+.webcam-buttons button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+/* Missatge de la càmera */
+#missatgeCamera {
+    margin-top: 12px;
+    color: #176b31;
+    font-size: 14px;
+}
+/* Mostrem la càmera amb efecte mirall */
+#videoLocal {
+    transform: scaleX(-1);
+}
+
+/* Caixa de la càmera */
+.camera-box {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    height: 260px;
+    margin: 15px auto;
+    border: 2px solid #176b31;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+/* Icona i text quan la càmera està apagada */
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+    background-color: #f5f5f5;
+    z-index: 2;
+}
+
+.camera-placeholder span {
+    font-size: 55px;
+}
+
+.camera-placeholder p {
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Vídeo dins de la caixa */
+#videoLocal {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
