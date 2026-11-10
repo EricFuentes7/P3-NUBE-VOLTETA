@@ -1,0 +1,149 @@
+/* --- CONTENEDOR --- */
+.admin-taula-wrap {
+    background-color: #F3F8F4;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border: 1px solid #C4D8C9;
+}
+
+/* --- LA TABLA --- */
+#taulaIncidencies {
+    width: 100%;
+    color: #26352C;
+    border-color: #C4D8C9;
+    margin-bottom: 15px;
+}
+
+#taulaIncidencies thead th {
+    background-color: #087A43;
+    color: #FFFFFF;
+    border-color: #C4D8C9;
+    font-weight: 600;
+    padding: 10px;
+}
+
+#taulaIncidencies tbody tr:nth-child(odd) td {
+    background-color: #EAF3EC;
+    color: #26352C;
+    border-color: #C4D8C9;
+    padding: 10px;
+}
+
+#taulaIncidencies tbody tr:nth-child(even) td {
+    background-color: #DCEADF;
+    color: #26352C;
+    border-color: #C4D8C9;
+    padding: 10px;
+}
+
+#taulaIncidencies tbody tr:hover td {
+    background-color: #C8DFCE;
+    color: #26352C;
+}
+
+/* --- BOTÓN REPARAR --- */
+.btn-reparar {
+    background-color: #16A34A;
+    color: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    border: none;
+    transition: background 0.2s;
+}
+
+.btn-reparar:hover {
+    background-color: #087A43;
+    color: #FFFFFF;
+}
+
+/* --- ARREGLAR BORDES BLANCOS DE DATATABLES --- */
+/* Hacemos que el contenedor general sea transparente y sin bordes */
+.dataTables_wrapper {
+    background-color: transparent;
+    border: none;
+}
+
+/* --- CONTROLES SUPERIORES E INFERIORES --- */
+.admin-taula-wrap .dataTables_wrapper .dataTables_length,
+.admin-taula-wrap .dataTables_wrapper .dataTables_filter {
+    margin-bottom: 20px;
+    color: #52665A;
+}
+
+.admin-taula-wrap .dataTables_wrapper .dataTables_info,
+.admin-taula-wrap .dataTables_wrapper .dataTables_paginate {
+    margin-top: 15px;
+    color: #52665A;
+}
+
+/* --- ARREGLAR EL DESPLEGABLE (Mostra X registres) --- */
+.admin-taula-wrap .dataTables_wrapper select {
+    background-color: #FFFFFF;
+    color: #26352C;
+    border: 1px solid #C4D8C9;
+    border-radius: 4px;
+    padding: 4px 25px 4px 10px; /* Mucho padding a la derecha para que la flecha no pise el número */
+    margin: 0 5px;
+    appearance: auto; /* Asegura que la flecha nativa se vea bien */
+}
+
+/* --- ARREGLAR EL BUSCADOR --- */
+.admin-taula-wrap .dataTables_wrapper input {
+    background-color: #FFFFFF;
+    color: #26352C;
+    border: 1px solid #C4D8C9;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-left: 5px;
+}
+
+.admin-taula-wrap .dataTables_wrapper input:focus,
+.admin-taula-wrap .dataTables_wrapper select:focus {
+    outline: none;
+    border-color: #16A34A;
+}
+
+/* --- BOTONES DE PAGINACIÓN --- */
+.admin-taula-wrap .dataTables_wrapper .dataTables_paginate .paginate_button {
+    background-color: #FFFFFF;
+    color: #52665A;
+    border: 1px solid #C4D8C9;
+    border-radius: 4px;
+    margin-left: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.admin-taula-wrap .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background-color: #F3F8F4;
+    color: #087A43;
+    border-color: #087A43;
+}
+
+/* El botón de la página actual (El que salía azul) */
+.admin-taula-wrap .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.admin-taula-wrap .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background-color: #087A43;
+    color: #FFFFFF;
+    border-color: #087A43;
+    font-weight: bold;
+}
+
+/* Quitar el fondo blanco de la tarjeta que envuelve la tabla en esta página por el section */
+.admin-card {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* Quitar la flecha de Bootstrap y dejar la nativa del navegador */
+.admin-taula-wrap .dataTables_wrapper select {
+    background-image: none ;
+    padding-right: 10px; /* Ajustamos el espacio para que el texto no quede pegado */
+}
