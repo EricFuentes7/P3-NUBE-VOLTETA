@@ -32,7 +32,7 @@
  include "../src/controllers/ctrlApiRepair.php";
 
  include "../src/controllers/ctrlReportIncidence.php";
- include "../src/controllers/ctrlAdminIncident.php";
+ include "../src/controllers/ctrlAdminIncidences.php";
 
 
  // Models
@@ -128,6 +128,10 @@ elseif ($r == "api-repair") $response = ctrlApiRepair($request, $response, $cont
 
 elseif ($r == "reportIncidence"){
     $response = auth($request,$response,$container,'ctrlReportIncidence');
+}
+
+elseif ($r == "adminIncidences") { 
+    $response = admin($request, $response, $container, 'ctrlAdminIncidences'); 
 }
 
 
