@@ -6,3 +6,4 @@
     <a href="/?r=adminUsers" class="<?= $pagina == 'users' ? 'actiu' : '' ?>">Usuaris</a>
     <a href="/?r=adminIncidences" class="<?= $pagina == 'incident' ? 'actiu' : '' ?>">Incidències</a>
 </nav>
+

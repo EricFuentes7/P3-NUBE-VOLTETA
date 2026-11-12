@@ -19,11 +19,11 @@ Els objectius principals han estat muntar una aplicació PHP connectada a una ba
 
 **Sense iniciar sessió**, un visitant pot entrar a la pàgina principal, consultar el catàleg de bicicletes, els preus i tarifes, la galeria, la informació del projecte i la petjada de carboni.
 
-**Amb un compte d'usuari**, es pot registrar, iniciar sessió, consultar el perfil, escollir una bicicleta, seleccionar la data i la tarifa, fer una reserva, veure l'historial i demanar una cancel·lació. També hi ha una pàgina per valorar una reserva.
+**Amb un compte d'usuari**, es pot registrar, iniciar sessió, consultar el perfil (amb opció de fer-se una foto amb la webcam), escollir una bicicleta, seleccionar la data i la tarifa, fer una reserva, veure l'historial, demanar una cancel·lació i reportar incidències. També hi ha una pàgina per valorar una reserva.
 
-**L'administrador** disposa d'apartats separats per gestionar bicicletes, revisar reserves i cancel·lacions, gestionar usuaris i moderar comentaris.
+**L'administrador** disposa d'apartats separats per gestionar bicicletes, revisar reserves i cancel·lacions, gestionar usuaris, moderar comentaris i gestionar les incidències reportades.
 
-Hem implementat la descàrrega de les reserves en format PDF, l'opció d'afegir-les al calendari (ICS) i la pàgina per consultar la petjada de carboni, complint així amb tots els requisits de l'enunciat inicial.
+Hem implementat la descàrrega de les reserves en format PDF, l'opció d'afegir-les al calendari (ICS), la pàgina per consultar la petjada de carboni, una **API REST** per a la gestió d'estoc i reparacions, i un mapa interactiu amb **Leaflet** per als punts d'interès.
 
 ## 3. Qui som i com ens hem organitzat
 
@@ -40,6 +40,7 @@ Som **Emma Padern, Raúl Osuna i José Hernández**. Hem treballat amb un reposi
     - Reservation 
     - Index
     - Admin reservation
+    - WebCam
     - Figma
     - Admin users
 
@@ -50,6 +51,7 @@ Som **Emma Padern, Raúl Osuna i José Hernández**. Hem treballat amb un reposi
     - Admin bicicletes
     - Footer
     - Save Reservation
+    - WebCam
     - Figma
     - Admin Navigation
 
@@ -62,6 +64,8 @@ Som **Emma Padern, Raúl Osuna i José Hernández**. Hem treballat amb un reposi
     - Rating
     - Sign up 
     - Admin comments
+    - DataTable
+    - Admin incidences
     - Figma
 
 - **En comú:** revisió del funcionament, proves, resolució de conflictes i integració dels canvis.
@@ -76,6 +80,9 @@ Som **Emma Padern, Raúl Osuna i José Hernández**. Hem treballat amb un reposi
 - **Emeset:** estructura de peticions i respostes que fem servir al projecte.
 - **Docker i Docker Compose:** posar en marxa la web i la base de dades amb contenidors.
 - **Git i GitHub:** compartir els canvis del grup i gestionar les branques.
+- **Leaflet:** llibreria de mapes interactius per mostrar els punts d'interès.
+- **DataTables:** llibreria per millorar la visualització de les taules a l'administració.
+- **Webcam API:** per capturar imatges des del navegador.
 
 ## 5. Com està organitzat el projecte
 
@@ -92,6 +99,7 @@ P2-Padern-Osuna-Hernandez/
 │   ├── css/
 │   │   - about.css
 │   │   - admin.css
+│   │   - adminIncidences.css
 │   │   - bicycle.css
 │   │   - cancellation.css
 │   │   - carbonFootprint.css
@@ -105,6 +113,7 @@ P2-Padern-Osuna-Hernandez/
 │   │   - rates.css
 │   │   - rating.css
 │   │   - rentalHistory.css
+│   │   - reportIncident.css
 │   │   - reservation.css
 │   │   - saveReservation.css
 │   │   - signIn.css
@@ -112,12 +121,16 @@ P2-Padern-Osuna-Hernandez/
 │   │   - web.css
 │   ├── Images/
 │   │   - bicicleta.png
-│   │   (i carpetes: about, ambient, bicycle, frontPage, icon, logo, profiles)
+│   │   (i carpetes: about, ambient, bd, bicycle, frontPage, icon, logo, profiles)
 │   └── js/
+│       - adminIncidences.js
 │       - gallery.js
 │       - header.js
+│       - index.js
 │       - rating.js
+│       - reservation.js
 │       - saveReservation.js
+│       - webcam.js
 ├── src/
 │   - config.php
 │   - Container.php
@@ -127,10 +140,14 @@ P2-Padern-Osuna-Hernandez/
 │   │   - ctrlAdminBicyclesAction.php
 │   │   - ctrlAdminComments.php
 │   │   - ctrlAdminCommentsAction.php
+│   │   - ctrlAdminIncidences.php
 │   │   - ctrlAdminReservations.php
 │   │   - ctrlAdminReservationsAction.php
 │   │   - ctrlAdminUsers.php
 │   │   - ctrlAdminUsersAction.php
+│   │   - ctrlApiBroken.php
+│   │   - ctrlApiRepair.php
+│   │   - ctrlApiStock.php
 │   │   - ctrlBicycle.php
 │   │   - ctrlCancellation.php
 │   │   - ctrlCarbonFootprint.php
@@ -144,6 +161,7 @@ P2-Padern-Osuna-Hernandez/
 │   │   - ctrlRates.php
 │   │   - ctrlRating.php
 │   │   - ctrlRentalHistory.php
+│   │   - ctrlReportIncidence.php
 │   │   - ctrlReservation.php
 │   │   - ctrlSaveReservation.php
 │   │   - ctrlSignIn.php
@@ -160,6 +178,8 @@ P2-Padern-Osuna-Hernandez/
 │   │   - Bicycles.php
 │   │   - Cancellation.php
 │   │   - Db.php
+│   │   - Incidence.php
+│   │   - PointsOfInterest.php
 │   │   - Profile.php
 │   │   - Rates.php
 │   │   - Rating.php
@@ -178,6 +198,7 @@ P2-Padern-Osuna-Hernandez/
 │       - about.php
 │       - adminBicycles.php
 │       - adminComments.php
+│       - adminIncidences.php
 │       - adminReservations.php
 │       - adminUsers.php
 │       - bicycle.php
@@ -191,6 +212,7 @@ P2-Padern-Osuna-Hernandez/
 │       - rates.php
 │       - rating.php
 │       - rentalHistory.php
+│       - reportIncident.php
 │       - reservation.php
 │       - saveReservation.php
 │       - signIn.php
@@ -207,29 +229,34 @@ Les rutes es gestionen des del fitxer `public/index.php` utilitzant el paràmetr
 |---|---|---|
 | Inici | `/?r=` | Portada del projecte amb el slider i informació inicial. |
 | Catàleg | `/?r=bicycle` | Llistat de bicicletes disponibles amb filtres. |
-| Detall de bicicleta i reserva | `/?r=reservation&id=X` | Fitxa de la bicicleta i formulari per reservar-la. |
+| Detall de bicicleta i reserva | `/?r=reservation&id=X` | Fitxa de la bicicleta i formulari per reservar-la (requereix login). |
 | Desar reserva | `/?r=saveReservation` (POST) | Validació i creació de la reserva a la base de dades. |
 | Galeria | `/?r=gallery` | Fotografies de l'entorn i les bicicletes. |
-| Sobre nosaltres | `/?r=about` | Informació del projecte i valors. |
+| Sobre nosaltres | `/?r=about` | Informació del projecte, valors i punts d'interès (Leaflet). |
 | Tarifes | `/?r=rates` | Llistat de preus i condicions. |
 | Petjada de carboni | `/?r=carbonFootprint` | Informació sobre sostenibilitat i medi ambient. |
 | Inici de sessió | `/?r=signIn` | Formulari d'accés per a usuaris registrats. |
 | Registre | `/?r=signUp` | Formulari de creació de compte. |
 | Tancar sessió | `/?r=logout` | Finalització de la sessió de l'usuari. |
-| Perfil | `/?r=profile` | Dades del compte personal i canvi d'avatar. |
-| Historial de lloguers | `/?r=rentalHistory` | Llistat de les reserves fetes per l'usuari. |
-| Sol·licitar cancel·lació | `/?r=cancellation&id=X` | Petició per cancel·lar una reserva. |
-| Valorar servei | `/?r=rating&id=X` | Formulari per enviar una valoració (estrelles i comentari). |
+| Perfil | `/?r=profile` | Dades del compte personal, canvi d'avatar i webcam (requereix login). |
+| Historial de lloguers | `/?r=rentalHistory` | Llistat de les reserves fetes per l'usuari (requereix login). |
+| Sol·licitar cancel·lació | `/?r=cancellation&id=X` | Petició per cancel·lar una reserva (requereix login). |
+| Valorar servei | `/?r=rating&id=X` | Formulari per enviar una valoració (requereix login). |
+| Reportar incidència | `/?r=reportIncidence&id=X` | Formulari per informar d'una avaria en una bici (requereix login). |
+| API REST - Estoc | `/?r=api-stock` | Retorna JSON amb les bicicletes disponibles. |
+| API REST - Espatllades | `/?r=api-broken` | Retorna JSON amb les bicicletes avariades. |
+| API REST - Reparar | `/?r=api-repair` (POST) | Actualitza l'estat d'una bici avariada a disponible. |
 | Gestió de bicicletes (Admin) | `/?r=adminBicycles` | Panell per crear, editar i esborrar bicicletes. |
 | Gestió de reserves (Admin) | `/?r=adminReservations` | Panell per revisar i aprovar cancel·lacions. |
 | Gestió de comentaris (Admin) | `/?r=adminComments` | Panell per validar o rebutjar valoracions. |
 | Gestió d'usuaris (Admin) | `/?r=adminUsers` | Panell per gestionar els rols dels usuaris. |
+| Gestió d'incidències (Admin) | `/?r=adminIncidences` | Panell per veure i gestionar les incidències reportades. |
 
 Per exemple, quan algú entra al catàleg, `public/index.php` identifica la ruta `r=bicycle` i crida `ctrlBicycle.php`. El controlador obté les bicicletes des del model i passa les dades a la vista `bicycle.php`. Ho hem fet separat perquè, si hem de canviar una consulta o un detall visual, no cal tocar tot el projecte.
 
 ## 6. Base de dades
 
-Per al desenvolupament de Volteta, vam planificar i dissenyar una base de dades relacional (MySQL). L'objectiu era crear una estructura que ens permetés gestionar de forma eficient i segura les dades dels usuaris, les bicicletes, les reserves i les valoracions.
+Per al desenvolupament de Volteta, vam planificar i dissenyar una base de dades relacional (MySQL). L'objectiu era crear una estructura que ens permetés gestionar de forma eficient i segura les dades dels usuaris, les bicicletes, les reserves, les valoracions, les incidències i els punts d'interès.
 
 Vam dissenyar l'esquema tenint en compte les relacions entre entitats (per exemple, un usuari pot tenir moltes reserves, i una reserva està vinculada a una sola bicicleta) i assegurant la integritat referencial mitjançant claus foranes (Foreign Keys). 
 
@@ -307,9 +334,17 @@ A continuació es detallen les branques que hem creat al repositori (tant les lo
 
 **Branques de funcionalitats (`fear-*`):**
 - `fear-AdminComments`: Desenvolupament del panell d'administració per moderar els comentaris dels usuaris.
+- `fear-AdminReservations`: Creació del panell de gestió de reserves per a l'administrador.
+- `fear-AdminUsers`: Creació del panell de gestió d'usuaris (canvi de rol i eliminació).
+- `fear-ApiBicyles`: Desenvolupament de l'API per consultar l'estoc de bicicletes.
+- `fear-ApiRepair`: Desenvolupament de l'API per confirmar la reparació de bicicletes.
+- `fear-Incidencies`: Creació del sistema de report i visualització d'incidències (usuari).
 - `fear-Intro`: Creació de la pàgina d'inici i la portada inicial de la web.
+- `fear-Privacy`: Creació de la pàgina de Política de Privacitat.
 - `fear-SignIn`: Implementació del sistema d'inici de sessió i validació d'usuaris.
-- `fear-aboutUs` / `fear-about`: Desenvolupament de la pàgina "Sobre nosaltres".
+- `fear-about` / `fear-aboutUs`: Desenvolupament de la pàgina "Sobre nosaltres".
+- `fear-adminBicycles`: Creació del panell de gestió de bicicletes (CRUD).
+- `fear-adminIncidences`: Creació del panell de gestió d'incidències per a l'administrador.
 - `fear-bd`: Configuració inicial i creació de l'esquema de la base de dades (SQL).
 - `fear-bicycle`: Creació del catàleg de bicicletes, els filtres i la seva vista.
 - `fear-cancellation`: Sistema per sol·licitar la cancel·lació d'una reserva.
@@ -318,7 +353,8 @@ A continuació es detallen les branques que hem creat al repositori (tant les lo
 - `fear-footer`: Maquetació i estils del peu de pàgina (footer).
 - `fear-gallery`: Implementació de la galeria d'imatges i el seu carrusel.
 - `fear-header`: Creació de la barra de navegació superior (header) i menú desplegable.
-- `fear-legality` / `fear-Privacy`: Creació de les pàgines d'Avís Legal i Política de Privacitat.
+- `fear-leaf`: Implementació dels mapes i punts d'interès amb la llibreria Leaflet.
+- `fear-legality`: Creació de la pàgina d'Avís Legal.
 - `fear-logout`: Funcionalitat per tancar la sessió de l'usuari de forma segura.
 - `fear-profile`: Pàgina de perfil d'usuari i pujada d'imatge d'avatar.
 - `fear-rates`: Maquetació de la pàgina de tarifes de lloguer.
@@ -327,6 +363,7 @@ A continuació es detallen les branques que hem creat al repositori (tant les lo
 - `fear-reservation`: Procés inicial de creació d'una reserva.
 - `fear-saveReservation`: Lògica per desar la reserva a la base de dades i confirmar-la.
 - `fear-signUp`: Sistema de registre de nous usuaris.
+- `fear-webCarbon`: Integració de la pàgina de petjada de carboni i calculadora.
 
 ## 10. Estat actual del projecte
 
@@ -334,13 +371,16 @@ En el codi lliurat hi ha implementacions per a:
 
 - Catàleg de bicicletes i filtres.
 - Tarifes, galeria i informació de Volteta.
-- Registre, inici de sessió, tancament de sessió i perfil.
+- Registre, inici de sessió, tancament de sessió i perfil (amb webcam).
 - Reserva de bicicleta amb comprovació de disponibilitat per dates.
 - Historial de lloguers i sol·licitud de cancel·lacions.
 - Formulari de valoracions.
-- Apartats d'administració de bicicletes, reserves, comentaris i usuaris.
+- API REST (consulta d'estoc, bicicletes espatllades i confirmació de reparacions).
+- Sistema de report i gestió d'incidències.
+- Visualització de punts d'interès amb mapes de Leaflet.
+- Apartats d'administració de bicicletes, reserves, comentaris, usuaris i incidències.
 
-Que existeixi el codi no vol dir que totes les opcions estiguin completament provades. Abans de l'entrega volem comprovar especialment els fluxos de reserves, valoracions i administració, i les funcionalitats de PDF/ICS que es demanen a l'enunciat.
+Que existeixi el codi no vol dir que totes les opcions estiguin completament provades. Abans de l'entrega volem comprovar especialment els fluxos de reserves, valoracions, administració i la integració de l'API.
 
 ## 11. Desplegament
 
@@ -399,6 +439,10 @@ Aquests són els passos que hem seguit per configurar-ho tot:
 
 **Fer servir Docker.** Ens ajuda a compartir un entorn semblant entre els membres del grup, encara que cada persona treballi des del seu ordinador.
 
+**Implementació de l'API REST:** Hem creat controladors específics (`ctrlApiStock`, `ctrlApiBroken`, `ctrlApiRepair`) que retornen dades en format JSON, permetent que el frontend consulti l'estoc i gestioni les reparacions de forma asíncrona.
+
+**Integració de Leaflet:** Hem utilitzat aquesta llibreria de mapes per mostrar els punts d'interès de la zona de manera interactiva, carregant les dades des de la base de dades.
+
 ## 13. Problemes i incidències durant el desenvolupament
 
 Aquesta és una de les parts on més hem après perquè, quan treballes en grup, no sempre funciona tot a la primera.
@@ -414,6 +458,8 @@ Aquesta és una de les parts on més hem après perquè, quan treballes en grup,
 **Avisos de sessions (Headers already sent).** Ens va passar que el sistema no iniciava la sessió de l'usuari perquè hi havia espais en blanc invisibles o caràcters estranys abans de l'etiqueta `<?php` en alguns controladors. Ens va fer perdre una estona, però vam aprendre que el codi PHP ha de començar sempre net i sense espais previs.
 
 **Recàrrega de pàgina i formularis (F5).** Quan recarregàvem una pàgina després d'enviar un formulari (per exemple, una reserva o un comentari), aquest s'enviava per duplicat. Es va solucionar aplicant el patró *Post/Redirect/Get* (PRG) i utilitzant redireccions per netejar l'estat del navegador.
+
+**Consum de l'API des del frontend:** Inicialment, la reserva no consumia l'API. Vam haver de modificar el JavaScript (`reservation.js`) perquè fes una crida `fetch()` a `?r=api-stock` i omplís el desplegable de bicicletes dinàmicament.
 
 ## 14. Què milloraríem
 
