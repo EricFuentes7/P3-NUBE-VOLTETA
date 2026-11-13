@@ -83,6 +83,7 @@ Som **Emma Padern, Raúl Osuna i José Hernández**. Hem treballat amb un reposi
 - **Leaflet:** llibreria de mapes interactius per mostrar els punts d'interès.
 - **DataTables:** llibreria per millorar la visualització de les taules a l'administració.
 - **Webcam API:** per capturar imatges des del navegador.
+- **AWS (EC2):** servidor al núvol on s'ha desplegat l'aplicació final.
 
 ## 5. Com està organitzat el projecte
 
@@ -384,7 +385,7 @@ Que existeixi el codi no vol dir que totes les opcions estiguin completament pro
 
 ## 11. Desplegament
 
-Tenim dues maneres de desplegar el projecte: en local (per desenvolupar) i en un servidor web real (per producció).
+Tenim tres maneres de desplegar el projecte: en local (per desenvolupar), en un servidor d'allotjament web tradicional (Dinahosting) i en un servidor al núvol (AWS). **Actualment, el domini principal apunta a Dinahosting, però tenim una còpia totalment funcional a AWS.**
 
 ### Desplegament local amb Docker
 
@@ -426,6 +427,72 @@ Aquests són els passos que hem seguit per configurar-ho tot:
    - Modifiquem l'usuari, la contrasenya i el servidor (normalment `localhost`) perquè corresponguin a les dades de la base de dades que hem creat a Dinahosting.
 6. **Accés final:**
    - Finalment, accedim a la pàgina web (`p2.jhernandezdeharo.cat`) i comprovem que tot funciona correctament.
+
+### Desplegament al Núvol (AWS EC2)
+
+Addicionalment, hem desplegat l'aplicació en una instància d'Amazon Web Services (EC2) per complir amb els requisits de la Fase 2 (implantació en servidor d'aplicacions). 
+
+**IP pública de la instància:** `http://52.201.207.161:8080/`
+
+Aquests són els passos que hem seguit per configurar-ho tot:
+
+1. **Preparació de la instància:** 
+   - Connexió per SSH, actualització del sistema i instal·lació de Docker, Docker Compose i Git.
+   ```bash
+   sudo apt update && sudo apt upgrade -y
+   sudo apt install docker.io docker-compose git -y
+   sudo usermod -aG docker $USER
+   ```
+2. **Clonar el projecte:** 
+   - Descarreguem el codi des de GitHub.
+   ```bash
+   git clone https://EL_TEU_TOKEN@github.com/ABP-2n-DAW-26-27/P2-Padern-Osuna-Hernandez.git
+   cd P2-Padern-Osuna-Hernandez
+   ```
+3. **Configurar l'entorn:** 
+   - Creem el fitxer `.env` a la carpeta `deploy/docker` i configurem les contrasenyes de la base de dades.
+   ```bash
+   cp deploy/docker/.env.example deploy/docker/.env
+   nano deploy/docker/.env
+   ```
+   - Configurem `APP_IMAGE` amb el nom de la nostra imatge de Docker Hub.
+   ```env
+   APP_IMAGE=jhernandezdeharoo/volteta:2.0
+   MYSQL_PASSWORD=LaTevaContrasenya
+   MYSQL_ROOT_PASSWORD=LaTevaContrasenyaRoot
+   ```
+4. **Construir la imatge de Docker:** 
+   - Utilitzem el `Dockerfile` per crear la imatge.
+   ```bash
+   sudo docker build -t volteta:2.0 .
+   ```
+5. **Pujar la imatge a Docker Hub:** 
+   - Per tenir una còpia al núvol.
+   ```bash
+   sudo docker login
+   sudo docker tag volteta:2.0 jhernandezdeharoo/volteta:2.0
+   sudo docker push jhernandezdeharoo/volteta:2.0
+   ```
+6. **Engegar el Docker Compose:**
+   - Ens dirigim a la carpeta del compose i aixequem els serveis (netejant volums previs si cal).
+   ```bash
+   cd deploy/docker
+   sudo docker compose down -v
+   sudo docker compose up -d
+   ```
+   - Comprovem que els contenidors estiguin engegats.
+   ```bash
+   sudo docker compose ps
+   ```
+7. **Configurar el tallafoc (Security Group):** 
+   - A la consola d'AWS, obrim el port 8080 per permetre l'accés des d'internet.
+   - **Type:** Custom TCP
+   - **Port range:** 8080
+   - **Source:** Anywhere (0.0.0.0/0)
+  
+8. **Comprovem que podem accedir a la web desplegada** 
+
+   - Això ho farem a partir de la ip elàstica de la nostra instància i el port utilitzat.
 
 ## 12. Decisions tècniques que hem pres
 
