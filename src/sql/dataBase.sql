@@ -1,6 +1,6 @@
 SET NAMES utf8mb4;
 
-USE jhernandez_p2;
+USE volteta;
 
 -- 1. USUARI
 CREATE TABLE IF NOT EXISTS usuari (
@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS solicitud_cancelacio (
 );
 
 -- 8. PUNTS D'INTERES
-CREATE TABLE punts_interes (
+CREATE TABLE IF NOT EXISTS punts_interes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     tipus VARCHAR(50) NOT NULL,
@@ -127,7 +127,7 @@ CREATE TABLE punts_interes (
 );
 
 -- 9. INCIDENCIES
-  CREATE TABLE incidencia (
+  CREATE TABLE IF NOT EXISTS incidencia (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_bici INT NOT NULL,
     id_usuari INT NOT NULL,  
@@ -190,7 +190,7 @@ INSERT IGNORE INTO solicitud_cancelacio (id, id_reserva, motiu, estat, persona_r
 (2, 6, 'He canviat de plans.', 'acceptada', 'admin', CURRENT_TIMESTAMP);
 
 -- Punts d'interes
-INSERT INTO punts_interes
+INSERT IGNORE INTO punts_interes
     (nom, tipus, descripcio, latitud, longitud)
 VALUES
     ('Teatre-Museu Dalí',
